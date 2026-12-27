@@ -1,0 +1,72 @@
+{
+  "asu": {
+    "url": "/photos/asu.webp",
+    "author": "Beyond My Ken",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:2021_Arizona_State_University,_Tempe_Campus,_Old_Main.jpg"
+  },
+  "bogazici": {
+    "url": "/photos/bogazici.webp",
+    "author": "Khutuck at Turkish Wikipedia",
+    "license": "Public domain",
+    "license_url": null,
+    "source_url": "https://commons.wikimedia.org/wiki/File:Bo%C4%9Fazi%C3%A7i_%C3%9Cniversitesi_Kuzey_Kamp%C3%BCs.JPG"
+  },
+  "hku": {
+    "url": "/photos/hku.webp",
+    "author": "Adon3465",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Main_Building_of_the_University_of_Hong_Kong_and_clock_tower.JPG"
+  },
+  "kaist": {
+    "url": "/photos/kaist.webp",
+    "author": "AhmedAlElq",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:KAIST,_August_2019_1.jpg"
+  },
+  "mit": {
+    "url": "/photos/mit.webp",
+    "author": "Mys 721tx",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Great_Dome,_Massachusetts_Institute_of_Technology,_Aug_2019_(3_by_2).jpg"
+  },
+  "nu-kz": {
+    "url": "/photos/nu-kz.webp",
+    "author": "Dinononozavr1",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Nazarbayev_University_2.jpg"
+  },
+  "snu": {
+    "url": "/photos/snu.webp",
+    "author": "H. Y. Shin 000",
+    "license": "CC0",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Seoul_National_University_20171026_164458.jpg"
+  },
+  "tum": {
+    "url": "/photos/tum.webp",
+    "author": "Robot8A",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:TUM_MI_slides.jpg"
+  },
+  "ucl": {
+    "url": "/photos/ucl.webp",
+    "author": "Diliff",
+    "license": "CC BY-SA 3.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Wilkins_Building_1,_UCL,_London_-_Diliff.jpg"
+  },
+  "university-of-toronto": {
+    "url": "/photos/university-of-toronto.webp",
+    "author": "Ken Eckert",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:University_College_Lawn,_University_of_Toronto,_Canada.jpg"
+  }
+}

@@ -1,0 +1,274 @@
+/* Агент: рассказ о себе, план, подготовка заявки и анкета. */
+[id] {
+  scroll-margin-top: calc(var(--strip) + 16px);
+}
+
+/* --- рассказ о себе --- */
+.about h3 {
+  margin-top: 14px;
+}
+.about label[for] {
+  font-weight: 500;
+}
+.about textarea {
+  margin-top: 12px;
+}
+.about .actions {
+  margin-top: 16px;
+}
+.about .points {
+  margin-top: 8px;
+}
+.about .ticks {
+  margin: 6px 0 14px;
+}
+.about .note[role='status']:not(:empty) {
+  margin-top: 12px;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* --- план и заявки --- */
+.agent {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+  margin-top: 36px;
+}
+.agent h2 {
+  margin-bottom: 8px;
+}
+.plan li {
+  gap: 14px;
+  border-top: 1px solid var(--line);
+}
+.plan li:first-child {
+  border-top: 0;
+}
+.plan a {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 11px 0;
+  line-height: 1.35;
+}
+.plan svg {
+  flex: none;
+  color: var(--muted);
+}
+.plan label > span,
+.plan a > span {
+  min-width: 0;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.plan small {
+  font-weight: 400;
+}
+.plan .due {
+  flex: none;
+  color: var(--muted);
+  font-size: 14px;
+}
+.plan .pill {
+  flex: none;
+}
+.cases li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+}
+.cases li:first-child {
+  border-top: 0;
+}
+.cases li > div:last-child {
+  flex: 1;
+  min-width: 0;
+}
+.cases .meter {
+  margin: 8px 0 6px;
+}
+
+/* --- подготовка заявки --- */
+.prepare .block > h2 + .note {
+  margin-bottom: 10px;
+}
+.checks h3 {
+  margin: 16px 0 4px;
+  font-size: 15px;
+}
+.checks li {
+  display: flex;
+  gap: 12px;
+  max-width: 68ch;
+  padding: 7px 0;
+  text-wrap: pretty;
+}
+.checks li > svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--muted);
+}
+.checks [data-weight='stop'] > svg {
+  color: var(--bad);
+}
+.checks [data-weight='risk'] > svg {
+  color: var(--hot);
+}
+.checks [data-weight='ok'] > svg {
+  color: var(--ok);
+}
+.checks .fold {
+  margin-top: 10px;
+}
+.ready {
+  margin-bottom: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-s);
+  background: var(--soft);
+  text-wrap: pretty;
+}
+.prepare .inline-form {
+  max-width: 420px;
+  margin-bottom: 16px;
+}
+.prepare .fold {
+  border-top: 1px solid var(--line);
+}
+.essay label {
+  display: block;
+  margin: 18px 0 6px;
+  font-weight: 500;
+}
+.essay textarea + .note {
+  margin-top: 6px;
+}
+.essay > div + .note,
+.essay .sources {
+  margin-top: 14px;
+}
+.answers h3 {
+  margin: 22px 0 4px;
+}
+.answers li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+.answers li > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.answers li > .note {
+  flex-basis: 100%;
+}
+.answers ul + .note {
+  margin-top: 8px;
+}
+.prepare .when {
+  display: none;
+  margin-top: 16px;
+}
+.prepare aside .timing {
+  margin-bottom: 14px;
+}
+.prepare aside .meter {
+  background: var(--card);
+}
+.prepare aside .steps {
+  margin: 18px 0 8px;
+}
+.prepare aside .steps li {
+  min-height: 26px;
+  margin-bottom: 10px;
+  padding: 2px 0 0 38px;
+  font-size: 14.5px;
+}
+.prepare aside .steps li::before {
+  width: 26px;
+  height: 26px;
+  background: var(--card);
+  font-size: 13px;
+}
+
+/* --- анкета --- */
+.form-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+.form {
+  max-width: 860px;
+  margin-bottom: 16px;
+}
+.form > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 20px;
+}
+.row label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+.row .note {
+  min-height: 27px; /* место под подсказку занято всегда: соседние поля не сдвинутся */
+  padding: 4px 0 2px;
+}
+.row [type='date'] {
+  appearance: none; /* иначе на iPhone поле даты другой высоты */
+}
+
+/* --- стереть данные --- */
+.privacy .btn {
+  margin-top: 12px;
+}
+.privacy .warning {
+  max-width: 62ch;
+  margin-top: 12px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .plan a:hover > span,
+  .cases li:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .plan a:hover small {
+    text-decoration: none;
+  }
+}
+@media (max-width: 1020px) {
+  .agent {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+}
+@media (max-width: 640px) {
+  .form > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .prepare .when {
+    display: block;
+  }
+  .prepare aside .timing {
+    display: none;
+  }
+}

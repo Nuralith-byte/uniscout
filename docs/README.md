@@ -12,8 +12,11 @@
 | [06-api.md](06-api.md) | REST API: эндпоинты, фильтрация, auth |
 | [07-roadmap.md](07-roadmap.md) | Фазы: MVP за 8 недель → фаза 2 → фаза 3 |
 | [08-business.md](08-business.md) | Бизнес-аналитика, воронка, монетизация |
-| [09-deploy.md](09-deploy.md) | Деплой на $0: Vercel + Render + Supabase, ограничения free tier |
+| [09-deploy.md](09-deploy.md) | Деплой на $0: Vercel + Render + Supabase, безопасность, ограничения free tier |
 | [10-risks.md](10-risks.md) | Риски и митигации |
+| [11-grants-and-redesign.md](11-grants-and-redesign.md) | Гранты, дизайн, три языка, карта: почему сделано так |
+| [12-test-site.md](12-test-site.md) | Тестовый сайт и порядок выпуска изменений |
+| [13-agent.md](13-agent.md) | Агент для заявок: что умеет, чего не делает, правила и лимиты |
 | [curation_guide_ru.md](curation_guide_ru.md) | Практический гайд по ручной курации данных |
 | [plan.md](plan.md) | Исходный сводный план (краткая версия всего выше) |
 

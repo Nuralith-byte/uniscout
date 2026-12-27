@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://render.com/schema/render.yaml.json
+# Серверы основного и тестового сайта на Render. Как подключить: docs/09-deploy.md и docs/12-test-site.md
+services:
+  - type: web
+    name: uniscout-api
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    rootDir: backend
+    # Отдельной команды перед запуском на бесплатном тарифе нет, поэтому база обновляется во время сборки
+    buildCommand: pip install -r requirements.txt && alembic upgrade head && python -m app.ingest.seed_scholarships
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass # версия, не прошедшая проверки GitHub, на сайт не попадёт
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: ENV
+        value: prod
+      - key: DATABASE_URL # Render спросит при создании: строка подключения из Supabase
+        sync: false
+      - key: CORS_ORIGINS # Render спросит при создании: адрес основного сайта на Vercel
+        sync: false
+      - key: ADMIN_API_KEY
+        generateValue: true
+
+  - type: web
+    name: uniscout-api-test
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: test
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && alembic upgrade head && python -m app.ingest.seed_sample && python -m app.ingest.seed_scholarships
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.16
+      - key: ENV
+        value: test
+      - key: DATABASE_URL # свой файл, при каждой сборке новый: до базы основного сайта отсюда не достать
+        value: sqlite:///./test.db
+      - key: CORS_ORIGINS # Render спросит при создании: адрес тестового сайта на Vercel
+        sync: false

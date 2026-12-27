@@ -1,21 +1,30 @@
 {
-  "_comment": "ДЕМО-ДАННЫЕ для локальной разработки. Цифры приблизительные и НЕ проверены — перед публикацией каждый вуз проходит ручную курацию по официальному сайту (см. docs/curation_guide_ru.md). data_source='sample' помечает их как черновые.",
+  "_comment": "ДЕМО-ДАННЫЕ для локальной разработки. Строки без source_url приблизительные и НЕ проверены. Строки с source_url сверены с официальной страницей в день last_verified_at. Перед публикацией каждый вуз проходит ручную курацию (см. docs/curation_guide_ru.md). data_source='sample' помечает вуз как черновой.",
   "universities": [
     {
       "slug": "mit",
       "name_en": "Massachusetts Institute of Technology",
       "name_ru": "Массачусетский технологический институт",
+      "name_kk": "Массачусетс технологиялық институты",
+      "short_name": "MIT",
       "aliases": ["МИТ", "MIT", "Массачусетс"],
       "country_code": "US",
       "city": "Cambridge, MA",
+      "city_ru": "Кембридж",
+      "city_kk": "Кембридж",
+      "lat": 42.3601,
+      "lon": -71.0942,
+      "timezone": "America/New_York",
       "website_url": "https://www.mit.edu",
       "apply_url": "https://apply.mitadmissions.org",
       "application_system": "direct",
-      "description_ru": "Ведущий технологический вуз мира. Need-blind для международных студентов — полная стипендия при необходимости.",
+      "description_ru": "Один из сильнейших технических вузов мира. При приёме не смотрит на доход семьи и закрывает всю сумму, которой ей не хватает, иностранцам тоже.",
+      "description_kk": "Әлемдегі ең мықты техникалық университеттердің бірі. Қабылдау кезінде отбасы табысына қарамайды және жетпейтін соманы толық жабады, шетелдіктерге де.",
+      "description_en": "One of the strongest technical universities in the world. It does not look at family income when admitting and covers everything the family cannot pay, for international students too.",
       "rankings": {"qs": 1},
-      "requirements": {"degree_level": "bachelor", "sat_p25": 1520, "sat_p75": 1580, "sat_required": "required", "ielts_min": 7.5, "toefl_ibt_min": 90, "extracurriculars_weight": "important", "notes_ru": "Очень сильный акцент на олимпиады и проекты."},
+      "requirements": {"degree_level": "bachelor", "sat_p25": 1520, "sat_p75": 1580, "sat_required": "required", "ielts_min": 7.5, "toefl_ibt_min": 90, "extracurriculars_weight": "important", "notes_ru": "Очень важны олимпиады и собственные проекты.", "notes_kk": "Олимпиадалар мен өз жобаларыңыз өте маңызды.", "notes_en": "Olympiads and your own projects matter a lot."},
       "costs": [
-        {"cost_type": "tuition_year", "amount": 61990, "currency": "USD"},
+        {"cost_type": "tuition_year", "amount": 66720, "currency": "USD"},
         {"cost_type": "application_fee", "amount": 75, "currency": "USD"},
         {"cost_type": "living_estimate_year", "amount": 21000, "currency": "USD"}
       ],
@@ -28,180 +37,275 @@
       "slug": "kaist",
       "name_en": "KAIST",
       "name_ru": "КАИСТ (Корейский институт передовых технологий)",
+      "name_kk": "КАИСТ (Корея озық технологиялар институты)",
+      "short_name": "KAIST",
       "aliases": ["каист", "KAIST", "Корейский институт науки и технологий"],
       "country_code": "KR",
       "city": "Daejeon",
+      "city_ru": "Тэджон",
+      "city_kk": "Тэджон",
+      "lat": 36.3721,
+      "lon": 127.3604,
+      "timezone": "Asia/Seoul",
       "website_url": "https://www.kaist.ac.kr",
-      "apply_url": "https://apply.kaist.ac.kr",
+      "apply_url": "https://univapply.kaist.ac.kr",
       "application_system": "direct",
-      "description_ru": "Топ-вуз Кореи по инженерии. Обучение на английском, щедрые стипендии для иностранцев, SAT не обязателен.",
+      "description_ru": "Сильнейший инженерный вуз Кореи. Учат на английском, иностранцам оплачивают учёбу и дают 350 000 вон в месяц.",
+      "description_kk": "Кореяның ең мықты инженерлік университеті. Ағылшын тілінде оқытады, шетелдіктердің оқуын төлейді және айына 350 000 вон береді.",
+      "description_en": "Korea's leading engineering university. It teaches in English, and international students get free tuition and 350,000 won a month.",
       "rankings": {"qs": 53},
-      "requirements": {"degree_level": "bachelor", "sat_required": "optional", "ielts_min": 6.5, "toefl_ibt_min": 83, "extracurriculars_weight": "considered", "notes_ru": "Принимают без SAT — по школьным оценкам, мотивации и рекомендациям."},
+      "requirements": {"degree_level": "bachelor", "sat_required": "optional", "ielts_min": 6.5, "toefl_ibt_min": 83, "extracurriculars_weight": "considered", "notes_ru": "Принимают и без SAT: смотрят на школьные оценки, мотивацию и рекомендации. Duolingo не принимают.", "notes_kk": "SAT-сыз да қабылдайды: мектеп бағаларына, мотивацияға және ұсыныстарға қарайды. Duolingo қабылданбайды.", "notes_en": "You can apply without SAT: they look at school grades, motivation and references. Duolingo is not accepted."},
       "costs": [
         {"cost_type": "tuition_year", "amount": 8000000, "currency": "KRW"},
-        {"cost_type": "application_fee", "amount": 80, "currency": "USD"},
+        {"cost_type": "application_fee", "amount": 80, "currency": "USD", "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline", "last_verified_at": "2026-12-27"},
         {"cost_type": "living_estimate_year", "amount": 9000000, "currency": "KRW"}
       ],
       "deadlines": [
-        {"round_name": "Early", "deadline_date": "2026-09-11", "intake_term": "Spring 2027"},
-        {"round_name": "Regular", "deadline_date": "2027-01-08", "intake_term": "Fall 2027"}
+        {"round_name": "Early", "deadline_date": "2026-10-22", "intake_term": "Fall 2027", "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline", "last_verified_at": "2026-12-27"},
+        {"round_name": "Regular", "deadline_date": "2027-01-14", "intake_term": "Fall 2027", "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline", "last_verified_at": "2026-12-27"}
       ]
     },
     {
       "slug": "nu-kz",
       "name_en": "Nazarbayev University",
       "name_ru": "Назарбаев Университет",
+      "name_kk": "Назарбаев Университеті",
+      "short_name": "NU",
       "aliases": ["НУ", "Назарбаев"],
       "country_code": "KZ",
       "city": "Astana",
+      "city_ru": "Астана",
+      "city_kk": "Астана",
+      "lat": 51.0906,
+      "lon": 71.3982,
+      "timezone": "Asia/Almaty",
       "website_url": "https://nu.edu.kz",
       "apply_url": "https://admissions.nu.edu.kz",
       "application_system": "direct",
-      "description_ru": "Для сравнения с зарубежными: англоязычный вуз в Казахстане, Foundation-год, гранты покрывают обучение.",
-      "requirements": {"degree_level": "bachelor", "sat_required": "optional", "ielts_min": 6.5, "toefl_ibt_min": 79, "extracurriculars_weight": "considered", "notes_ru": "Принимают IELTS/SAT или внутренние экзамены NUET."},
+      "description_ru": "Англоязычный вуз в Астане с подготовительным годом Foundation. Грант полностью оплачивает учёбу.",
+      "description_kk": "Астанадағы ағылшын тілінде оқытатын университет, дайындық Foundation жылы бар. Грант оқуды толық төлейді.",
+      "description_en": "An English-language university in Astana with a preparatory Foundation year. The grant covers full tuition.",
+      "requirements": {"degree_level": "bachelor", "sat_required": "optional", "ielts_min": 6.0, "extracurriculars_weight": "considered", "notes_ru": "Нужен IELTS и один из экзаменов: NUET, SAT от 1240, ACT от 26, IB, A-level или NIS.", "notes_kk": "IELTS және емтихандардың бірі керек: NUET, SAT 1240-тан, ACT 26-дан, IB, A-level немесе NIS.", "notes_en": "You need IELTS and one of these exams: NUET, SAT from 1240, ACT from 26, IB, A-levels or NIS.", "sat_min": 1240, "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/financial-aid-end-scholarships/", "last_verified_at": "2026-12-27"},
       "costs": [
-        {"cost_type": "tuition_year", "amount": 7000000, "currency": "KZT"},
-        {"cost_type": "application_fee", "amount": 0, "currency": "KZT"}
+        {"cost_type": "tuition_year", "amount": 15000, "currency": "USD", "source_url": "https://nu.edu.kz/admissions/fees-and-funding/", "last_verified_at": "2026-12-27"},
+        {"cost_type": "application_fee", "amount": 10000, "currency": "KZT", "source_url": "https://nu.edu.kz/admissions/fees-and-funding/", "last_verified_at": "2026-12-27"}
       ],
-      "deadlines": [{"round_name": "Main", "deadline_date": "2027-03-01", "intake_term": "Fall 2027"}]
+      "deadlines": [
+        {"round_name": "Main", "deadline_date": "2027-02-02", "intake_term": "Fall 2027", "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/regular-admissions/", "last_verified_at": "2026-12-27"}
+      ]
     },
     {
       "slug": "university-of-toronto",
       "name_en": "University of Toronto",
       "name_ru": "Университет Торонто",
+      "name_kk": "Торонто университеті",
+      "short_name": "UofT",
       "aliases": ["Торонто", "UofT"],
       "country_code": "CA",
       "city": "Toronto",
+      "city_ru": "Торонто",
+      "city_kk": "Торонто",
+      "lat": 43.6629,
+      "lon": -79.3957,
+      "timezone": "America/Toronto",
       "website_url": "https://www.utoronto.ca",
       "apply_url": "https://future.utoronto.ca/apply",
       "application_system": "direct",
-      "description_ru": "Крупнейший вуз Канады. SAT не обязателен для казахстанского аттестата, важен средний балл.",
+      "description_ru": "Крупнейший вуз Канады. С казахстанским аттестатом SAT не нужен, важен средний балл.",
+      "description_kk": "Канаданың ең ірі университеті. Қазақстандық аттестатпен SAT қажет емес, орташа балл маңызды.",
+      "description_en": "Canada's largest university. With a Kazakhstan school certificate you do not need SAT, your average grade matters.",
       "rankings": {"qs": 25},
-      "requirements": {"degree_level": "bachelor", "sat_required": "not_used", "ielts_min": 6.5, "toefl_ibt_min": 89, "gpa_min": 4.5, "extracurriculars_weight": "considered", "notes_ru": "Оценивают аттестат и ЕНТ; для CS/инженерии конкурс существенно выше."},
+      "requirements": {"degree_level": "bachelor", "sat_required": "not_used", "ielts_min": 6.5, "toefl_ibt_min": 89, "gpa_min": 4.5, "extracurriculars_weight": "considered", "notes_ru": "Оценивают аттестат и ЕНТ. На информатику и инженерию конкурс заметно выше.", "notes_kk": "Аттестат пен ҰБТ-ға қарайды. Информатика мен инженерияға конкурс айтарлықтай жоғары.", "notes_en": "They look at your school certificate and UNT. Computer science and engineering are much more competitive."},
       "costs": [
         {"cost_type": "tuition_year", "amount": 61720, "currency": "CAD"},
         {"cost_type": "application_fee", "amount": 180, "currency": "CAD"},
         {"cost_type": "living_estimate_year", "amount": 20000, "currency": "CAD"}
       ],
-      "deadlines": [{"round_name": "Regular", "deadline_date": "2027-01-15", "intake_term": "Fall 2027"}]
+      "deadlines": [
+        {"round_name": "Regular", "deadline_date": "2027-01-15", "intake_term": "Fall 2027"}
+      ]
     },
     {
       "slug": "tum",
       "name_en": "Technical University of Munich",
       "name_ru": "Технический университет Мюнхена",
+      "name_kk": "Мюнхен техникалық университеті",
+      "short_name": "TUM",
       "aliases": ["ТУМ", "TUM", "Мюнхен"],
       "country_code": "DE",
       "city": "Munich",
+      "city_ru": "Мюнхен",
+      "city_kk": "Мюнхен",
+      "lat": 48.1497,
+      "lon": 11.5679,
+      "timezone": "Europe/Berlin",
       "website_url": "https://www.tum.de",
       "apply_url": "https://www.tum.de/en/studies/application",
       "application_system": "direct",
-      "description_ru": "Топ-вуз Германии. Обучение почти бесплатное (семестровый взнос), но нужен Studienkolleg или 1-2 курса вуза для казахстанского аттестата.",
+      "description_ru": "Один из лучших технических вузов Германии. Студенты не из ЕС платят 2 300–3 400 € за семестр, но от оплаты можно освободиться.",
+      "description_kk": "Германияның үздік техникалық университеттерінің бірі. ЕО-дан тыс студенттер семестріне 2 300–3 400 € төлейді, бірақ төлемнен босатылуға болады.",
+      "description_en": "One of the best technical universities in Germany. Non-EU students pay €2,300–3,400 a semester, but the fee can be waived.",
       "rankings": {"qs": 28},
-      "requirements": {"degree_level": "bachelor", "sat_required": "not_used", "ielts_min": 6.5, "extracurriculars_weight": "none", "notes_ru": "Для бакалавриата на немецком нужен TestDaF/DSH. Казахстанский аттестат требует Studienkolleg."},
+      "requirements": {"degree_level": "bachelor", "sat_required": "not_used", "ielts_min": 6.5, "extracurriculars_weight": "none", "notes_ru": "Казахстанского аттестата не хватает: сначала нужен Studienkolleg или 1–2 курса вуза. Для программ на немецком нужен TestDaF или DSH.", "notes_kk": "Қазақстандық аттестат жеткіліксіз: алдымен Studienkolleg немесе университеттің 1–2 курсы керек. Неміс тіліндегі бағдарламаларға TestDaF немесе DSH қажет.", "notes_en": "A Kazakhstan school certificate is not enough: you first need a Studienkolleg or 1–2 years at a university. Programmes in German need TestDaF or DSH."},
       "costs": [
-        {"cost_type": "tuition_year", "amount": 6000, "currency": "EUR"},
+        {"cost_type": "tuition_year", "amount": 4600, "currency": "EUR", "amount_max": 6800, "source_url": "https://www.tum.de/en/studies/fees/tuition", "last_verified_at": "2026-12-27"},
         {"cost_type": "application_fee", "amount": 0, "currency": "EUR"},
         {"cost_type": "living_estimate_year", "amount": 12000, "currency": "EUR"}
       ],
-      "deadlines": [{"round_name": "Winter intake", "deadline_date": "2027-05-31", "intake_term": "Winter 2027/28"}]
+      "deadlines": [
+        {"round_name": "Winter intake", "deadline_date": "2027-05-31", "intake_term": "Winter 2027/28"}
+      ]
     },
     {
       "slug": "ucl",
       "name_en": "University College London",
       "name_ru": "Университетский колледж Лондона",
+      "name_kk": "Лондон университеттік колледжі",
+      "short_name": "UCL",
       "aliases": ["УКЛ", "UCL", "Лондон"],
       "country_code": "GB",
       "city": "London",
+      "city_ru": "Лондон",
+      "city_kk": "Лондон",
+      "lat": 51.5246,
+      "lon": -0.134,
+      "timezone": "Europe/London",
       "website_url": "https://www.ucl.ac.uk",
       "apply_url": "https://www.ucas.com",
       "application_system": "ucas",
-      "description_ru": "Топ-10 мира, подача через UCAS. Казахстанский аттестат обычно требует Foundation-год или A-levels/IB.",
+      "description_ru": "Входит в десятку лучших вузов мира, заявку подают через UCAS. С казахстанским аттестатом обычно нужен подготовительный год Foundation, A-level или IB.",
+      "description_kk": "Әлемнің үздік он университетінің қатарында, өтінім UCAS арқылы беріледі. Қазақстандық аттестатпен әдетте дайындық Foundation жылы, A-level немесе IB керек.",
+      "description_en": "In the world's top ten, you apply through UCAS. With a Kazakhstan school certificate you usually need a Foundation year, A-levels or IB.",
       "rankings": {"qs": 9},
-      "requirements": {"degree_level": "bachelor", "sat_required": "not_used", "ielts_min": 7.0, "extracurriculars_weight": "considered", "notes_ru": "Через UCAS (до 5 вузов одной заявкой, ~28 GBP). Нужен Foundation или IB/A-levels."},
+      "requirements": {"degree_level": "bachelor", "sat_required": "not_used", "ielts_min": 7.0, "extracurriculars_weight": "considered", "notes_ru": "Одной заявкой UCAS можно подать в пять вузов.", "notes_kk": "Бір UCAS өтінімімен бес университетке тапсыруға болады.", "notes_en": "One UCAS application covers five universities."},
       "costs": [
         {"cost_type": "tuition_year", "amount": 31000, "currency": "GBP"},
         {"cost_type": "application_fee", "amount": 28, "currency": "GBP"},
         {"cost_type": "living_estimate_year", "amount": 16000, "currency": "GBP"}
       ],
-      "deadlines": [{"round_name": "UCAS Equal Consideration", "deadline_date": "2027-01-27", "intake_term": "Fall 2027"}]
+      "deadlines": [
+        {"round_name": "UCAS Equal Consideration", "deadline_date": "2027-01-13", "intake_term": "Fall 2027"}
+      ]
     },
     {
       "slug": "bogazici",
       "name_en": "Bogazici University",
       "name_ru": "Босфорский университет",
+      "name_kk": "Босфор университеті",
+      "short_name": "BOUN",
       "aliases": ["Богазичи", "Босфор", "Bogazici"],
       "country_code": "TR",
       "city": "Istanbul",
+      "city_ru": "Стамбул",
+      "city_kk": "Ыстанбұл",
+      "lat": 41.0833,
+      "lon": 29.05,
+      "timezone": "Europe/Istanbul",
       "website_url": "https://bogazici.edu.tr",
-      "apply_url": "https://intadmissions.bogazici.edu.tr",
+      "apply_url": "https://adaylar.bogazici.edu.tr/en-EN/Page/Admissions/StudentsFromAbroad/All",
       "application_system": "direct",
-      "description_ru": "Сильнейший англоязычный вуз Турции. Принимает SAT, низкая стоимость, много казахстанцев.",
-      "requirements": {"degree_level": "bachelor", "sat_min": 1300, "sat_required": "required", "ielts_min": 6.5, "toefl_ibt_min": 79, "extracurriculars_weight": "none", "notes_ru": "Конкурс по SAT; для стипендий Türkiye Burslari — отдельная подача."},
+      "description_ru": "Один из сильнейших вузов Турции, учат на английском. Своих стипендий иностранцам не даёт, но можно подать на Türkiye Bursları.",
+      "description_kk": "Түркияның ең мықты университеттерінің бірі, ағылшын тілінде оқытады. Шетелдіктерге өз стипендиясын бермейді, бірақ Türkiye Bursları-на өтінім беруге болады.",
+      "description_en": "One of Türkiye's strongest universities, taught in English. It gives no scholarships of its own to international students, but you can apply for Türkiye Bursları.",
+      "requirements": {"degree_level": "bachelor", "sat_min": 1300, "sat_required": "required", "ielts_min": 6.5, "toefl_ibt_min": 79, "extracurriculars_weight": "none", "notes_ru": "Отбирают по баллам SAT. На Türkiye Bursları подают отдельно.", "notes_kk": "SAT балдары бойынша іріктейді. Türkiye Bursları-на бөлек өтінім беріледі.", "notes_en": "They select by SAT score. Türkiye Bursları needs a separate application."},
       "costs": [
-        {"cost_type": "tuition_year", "amount": 60000, "currency": "TRY"},
-        {"cost_type": "application_fee", "amount": 30, "currency": "USD"}
+        {"cost_type": "tuition_year", "amount": 8000, "currency": "USD", "amount_max": 10000, "source_url": "https://intl.bogazici.edu.tr/tuition-undergraduate-and-graduate-degree-programs", "last_verified_at": "2026-12-27"},
+        {"cost_type": "application_fee", "amount": 100, "currency": "EUR", "source_url": "https://intl.bogazici.edu.tr/tuition-undergraduate-and-graduate-degree-programs", "last_verified_at": "2026-12-27"}
       ],
-      "deadlines": [{"round_name": "International", "deadline_date": "2027-06-15", "intake_term": "Fall 2027"}]
+      "deadlines": [
+        {"round_name": "International", "deadline_date": "2027-06-15", "intake_term": "Fall 2027"}
+      ]
     },
     {
       "slug": "hku",
       "name_en": "University of Hong Kong",
       "name_ru": "Гонконгский университет",
+      "name_kk": "Гонконг университеті",
+      "short_name": "HKU",
       "aliases": ["ГКУ", "HKU", "Гонконг"],
       "country_code": "HK",
       "city": "Hong Kong",
+      "city_ru": "Гонконг",
+      "city_kk": "Гонконг",
+      "lat": 22.283,
+      "lon": 114.1371,
+      "timezone": "Asia/Hong_Kong",
       "website_url": "https://www.hku.hk",
       "apply_url": "https://admissions.hku.hk",
       "application_system": "direct",
-      "description_ru": "Топ-вуз Азии, обучение на английском, щедрые стипендии для международных студентов с высоким SAT.",
+      "description_ru": "Один из сильнейших вузов Азии, учат на английском. Стипендия Belt and Road оплачивает до 100% учёбы, Казахстан в списке стран есть.",
+      "description_kk": "Азияның ең мықты университеттерінің бірі, ағылшын тілінде оқытады. Belt and Road стипендиясы оқудың 100%-на дейін төлейді, Қазақстан елдер тізімінде бар.",
+      "description_en": "One of Asia's strongest universities, taught in English. The Belt and Road Scholarship pays up to 100% of tuition, and Kazakhstan is on the list.",
       "rankings": {"qs": 17},
-      "requirements": {"degree_level": "bachelor", "sat_min": 1350, "sat_p25": 1400, "sat_p75": 1550, "sat_required": "required", "ielts_min": 6.5, "toefl_ibt_min": 93, "extracurriculars_weight": "considered"},
+      "requirements": {"degree_level": "bachelor", "sat_min": 1350, "sat_p25": 1400, "sat_p75": 1550, "sat_required": "required", "ielts_min": 6.5, "toefl_ibt_min": 93, "extracurriculars_weight": "considered", "notes_ru": "Технические и естественные факультеты стоят 280 000 HKD в год, гуманитарные 250 000, медицина 590 000.", "notes_kk": "Техникалық және жаратылыстану факультеттері жылына 280 000 HKD, гуманитарлық 250 000, медицина 590 000.", "notes_en": "Engineering and science cost HK$280,000 a year, humanities 250,000, medicine 590,000."},
       "costs": [
-        {"cost_type": "tuition_year", "amount": 182000, "currency": "HKD"},
+        {"cost_type": "tuition_year", "amount": 250000, "currency": "HKD", "amount_max": 590000, "source_url": "https://admissions.hku.hk/fees-and-scholarships/fees", "last_verified_at": "2026-12-27"},
         {"cost_type": "application_fee", "amount": 450, "currency": "HKD"}
       ],
       "deadlines": [
-        {"round_name": "Early", "deadline_date": "2026-11-18", "intake_term": "Fall 2027"},
-        {"round_name": "Main", "deadline_date": "2027-01-14", "intake_term": "Fall 2027"}
+        {"round_name": "Early", "deadline_date": "2026-11-25", "intake_term": "Fall 2027", "source_url": "https://admissions.hku.hk/apply/international-qualifications", "last_verified_at": "2026-12-27"},
+        {"round_name": "Rolling", "deadline_date": "2027-08-25", "intake_term": "Fall 2027", "source_url": "https://admissions.hku.hk/apply/international-qualifications", "last_verified_at": "2026-12-27"}
       ]
     },
     {
       "slug": "asu",
       "name_en": "Arizona State University",
       "name_ru": "Университет штата Аризона",
+      "name_kk": "Аризона штатының университеті",
+      "short_name": "ASU",
       "aliases": ["АСУ", "ASU", "Аризона"],
       "country_code": "US",
       "city": "Tempe, AZ",
+      "city_ru": "Темпе",
+      "city_kk": "Темпе",
+      "lat": 33.4242,
+      "lon": -111.9281,
+      "timezone": "America/Phoenix",
       "website_url": "https://www.asu.edu",
       "apply_url": "https://admission.asu.edu/apply",
       "application_system": "common_app",
-      "description_ru": "Большой государственный вуз с высоким процентом зачисления и стипендиями за академические успехи — реалистичный вариант.",
-      "requirements": {"degree_level": "bachelor", "sat_required": "optional", "ielts_min": 6.0, "toefl_ibt_min": 61, "extracurriculars_weight": "none", "notes_ru": "Admission rate ~90%. Merit-стипендии считаются автоматически по GPA/SAT."},
+      "description_ru": "Большой государственный вуз, который принимает большинство заявителей. Скидку за хорошие оценки считает сам, до 17 500 $ в год.",
+      "description_kk": "Өтінім бергендердің көбін қабылдайтын ірі мемлекеттік университет. Жақсы баға үшін жеңілдікті өзі есептейді, жылына 17 500 $-ға дейін.",
+      "description_en": "A large state university that admits most applicants. It works out the discount for good grades itself, up to $17,500 a year.",
+      "requirements": {"degree_level": "bachelor", "sat_required": "optional", "ielts_min": 6.0, "toefl_ibt_min": 61, "extracurriculars_weight": "none", "notes_ru": "Принимают около 90% заявителей. Скидку считают по среднему баллу.", "notes_kk": "Өтінім бергендердің шамамен 90%-ын қабылдайды. Жеңілдік орташа балл бойынша есептеледі.", "notes_en": "About 90% of applicants are admitted. The discount depends on your GPA."},
       "costs": [
         {"cost_type": "tuition_year", "amount": 33000, "currency": "USD"},
         {"cost_type": "application_fee", "amount": 85, "currency": "USD"},
         {"cost_type": "living_estimate_year", "amount": 14000, "currency": "USD"}
       ],
-      "deadlines": [{"round_name": "Rolling", "deadline_date": "2027-05-01", "intake_term": "Fall 2027"}]
+      "deadlines": [
+        {"round_name": "Rolling", "deadline_date": "2027-05-01", "intake_term": "Fall 2027"}
+      ]
     },
     {
       "slug": "snu",
       "name_en": "Seoul National University",
       "name_ru": "Сеульский национальный университет",
+      "name_kk": "Сеул ұлттық университеті",
+      "short_name": "SNU",
       "aliases": ["СНУ", "SNU", "Сеул"],
       "country_code": "KR",
       "city": "Seoul",
+      "city_ru": "Сеул",
+      "city_kk": "Сеул",
+      "lat": 37.4598,
+      "lon": 126.9519,
+      "timezone": "Asia/Seoul",
       "website_url": "https://www.snu.ac.kr",
       "apply_url": "https://admission.snu.ac.kr",
       "application_system": "direct",
-      "description_ru": "Главный вуз Кореи. Часть программ на английском; для корееязычных нужен TOPIK.",
+      "description_ru": "Главный вуз Кореи. Часть программ идёт на английском, для остальных нужен корейский.",
+      "description_kk": "Кореяның басты университеті. Бағдарламалардың бір бөлігі ағылшын тілінде, қалғандарына корей тілі керек.",
+      "description_en": "Korea's leading university. Some programmes are in English, the rest need Korean.",
       "rankings": {"qs": 31},
-      "requirements": {"degree_level": "bachelor", "sat_required": "optional", "ielts_min": 6.0, "toefl_ibt_min": 80, "extracurriculars_weight": "considered", "extra": {"topik_level": 3}, "notes_ru": "Для программ на корейском — TOPIK 3+; стипендии GKS покрывают всё."},
+      "requirements": {"degree_level": "bachelor", "sat_required": "optional", "ielts_min": 6.0, "toefl_ibt_min": 80, "extracurriculars_weight": "considered", "extra": {"topik_level": 3}, "notes_ru": "Для программ на корейском нужен TOPIK 3 или выше.", "notes_kk": "Корей тіліндегі бағдарламаларға TOPIK 3 немесе одан жоғары керек.", "notes_en": "Programmes in Korean need TOPIK 3 or higher."},
       "costs": [
         {"cost_type": "tuition_year", "amount": 6000000, "currency": "KRW"},
         {"cost_type": "application_fee", "amount": 70000, "currency": "KRW"}
       ],
-      "deadlines": [{"round_name": "International", "deadline_date": "2026-10-02", "intake_term": "Spring 2027"}]
+      "deadlines": [
+        {"round_name": "International", "deadline_date": "2026-10-02", "intake_term": "Spring 2027"}
+      ]
     }
   ]
 }

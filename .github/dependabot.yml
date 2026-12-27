@@ -1,0 +1,17 @@
+# Раз в неделю предлагает обновления библиотек. Уязвимые чинит сразу, если в настройках
+# репозитория включены Dependabot alerts и security updates (Settings -> Advanced Security).
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /backend
+    schedule: { interval: weekly }
+    groups:
+      backend: { patterns: ['*'] }
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule: { interval: weekly }
+    groups:
+      frontend: { patterns: ['*'] }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }

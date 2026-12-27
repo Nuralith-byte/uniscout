@@ -49,8 +49,8 @@ def enrich(db, client: httpx.Client, api_key: str, uni: University) -> bool:
     tuition = data.get("latest.cost.tuition.out_of_state")
 
     uni.external_ids = {**(uni.external_ids or {}), "scorecard_id": data["id"]}
-    uni.data_source = "college_scorecard"
-    uni.last_verified_at = date.today()
+    # data_source и last_verified_at самого вуза не трогаем: Scorecard даёт только SAT и tuition,
+    # а дедлайны, IELTS и ссылки от этого проверенными не становятся
 
     req = db.scalars(
         select(AdmissionRequirement).where(

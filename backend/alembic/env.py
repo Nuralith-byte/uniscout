@@ -19,9 +19,11 @@ from app.core.config import settings  # noqa: E402
 from app.core.db import Base  # noqa: E402
 from app.modules.catalog import models as _catalog  # noqa: F401,E402
 from app.modules.favorites import models as _favorites  # noqa: F401,E402
+from app.modules.scholarships import models as _scholarships  # noqa: F401,E402
 from app.modules.users import models as _users  # noqa: F401,E402
 
-config.set_main_option("sqlalchemy.url", settings.database_url)
+# %% — для configparser: в пароле из Supabase спецсимволы закодированы как %40
+config.set_main_option("sqlalchemy.url", settings.database_url.replace("%", "%%"))
 target_metadata = Base.metadata
 
 # other values from the config, defined by the needs of env.py,

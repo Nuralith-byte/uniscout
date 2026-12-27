@@ -1,0 +1,958 @@
+{
+  "_comment": "Гранты, скидки и возможности. Как заполнять: docs/curation_guide_ru.md. Значения level и dates_status: docs/11-grants-and-redesign.md. who и how: один пункт на строку.",
+  "scholarships": [
+    {
+      "slug": "kz-state-grant",
+      "kind": "grant", "level": "full", "provider": "kz_state", "country_code": "KZ",
+      "degree_levels": ["bachelor"], "universities": [],
+      "coverage": {"tuition": "full", "stipend": {"amount": 52372, "currency": "KZT", "period": "month"}},
+      "title": {
+        "ru": "Государственный грант по ЕНТ",
+        "kk": "ҰБТ бойынша мемлекеттік грант",
+        "en": "Kazakhstan state grant (UNT exam)"
+      },
+      "summary": {
+        "ru": "Бесплатная учёба в вузах Казахстана и стипендия 52 372 ₸ в месяц, для будущих педагогов и медиков 84 000 ₸. На 2026/27 год выделили 75 371 грант на бакалавриат.",
+        "kk": "Қазақстан университеттерінде тегін оқу және айына 52 372 ₸ стипендия, болашақ педагогтер мен медиктерге 84 000 ₸. 2026/27 оқу жылына бакалавриатқа 75 371 грант бөлінді.",
+        "en": "Free study at universities in Kazakhstan and a stipend of 52,372 ₸ a month, 84,000 ₸ for future teachers and medics. 75,371 bachelor grants were given for 2026/27."
+      },
+      "who": {
+        "ru": "Сдал ЕНТ и набрал минимум: 50 баллов для большинства вузов, 65 для национальных, 70 на медицину, 75 на педагогику и право\nУ некоторых вузов минимум выше, проверь свой",
+        "kk": "ҰБТ тапсырып, ең төменгі балды жинағандар: көптеген университетке 50, ұлттық университеттерге 65, медицинаға 70, педагогика мен құқыққа 75\nКейбір университеттерде талап жоғары, өз университетіңізді тексеріңіз",
+        "en": "You passed the UNT with the minimum score: 50 for most universities, 65 for national ones, 70 for medicine, 75 for teaching and law\nSome universities ask for more, check yours"
+      },
+      "how": {
+        "ru": "Сдай ЕНТ и сохрани сертификат\nСравни свой балл с проходными баллами прошлого года\nПодай заявление на конкурс через eGov, в 2026 году это было 13–20 июля\nЖди результат, в 2026 году он вышел 7 августа",
+        "kk": "ҰБТ тапсырып, сертификатты сақтаңыз\nБалыңызды өткен жылғы өту балдарымен салыстырыңыз\neGov арқылы конкурсқа өтініш беріңіз, 2026 жылы бұл 13–20 шілде болды\nНәтижені күтіңіз, 2026 жылы ол 7 тамызда шықты",
+        "en": "Take the UNT and keep the certificate\nCompare your score with last year's cut-offs\nApply for the contest through eGov, in 2026 it ran 13–20 July\nWait for the result, in 2026 it came out on 7 August"
+      },
+      "note": {
+        "ru": "Цифры за 2026/27 год. На 2027 год правила могут измениться.",
+        "kk": "Сандар 2026/27 оқу жылына арналған. 2027 жылы ережелер өзгеруі мүмкін.",
+        "en": "Figures are for 2026/27. The rules may change for 2027."
+      },
+      "opens_on": "2027-07-13", "closes_on": "2027-07-20", "dates_status": "estimated",
+      "apply_url": "https://egov.kz",
+      "source_url": "https://testcenter.kz/?page_id=23112",
+      "extra_sources": [
+        "https://zakon.uchet.kz/rus/docs/P2600000681",
+        "https://www.zakon.kz/pravo/6516171-izmenilis-pravila-prisuzhdeniya-grantov-dlya-oplaty-obrazovaniya.html",
+        "https://www.zakon.kz/sobytiia/6527367-v-kazakhstane-raspredelili-bolee-75-tysyach-obrazovatelnykh-grantov.html"
+      ],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "serpin",
+      "kind": "grant", "level": "full", "provider": "kz_state", "country_code": "KZ",
+      "degree_levels": ["bachelor"], "universities": [],
+      "coverage": {"tuition": "full", "stipend": true, "housing": "if_available"},
+      "title": {
+        "ru": "Серпін: учёба в другом регионе",
+        "kk": "Серпін: басқа өңірде оқу",
+        "en": "Serpin: study in another region"
+      },
+      "summary": {
+        "ru": "Грант для выпускников сельских школ юга: учёба, стипендия и, если есть места, общежитие в вузах севера, востока и центра страны. В 2026 году было 2 180 грантов.",
+        "kk": "Оңтүстіктегі ауыл мектептерінің түлектеріне арналған грант: елдің солтүстігі, шығысы мен орталығындағы университеттерде оқу, стипендия және орын болса, жатақхана. 2026 жылы 2 180 грант болды.",
+        "en": "A grant for rural school leavers from the south: tuition, a stipend and, if there is room, a dormitory at universities in the north, east and centre. There were 2,180 grants in 2026."
+      },
+      "who": {
+        "ru": "Выпускник сельской школы из Туркестанской, Кызылординской, Жамбылской, Алматинской области или области Жетісу\nЕНТ от 50 баллов, на педагогику от 75\nГотов отработать 2 года после учёбы",
+        "kk": "Түркістан, Қызылорда, Жамбыл, Алматы немесе Жетісу облысындағы ауыл мектебінің түлегі\nҰБТ кемінде 50 балл, педагогикаға кемінде 75\nОқудан кейін 2 жыл жұмыс істеуге дайын",
+        "en": "A graduate of a rural school in Turkistan, Kyzylorda, Zhambyl, Almaty or Zhetisu region\nUNT score from 50, for teaching from 75\nReady to work for 2 years after graduation"
+      },
+      "how": {
+        "ru": "Сдай ЕНТ\nВыбери вуз из списка программы на севере, востоке или в центре\nУточни сроки и список специальностей в приёмной комиссии",
+        "kk": "ҰБТ тапсырыңыз\nСолтүстік, шығыс немесе орталықтағы бағдарлама тізімінен университет таңдаңыз\nМерзімі мен мамандықтар тізімін қабылдау комиссиясынан нақтылаңыз",
+        "en": "Take the UNT\nPick a university from the programme's list in the north, east or centre\nAsk the admissions office for the dates and the list of majors"
+      },
+      "note": {
+        "ru": "Условия взяты с портала postupi.kz, а не с официального сайта.",
+        "kk": "Шарттар ресми сайттан емес, postupi.kz порталынан алынды.",
+        "en": "The terms come from the postupi.kz portal, not from an official site."
+      },
+      "dates_status": "unknown",
+      "source_url": "https://postupi.kz/news/abiturientu/programma-serpin",
+      "extra_sources": ["https://www.zakon.kz/sobytiia/6527367-v-kazakhstane-raspredelili-bolee-75-tysyach-obrazovatelnykh-grantov.html"],
+      "is_official_source": false, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "akimat-grants",
+      "kind": "grant", "level": "tuition", "provider": "kz_state", "country_code": "KZ",
+      "degree_levels": ["bachelor", "master"], "universities": [],
+      "coverage": {"tuition": "full"},
+      "title": {
+        "ru": "Гранты акиматов",
+        "kk": "Әкімдік гранттары",
+        "en": "Regional government (akimat) grants"
+      },
+      "summary": {
+        "ru": "Акиматы оплачивают учёбу по профессиям, которых не хватает в регионе. В 2026 году выделили 2 392 гранта: Астана 303, Шымкент 285, Восточный Казахстан 270, Западный 211, Абай и Туркестанская область по 200.",
+        "kk": "Әкімдіктер өңірге жетіспейтін мамандықтар бойынша оқуды төлейді. 2026 жылы 2 392 грант бөлінді: Астана 303, Шымкент 285, Шығыс Қазақстан 270, Батыс Қазақстан 211, Абай және Түркістан облыстары 200-ден.",
+        "en": "Akimats pay for degrees their region is short of. In 2026 there were 2,392 grants: Astana 303, Shymkent 285, East Kazakhstan 270, West Kazakhstan 211, Abai and Turkistan regions 200 each."
+      },
+      "who": {
+        "ru": "Сдал ЕНТ, но не прошёл на государственный грант\nВыбираешь программу из списка своего региона\nОстальные условия каждый акимат ставит сам",
+        "kk": "ҰБТ тапсырып, мемлекеттік грантқа өтпегендер\nБағдарламаны өз өңіріңіздің тізімінен таңдайсыз\nҚалған шарттарды әр әкімдік өзі белгілейді",
+        "en": "You passed the UNT but did not get a state grant\nYou choose a programme from your region's list\nEach akimat sets the other conditions itself"
+      },
+      "how": {
+        "ru": "Найди список программ на сайте управления образования своего региона\nПодай заявление в приёмную комиссию вуза: нужны сертификат ЕНТ, документ об образовании и удостоверение\nСледи за датами: в Астане в 2026 году заявки брали всего шесть дней, 5–10 августа",
+        "kk": "Өңіріңіздің білім басқармасы сайтынан бағдарламалар тізімін табыңыз\nУниверситеттің қабылдау комиссиясына өтініш беріңіз: ҰБТ сертификаты, білім туралы құжат және жеке куәлік керек\nМерзімді қадағалаңыз: Астанада 2026 жылы өтініш бар болғаны алты күн, 5–10 тамызда қабылданды",
+        "en": "Find the list of programmes on your regional education department's website\nApply to the university's admissions office with your UNT certificate, school certificate and ID\nWatch the dates: in Astana in 2026 they took applications for only six days, 5–10 August"
+      },
+      "opens_on": "2027-08-05", "closes_on": "2027-08-10", "dates_status": "estimated",
+      "source_url": "https://www.gov.kz/memleket/entities/astana/press/news/details/1265358?lang=ru",
+      "extra_sources": ["https://bes.media/news/ne-poluchili-gosgrant-kakie-esche-mozhno-poluchit-granty-v-2026-godu/"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "qazaqstan-khalqyna",
+      "kind": "grant", "level": "partial", "provider": "fund", "country_code": "KZ",
+      "degree_levels": ["bachelor"], "universities": [],
+      "coverage": {"tuition": "partial", "stipend": {"amount": 60000, "currency": "KZT", "period": "month"}},
+      "title": {
+        "ru": "Грант фонда «Қазақстан халқына»",
+        "kk": "«Қазақстан халқына» қорының гранты",
+        "en": "Qazaqstan Khalqyna Fund grant"
+      },
+      "summary": {
+        "ru": "До 1 000 000 ₸ в год на учёбу и 60 000 ₸ в месяц десять месяцев в году. В 2026 году дали 350 грантов в 44 вузах Казахстана.",
+        "kk": "Оқуға жылына 1 000 000 ₸ дейін және жылына он ай бойы айына 60 000 ₸. 2026 жылы Қазақстанның 44 университетінде 350 грант берілді.",
+        "en": "Up to 1,000,000 ₸ a year for tuition and 60,000 ₸ a month for ten months a year. In 2026 there were 350 grants at 44 universities in Kazakhstan."
+      },
+      "who": {
+        "ru": "До 25 лет включительно\nИз села, малого города или моногорода\nСдал ЕНТ и набрал минимальный балл\nВ условиях названы сироты, люди с инвалидностью и семьи с ребёнком с инвалидностью: уточни в вузе, обязательно ли это",
+        "kk": "25 жасқа дейін, 25-ті қоса алғанда\nАуылдан, шағын қаладан немесе моноқаладан\nҰБТ тапсырып, ең төменгі балды жинаған\nШарттарда жетімдер, мүгедектігі бар адамдар және мүгедек баласы бар отбасылар аталған: бұл міндетті ме, университеттен нақтылаңыз",
+        "en": "Aged up to 25 inclusive\nFrom a village, a small town or a single-industry town\nYou passed the UNT with the minimum score\nThe terms name orphans, people with disabilities and families with a disabled child: ask the university whether this is required"
+      },
+      "how": {
+        "ru": "Выбери вуз из списка участников\nПодай документы в приёмную комиссию, в 2026 году это было 1–17 августа\nКандидатов отбирает сам вуз",
+        "kk": "Қатысушылар тізімінен университет таңдаңыз\nҚұжаттарды қабылдау комиссиясына тапсырыңыз, 2026 жылы бұл 1–17 тамыз болды\nҮміткерлерді университеттің өзі іріктейді",
+        "en": "Pick a university from the list of participants\nHand your documents to the admissions office, in 2026 this was 1–17 August\nThe university itself selects the candidates"
+      },
+      "opens_on": "2027-08-01", "closes_on": "2027-08-17", "dates_status": "estimated",
+      "source_url": "https://kapital.kz/gosudarstvo/151418/fond-khazakhstan-halkhyna-vydelil-350-obrazovatelnyh-grantov.html",
+      "extra_sources": ["https://bes.media/news/ne-poluchili-gosgrant-kakie-esche-mozhno-poluchit-granty-v-2026-godu/"],
+      "is_official_source": false, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "kz-university-grants",
+      "kind": "grant", "level": "partial", "provider": "university", "country_code": "KZ",
+      "degree_levels": ["bachelor"], "universities": [],
+      "coverage": {"tuition": "partial"},
+      "title": {
+        "ru": "Собственные гранты вузов Казахстана",
+        "kk": "Қазақстан университеттерінің өз гранттары",
+        "en": "Own grants of universities in Kazakhstan"
+      },
+      "summary": {
+        "ru": "Вузы сами оплачивают учёбу сильным студентам и тем, кому нужна помощь. В 2026 году таких грантов было больше 2 000, они бывают на год, на два и на все четыре.",
+        "kk": "Университеттер мықты студенттер мен көмекке мұқтаж жандардың оқуын өздері төлейді. 2026 жылы мұндай гранттар 2 000-нан асты, олар бір, екі немесе төрт жылға беріледі.",
+        "en": "Universities pay for strong students and for those who need help. In 2026 there were more than 2,000 such grants, for one, two or all four years."
+      },
+      "who": {
+        "ru": "Победители олимпиад и обладатели «Алтын белгі»\nТе, у кого высокий балл ЕНТ: в КазНПУ имени Абая грант давали от 100 баллов\nСироты, дети из многодетных и малообеспеченных семей\nУниверситет имени Ясави: 500 мест от Турции, нужен сертификат ЕНТ",
+        "kk": "Олимпиада жеңімпаздары мен «Алтын белгі» иегерлері\nҰБТ балы жоғары талапкерлер: Абай атындағы ҚазҰПУ-да грант 100 балдан берілді\nЖетімдер, көпбалалы және аз қамтылған отбасылардың балалары\nЯсауи университеті: Түркиядан 500 орын, ҰБТ сертификаты керек",
+        "en": "Olympiad winners and holders of the Altyn Belgi award\nPeople with a high UNT score: Abai University gave a grant from 100 points\nOrphans and children from large or low-income families\nYassawi University: 500 places funded by Türkiye, a UNT certificate is needed"
+      },
+      "how": {
+        "ru": "Найди на сайте вуза раздел о грантах и скидках или позвони в приёмную комиссию\nУзнай категории и срок, вузы назначают их сами\nПодай документы: в Университете Ясави в 2026 году приём шёл 10–15 августа",
+        "kk": "Университет сайтынан гранттар мен жеңілдіктер бөлімін табыңыз немесе қабылдау комиссиясына қоңырау шалыңыз\nСанаттар мен мерзімді біліңіз, оларды университеттер өздері белгілейді\nҚұжаттарды тапсырыңыз: Ясауи университетінде 2026 жылы қабылдау 10–15 тамызда өтті",
+        "en": "Find the grants and discounts section on the university's website or call the admissions office\nAsk about the categories and the deadline, universities set them themselves\nHand in your documents: Yassawi University took them 10–15 August in 2026"
+      },
+      "dates_status": "unknown",
+      "source_url": "https://bes.media/news/kazahstanskie-vuzy-predlozhili-abiturientam-bolee-dvuh-tysyach-sobstvennyh-grantov/",
+      "is_official_source": false, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "company-grants",
+      "kind": "grant", "level": null, "provider": "fund", "country_code": "KZ",
+      "degree_levels": ["bachelor"], "universities": [],
+      "title": {
+        "ru": "Гранты компаний: KAZENERGY и «Казатомпром»",
+        "kk": "Компания гранттары: KAZENERGY және «Қазатомөнеркәсіп»",
+        "en": "Company grants: KAZENERGY and Kazatomprom"
+      },
+      "summary": {
+        "ru": "Компании поддерживают будущих специалистов в вузах Казахстана. Заявки идут летом: в 2026 году «Казатомпром» (программа «Мұрагер») принимал их до 14 августа, KAZENERGY с 25 июля до 31 августа.",
+        "kk": "Компаниялар Қазақстан университеттеріндегі болашақ мамандарды қолдайды. Өтінімдер жазда қабылданады: 2026 жылы «Қазатомөнеркәсіп» («Мұрагер» бағдарламасы) 14 тамызға дейін, KAZENERGY 25 шілдеден 31 тамызға дейін қабылдады.",
+        "en": "Companies support future specialists at universities in Kazakhstan. Applications run in summer: in 2026 Kazatomprom (the Murager programme) took them until 14 August, KAZENERGY from 25 July to 31 August."
+      },
+      "who": {
+        "ru": "KAZENERGY: гражданин Казахстана, который учится в Казахстане\n«Мұрагер»: условия смотри в объявлении компании",
+        "kk": "KAZENERGY: Қазақстанда оқитын Қазақстан азаматы\n«Мұрагер»: шарттарды компания хабарландыруынан қараңыз",
+        "en": "KAZENERGY: a citizen of Kazakhstan studying in Kazakhstan\nMurager: see the company's announcement for the terms"
+      },
+      "how": {
+        "ru": "KAZENERGY: заполни анкету на grant.kazenergy.com\n«Мұрагер»: онлайн-заявка, документы и мотивационное письмо\nСумму и список специальностей смотри в правилах на этот год",
+        "kk": "KAZENERGY: grant.kazenergy.com сайтында сауалнама толтырыңыз\n«Мұрагер»: онлайн өтінім, құжаттар және мотивациялық хат\nСомасы мен мамандықтар тізімін осы жылғы ережеден қараңыз",
+        "en": "KAZENERGY: fill in the form at grant.kazenergy.com\nMurager: online application, documents and a motivation letter\nCheck this year's rules for the amount and the list of majors"
+      },
+      "note": {
+        "ru": "Сколько именно платят, в источнике не сказано.",
+        "kk": "Нақты қанша төлейтіні дереккөзде айтылмаған.",
+        "en": "The source does not say how much is paid."
+      },
+      "opens_on": "2027-07-25", "closes_on": "2027-08-14", "dates_status": "estimated",
+      "apply_url": "https://grant.kazenergy.com",
+      "source_url": "https://bes.media/news/ne-poluchili-gosgrant-kakie-esche-mozhno-poluchit-granty-v-2026-godu/",
+      "is_official_source": false, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "bolashak-bachelor",
+      "kind": "grant", "level": "full", "provider": "kz_state", "country_code": null,
+      "degree_levels": ["bachelor"], "universities": [],
+      "coverage": {"tuition": "full", "stipend": true, "flight": true, "insurance": true, "visa": true, "books": true},
+      "title": {
+        "ru": "Болашак для бакалавриата",
+        "kk": "Бакалавриатқа арналған «Болашақ»",
+        "en": "Bolashak for a bachelor's degree"
+      },
+      "summary": {
+        "ru": "Президентская стипендия для учёбы за рубежом: обучение, перелёт, страховка, виза, учебные материалы и деньги на жизнь. С 2026 года в ней есть 20 мест на бакалавриат.",
+        "kk": "Шетелде оқуға арналған президенттік стипендия: оқу, ұшақ билеті, сақтандыру, виза, оқу материалдары және күнкөріс ақшасы. 2026 жылдан бастап бакалавриатқа 20 орын бар.",
+        "en": "The President's scholarship for study abroad: tuition, flights, insurance, visa, study materials and living money. Since 2026 it has 20 places for bachelor's degrees."
+      },
+      "who": {
+        "ru": "Занял I–III место на международной олимпиаде или научном конкурсе за последние 3 года\nСпециальность совпадает с предметом победы\nЕсть безусловное приглашение от вуза из списка программы\nЗнаешь государственный язык",
+        "kk": "Соңғы 3 жылда халықаралық олимпиадада немесе ғылыми байқауда I–III орын алған\nМамандық жеңіске жеткен пәнге сай келеді\nБағдарлама тізіміндегі университеттен шартсыз шақыру бар\nМемлекеттік тілді біледі",
+        "en": "You took 1st–3rd place at an international olympiad or science contest in the last 3 years\nYour major matches the subject you won in\nYou have an unconditional offer from a university on the programme's list\nYou know the state language"
+      },
+      "how": {
+        "ru": "Получи безусловное зачисление в вуз из списка Болашака\nСобери дипломы олимпиад и остальные документы\nПодай заявку через eGov, в 2026 году приём шёл с 16 марта по 16 октября",
+        "kk": "«Болашақ» тізіміндегі университеттен шартсыз қабылдау алыңыз\nОлимпиада дипломдары мен басқа құжаттарды жинаңыз\neGov арқылы өтінім беріңіз, 2026 жылы қабылдау 16 наурыздан 16 қазанға дейін болды",
+        "en": "Get an unconditional offer from a university on the Bolashak list\nCollect your olympiad diplomas and other documents\nApply through eGov, in 2026 it was open from 16 March to 16 October"
+      },
+      "note": {
+        "ru": "Всего в 2026 году было 635 стипендий, на бакалавриат из них 20. Сколько отработать после учёбы, на странице не сказано.",
+        "kk": "2026 жылы барлығы 635 стипендия болды, оның 20-сы бакалавриатқа. Оқудан кейін қанша жыл жұмыс істеу керегі бетте айтылмаған.",
+        "en": "There were 635 scholarships in 2026, 20 of them for bachelor's degrees. The page does not say how long you must work after graduation."
+      },
+      "opens_on": "2027-03-16", "closes_on": "2027-10-16", "dates_status": "estimated",
+      "apply_url": "https://egov.kz",
+      "source_url": "https://www.gov.kz/situations/8/40?lang=ru",
+      "extra_sources": ["https://digitalbusiness.kz/2026-03-16/v-kazahstane-nachalsya-priem-zayavok-na-bolashak-skolko-stipendiy-videlyat-v-2026-godu/amp/"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "nu-grant",
+      "kind": "grant", "level": "tuition", "provider": "university", "country_code": "KZ",
+      "degree_levels": ["bachelor"], "universities": ["nu-kz"],
+      "coverage": {"tuition": "full"},
+      "title": {
+        "ru": "Грант Назарбаев Университета",
+        "kk": "Назарбаев Университетінің гранты",
+        "en": "Nazarbayev University grant"
+      },
+      "summary": {
+        "ru": "Университет полностью оплачивает учёбу, без гранта она стоит 15 000 $ в год. Про стипендию и бесплатное общежитие на странице грантов не сказано.",
+        "kk": "Университет оқуды толық төлейді, грантсыз ол жылына 15 000 $ тұрады. Гранттар бетінде стипендия мен тегін жатақхана туралы айтылмаған.",
+        "en": "The university pays the whole tuition, which costs $15,000 a year without the grant. The grants page says nothing about a stipend or a free dormitory."
+      },
+      "who": {
+        "ru": "Один из результатов: NUET 120 (не меньше 50 в каждой части), SAT 1240, ACT 26, IB 30, A-level или NIS на ABB\nIELTS от 6.0",
+        "kk": "Нәтижелердің бірі: NUET 120 (әр бөлімнен кемінде 50), SAT 1240, ACT 26, IB 30, A-level немесе NIS бойынша ABB\nIELTS 6.0-ден жоғары",
+        "en": "One of these results: NUET 120 (at least 50 in each part), SAT 1240, ACT 26, IB 30, ABB in A-levels or NIS\nIELTS from 6.0"
+      },
+      "how": {
+        "ru": "Получи результат IELTS до 28 января 2027\nПодай заявку до 2 февраля 2027, 14:00, взнос 10 000 ₸\nЕсли сдаёшь NUET: запись закрылась 15 декабря, экзамен 7, 14, 21 и 28 февраля",
+        "kk": "IELTS нәтижесін 2027 жылғы 28 қаңтарға дейін алыңыз\nӨтінімді 2027 жылғы 2 ақпан, 14:00-ге дейін беріңіз, жарна 10 000 ₸\nNUET тапсырсаңыз: тіркеу 15 желтоқсанда жабылды, емтихан 7, 14, 21 және 28 ақпанда",
+        "en": "Get your IELTS result by 28 January 2027\nApply by 2 February 2027, 14:00, the fee is 10,000 ₸\nIf you take the NUET: registration closed on 15 December, the exam is on 7, 14, 21 and 28 February"
+      },
+      "closes_on": "2027-02-02", "dates_status": "confirmed",
+      "apply_url": "https://admissions.nu.edu.kz",
+      "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/financial-aid-end-scholarships/",
+      "extra_sources": ["https://nu.edu.kz/admissions/fees-and-funding/"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "nu-discounts",
+      "kind": "discount", "level": "partial", "provider": "university", "country_code": "KZ",
+      "degree_levels": ["bachelor"], "universities": ["nu-kz"],
+      "coverage": {"tuition": "partial"},
+      "title": {
+        "ru": "Скидки Назарбаев Университета",
+        "kk": "Назарбаев Университетінің жеңілдіктері",
+        "en": "Nazarbayev University discounts"
+      },
+      "summary": {
+        "ru": "Для тех, кто платит сам: от 5 до 75% в зависимости от категории.",
+        "kk": "Өзі төлейтіндерге: санатына қарай 5-тен 75%-ға дейін.",
+        "en": "For those who pay themselves: from 5 to 75%, depending on the category."
+      },
+      "who": {
+        "ru": "Сироты и люди с инвалидностью: 75%\nРаботники государственной сферы: 50%\nПобедители олимпиад: 25%\nВторой ребёнок из одной семьи: 25%\nОплата одним платежом: 5%",
+        "kk": "Жетімдер мен мүгедектігі бар адамдар: 75%\nМемлекеттік сала қызметкерлері: 50%\nОлимпиада жеңімпаздары: 25%\nБір отбасынан екінші бала: 25%\nБір төлеммен төлегенде: 5%",
+        "en": "Orphans and people with disabilities: 75%\nState sector employees: 50%\nOlympiad winners: 25%\nSecond child from one family: 25%\nPaying in one sum: 5%"
+      },
+      "how": {
+        "ru": "Поступи на платное место\nПодай заявление на скидку и документ, который подтверждает право на неё",
+        "kk": "Ақылы орынға түсіңіз\nЖеңілдікке өтініш және оған құқығыңызды растайтын құжат беріңіз",
+        "en": "Get a paid place\nSubmit a discount request and a document that proves you qualify"
+      },
+      "dates_status": "with_admission",
+      "source_url": "https://nu.edu.kz/admissions/how-to-apply/foundation-undergraduate/financial-aid-end-scholarships/",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "turkiye-burslari",
+      "kind": "grant", "level": "full", "provider": "foreign_state", "country_code": "TR",
+      "degree_levels": ["bachelor", "master", "phd"], "universities": ["bogazici"],
+      "coverage": {"tuition": "full", "stipend": {"amount": 6500, "currency": "TRY", "period": "month"}, "housing": true, "flight": true, "insurance": true, "language_year": true},
+      "title": {
+        "ru": "Türkiye Bursları (Турция)",
+        "kk": "Türkiye Bursları (Түркия)",
+        "en": "Türkiye Bursları (Türkiye Scholarships)"
+      },
+      "summary": {
+        "ru": "Турция оплачивает учёбу, общежитие, страховку, год турецкого языка, билеты в начале и в конце учёбы и даёт 6 500 лир в месяц. Подача бесплатная.",
+        "kk": "Түркия оқуды, жатақхананы, сақтандыруды, бір жыл түрік тілін, оқудың басы мен соңындағы билеттерді төлейді және айына 6 500 лира береді. Өтінім беру тегін.",
+        "en": "Türkiye pays for tuition, a dormitory, insurance, a year of Turkish and flights at the start and the end, plus 6,500 lira a month. Applying is free."
+      },
+      "who": {
+        "ru": "Младше 21 года для бакалавриата\nВузы и программы выбираешь сам в анкете",
+        "kk": "Бакалавриатқа 21 жасқа толмағандар\nУниверситеттер мен бағдарламаларды сауалнамада өзіңіз таңдайсыз",
+        "en": "Under 21 for a bachelor's degree\nYou choose the universities and programmes yourself in the form"
+      },
+      "how": {
+        "ru": "Зарегистрируйся на tbbs.turkiyeburslari.gov.tr с 10 января\nВыбери программы и загрузи документы\nОтправь заявку до 20 февраля\nЕсли прошёл отбор, готовься к интервью",
+        "kk": "10 қаңтардан бастап tbbs.turkiyeburslari.gov.tr сайтында тіркеліңіз\nБағдарламаларды таңдап, құжаттарды жүктеңіз\nӨтінімді 20 ақпанға дейін жіберіңіз\nІріктеуден өтсеңіз, сұхбатқа дайындалыңыз",
+        "en": "Register at tbbs.turkiyeburslari.gov.tr from 10 January\nChoose programmes and upload your documents\nSend the application by 20 February\nIf you are shortlisted, prepare for an interview"
+      },
+      "note": {
+        "ru": "Брошюра 2026 года называет для бакалавриата 4 500 лир, а сайт 6 500. Ещё сайт упоминает оценки от 90% и SAT 1350–1400, но к каким программам это относится, неясно.",
+        "kk": "2026 жылғы буклетте бакалавриатқа 4 500 лира, ал сайтта 6 500 деп жазылған. Сайтта 90%-дан жоғары баға мен SAT 1350–1400 да аталады, бірақ бұл қай бағдарламаларға қатысты екені түсініксіз.",
+        "en": "The 2026 brochure says 4,500 lira for a bachelor's degree, the website says 6,500. The website also mentions grades from 90% and SAT 1350–1400, but it is unclear which programmes that is for."
+      },
+      "opens_on": "2027-01-10", "closes_on": "2027-02-20", "dates_status": "confirmed",
+      "apply_url": "https://tbbs.turkiyeburslari.gov.tr/",
+      "source_url": "https://turkiyeburslari.gov.tr/fulltimeprograms",
+      "extra_sources": ["https://turkiyeburslari.gov.tr/calendar", "https://turkiyeburslari.gov.tr/applysteps"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "stipendium-hungaricum",
+      "kind": "grant", "level": "full", "provider": "foreign_state", "country_code": "HU",
+      "degree_levels": ["bachelor", "master", "phd"], "universities": [],
+      "coverage": {"tuition": "full", "stipend": {"amount": 43700, "currency": "HUF", "period": "month"}, "housing": true, "insurance": true},
+      "title": {
+        "ru": "Stipendium Hungaricum (Венгрия)",
+        "kk": "Stipendium Hungaricum (Венгрия)",
+        "en": "Stipendium Hungaricum (Hungary)"
+      },
+      "summary": {
+        "ru": "Бесплатная учёба в Венгрии, 43 700 форинтов в месяц, общежитие или 40 000 форинтов на жильё и страховка. На 2026/27 год Казахстану дали 250 мест, из них 110 на бакалавриат.",
+        "kk": "Венгрияда тегін оқу, айына 43 700 форинт, жатақхана немесе тұрғын үйге 40 000 форинт және сақтандыру. 2026/27 оқу жылына Қазақстанға 250 орын берілді, оның 110-ы бакалавриатқа.",
+        "en": "Free study in Hungary, 43,700 forints a month, a dormitory or 40,000 forints for housing, and insurance. For 2026/27 Kazakhstan had 250 places, 110 of them for bachelor's degrees."
+      },
+      "who": {
+        "ru": "Гражданин Казахстана\nПроходишь требования выбранной программы по языку и предметам",
+        "kk": "Қазақстан азаматы\nТаңдаған бағдарламаның тіл мен пәндер бойынша талаптарына сай келесіз",
+        "en": "A citizen of Kazakhstan\nYou meet the language and subject requirements of the programme you choose"
+      },
+      "how": {
+        "ru": "Заполни анкету на stipendiumhungaricum.hu\nПодай документы и в Казахстане: через eGov или в Центр международных программ, в прошлом году до 16 января\nПройди вступительный экзамен или собеседование вуза",
+        "kk": "stipendiumhungaricum.hu сайтында сауалнама толтырыңыз\nҚұжаттарды Қазақстанда да тапсырыңыз: eGov арқылы немесе Халықаралық бағдарламалар орталығына, өткен жылы 16 қаңтарға дейін\nУниверситеттің қабылдау емтиханынан немесе сұхбатынан өтіңіз",
+        "en": "Fill in the form at stipendiumhungaricum.hu\nSubmit your documents in Kazakhstan too: through eGov or the Center for International Programs, last year by 16 January\nPass the university's entrance exam or interview"
+      },
+      "note": {
+        "ru": "Основной срок 15 января 2027. По новости программы приём продлили до 1 февраля, но отбор в Казахстане может закончиться раньше, поэтому ориентируйся на 15 января. Квота на 2027/28 ещё не объявлена.",
+        "kk": "Негізгі мерзім 2027 жылғы 15 қаңтар. Бағдарлама жаңалығына сәйкес қабылдау 1 ақпанға дейін ұзартылды, бірақ Қазақстандағы іріктеу ертерек аяқталуы мүмкін, сондықтан 15 қаңтарды нысанаға алыңыз. 2027/28 квотасы әлі жарияланған жоқ.",
+        "en": "The main deadline is 15 January 2027. The programme's news says it was extended to 1 February, but the selection in Kazakhstan may end earlier, so aim for 15 January. The 2027/28 quota is not announced yet."
+      },
+      "closes_on": "2027-01-15", "dates_status": "confirmed",
+      "apply_url": "https://stipendiumhungaricum.hu",
+      "source_url": "https://stipendiumhungaricum.hu/news/application-deadline-extended-to-1-february-2027-important-updates-for-applicants/",
+      "extra_sources": ["https://weproject.media/articles/detail/250-kazakhstantsev-smogut-uchitsya-v-vengrii-v-2026-godu-trebovaniya-kvoty-i-sroki-podachi/"],
+      "is_official_source": false, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "chinese-government-scholarship",
+      "kind": "grant", "level": "full", "provider": "foreign_state", "country_code": "CN",
+      "degree_levels": ["bachelor", "master", "phd"], "universities": [],
+      "coverage": {"tuition": "full", "stipend": {"amount": 2500, "currency": "CNY", "period": "month"}, "housing": true, "insurance": true},
+      "title": {
+        "ru": "Стипендия правительства Китая",
+        "kk": "Қытай үкіметінің стипендиясы",
+        "en": "Chinese Government Scholarship"
+      },
+      "summary": {
+        "ru": "Китай оплачивает учёбу, общежитие и страховку и даёт около 2 500 юаней в месяц. На 2026/27 год Казахстану выделили 73 места, бакалавриат тоже есть. Билеты за свой счёт.",
+        "kk": "Қытай оқуды, жатақхананы және сақтандыруды төлейді, айына шамамен 2 500 юань береді. 2026/27 оқу жылына Қазақстанға 73 орын бөлінді, бакалавриат та бар. Билеттер өз есебіңізден.",
+        "en": "China pays for tuition, a dormitory and insurance and gives about 2,500 yuan a month. For 2026/27 Kazakhstan had 73 places, bachelor's degrees included. You pay for your flights."
+      },
+      "who": {
+        "ru": "Гражданин Казахстана, которого отобрала казахстанская сторона\nПосле отбора нужно сдать тест CSCA",
+        "kk": "Қазақстан тарапы іріктеген Қазақстан азаматы\nІріктеуден кейін CSCA тестін тапсыру керек",
+        "en": "A citizen of Kazakhstan selected by the Kazakhstan side\nAfter the selection you take the CSCA test"
+      },
+      "how": {
+        "ru": "Следи за объявлением: в 2026 году приём шёл с 21 января по 10 февраля\nЗаполни анкету на сайте стипендии CSC и подай документы через egov.kz\nЕсли прошёл отбор, сдай тест CSCA",
+        "kk": "Хабарландыруды қадағалаңыз: 2026 жылы қабылдау 21 қаңтардан 10 ақпанға дейін болды\nCSC стипендиясының сайтында сауалнама толтырып, құжаттарды egov.kz арқылы тапсырыңыз\nІріктеуден өтсеңіз, CSCA тестін тапсырыңыз",
+        "en": "Watch for the announcement: in 2026 it ran from 21 January to 10 February\nFill in the form on the CSC scholarship site and submit your documents through egov.kz\nIf you are selected, take the CSCA test"
+      },
+      "note": {
+        "ru": "Даты на 2027 год ещё не объявили. Сумму 2 500 юаней называет издание Digital Business.",
+        "kk": "2027 жылғы күндер әлі жарияланған жоқ. 2 500 юань сомасын Digital Business басылымы келтіреді.",
+        "en": "The 2027 dates are not announced yet. The 2,500 yuan figure comes from Digital Business."
+      },
+      "opens_on": "2027-01-21", "closes_on": "2027-02-10", "dates_status": "estimated",
+      "source_url": "https://oq.gov.kz/en/qazalemnews/1397",
+      "extra_sources": ["https://qazinform.com/news/china-offers-kazakhstan-73-educational-grants-d766df"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "gks-bachelor",
+      "kind": "grant", "level": "full", "provider": "foreign_state", "country_code": "KR",
+      "degree_levels": ["bachelor"], "universities": ["snu"],
+      "coverage": {"tuition": "full", "stipend": {"amount": 1200000, "currency": "KRW", "period": "month"}, "flight": true, "language_year": true},
+      "title": {
+        "ru": "Global Korea Scholarship (Корея)",
+        "kk": "Global Korea Scholarship (Корея)",
+        "en": "Global Korea Scholarship (Korea)"
+      },
+      "summary": {
+        "ru": "Правительство Кореи оплачивает учёбу, перелёт и год корейского языка и даёт 14,4 млн вон в год, это 1,2 млн в месяц. На Казахстан в 2026 году было 3 места.",
+        "kk": "Корея үкіметі оқуды, ұшақ билетін және бір жыл корей тілін төлейді, жылына 14,4 млн вон береді, бұл айына 1,2 млн. 2026 жылы Қазақстанға 3 орын болды.",
+        "en": "The Korean government pays for tuition, flights and a year of Korean and gives 14.4 million won a year, which is 1.2 million a month. Kazakhstan had 3 places in 2026."
+      },
+      "who": {
+        "ru": "Младше 25 лет: для набора 2027 нужно было родиться после 1 марта 2002 года\nВуз выбираешь из списка программы, SNU в нём есть, KAIST нет",
+        "kk": "25 жасқа толмаған: 2027 жылғы қабылдауға 2002 жылғы 1 наурыздан кейін туғандар керек болды\nУниверситетті бағдарлама тізімінен таңдайсыз, онда SNU бар, KAIST жоқ",
+        "en": "Under 25: for the 2027 intake you had to be born after 1 March 2002\nYou choose a university from the programme's list, SNU is on it, KAIST is not"
+      },
+      "how": {
+        "ru": "Скачай правила и анкету на studyinkorea.go.kr\nПодай документы в посольство Кореи, в 2026 году приём шёл 15–30 сентября\nПройди отбор посольства, а затем корейской стороны",
+        "kk": "studyinkorea.go.kr сайтынан ережелер мен сауалнаманы жүктеп алыңыз\nҚұжаттарды Корея елшілігіне тапсырыңыз, 2026 жылы қабылдау 15–30 қыркүйекте болды\nАлдымен елшіліктің, кейін Корея тарапының іріктеуінен өтіңіз",
+        "en": "Download the rules and the form at studyinkorea.go.kr\nSubmit your documents to the Korean embassy, in 2026 it took them 15–30 September\nPass the embassy's selection and then the Korean side's"
+      },
+      "note": {
+        "ru": "Приём на 2027 год закрыт. Следующий срок показан по прошлому году.",
+        "kk": "2027 жылға қабылдау жабық. Келесі мерзім өткен жыл бойынша көрсетілген.",
+        "en": "The 2027 intake is closed. The next date is based on last year."
+      },
+      "opens_on": "2027-09-15", "closes_on": "2027-09-30", "dates_status": "estimated",
+      "apply_url": "https://www.studyinkorea.go.kr",
+      "source_url": "https://www.mofa.go.kr/ca-en/brd/m_5231/view.do?seq=761813",
+      "extra_sources": ["https://www.koreajoongangdaily.com/korea/gksu-2027-what-international-students-need-to-know-before-applying/12878569"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "mext-japan",
+      "kind": "grant", "level": "full", "provider": "foreign_state", "country_code": "JP",
+      "degree_levels": ["bachelor"], "universities": [],
+      "coverage": {"tuition": "full", "stipend": {"amount": 117000, "currency": "JPY", "period": "month"}, "flight": true, "language_year": true},
+      "title": {
+        "ru": "MEXT (Япония)",
+        "kk": "MEXT (Жапония)",
+        "en": "MEXT (Japan)"
+      },
+      "summary": {
+        "ru": "Правительство Японии оплачивает учёбу и перелёт и платит 117 000 иен в месяц. Программа идёт 5 лет, первый год подготовительный.",
+        "kk": "Жапония үкіметі оқу мен ұшақ билетін төлейді және айына 117 000 иен береді. Бағдарлама 5 жылға созылады, бірінші жылы дайындық.",
+        "en": "The Japanese government pays for tuition and flights and gives 117,000 yen a month. The programme lasts 5 years, the first one is preparatory."
+      },
+      "who": {
+        "ru": "Для набора 2027 нужно было родиться 2 апреля 2002 года или позже, для следующего граница сдвинется\nГотов учить японский в первый год",
+        "kk": "2027 жылғы қабылдауға 2002 жылғы 2 сәуірде немесе одан кейін туу керек болды, келесіге шек жылжиды\nБірінші жылы жапон тілін үйренуге дайын",
+        "en": "For the 2027 intake you had to be born on or after 2 April 2002, the limit will move for the next one\nReady to learn Japanese in the first year"
+      },
+      "how": {
+        "ru": "Весной следи за объявлением посольства Японии, набор идёт в апреле и мае\nСдай экзамены и пройди интервью в посольстве\nДождись распределения в вуз",
+        "kk": "Көктемде Жапония елшілігінің хабарландыруын қадағалаңыз, қабылдау сәуір мен мамырда өтеді\nЕлшілікте емтихан тапсырып, сұхбаттан өтіңіз\nУниверситетке бөлуді күтіңіз",
+        "en": "In spring watch for the Japanese embassy's announcement, applications run in April and May\nTake the exams and the interview at the embassy\nWait to be placed at a university"
+      },
+      "opens_on": "2027-04-01", "closes_on": "2027-05-31", "dates_status": "estimated",
+      "source_url": "https://www.studyinjapan.go.jp/en/smap-stopj-applications-undergraduate.html",
+      "extra_sources": ["https://www.studyinjapan.go.jp/en/_mt/2026/04/2027_Guidelines_Undergraduate_E.pdf"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "heydar-aliyev-grant",
+      "kind": "grant", "level": "full", "provider": "foreign_state", "country_code": "AZ",
+      "degree_levels": ["bachelor", "master", "phd"], "universities": [],
+      "coverage": {"tuition": "full", "stipend": true, "flight": true, "insurance": true, "visa": true},
+      "title": {
+        "ru": "Грант имени Гейдара Алиева (Азербайджан)",
+        "kk": "Гейдар Әлиев атындағы грант (Әзербайжан)",
+        "en": "Heydar Aliyev grant (Azerbaijan)"
+      },
+      "summary": {
+        "ru": "Азербайджан оплачивает учёбу, перелёт, визу и страховку и даёт ежемесячную выплату. Для стран Организации исламского сотрудничества и Движения неприсоединения есть 100 мест в год.",
+        "kk": "Әзербайжан оқуды, ұшақ билетін, визаны және сақтандыруды төлейді, ай сайын ақша береді. Ислам ынтымақтастығы ұйымы мен Қосылмау қозғалысы елдеріне жылына 100 орын бар.",
+        "en": "Azerbaijan pays for tuition, flights, visa and insurance and gives a monthly allowance. There are 100 places a year for countries of the Organisation of Islamic Cooperation and the Non-Aligned Movement."
+      },
+      "who": {
+        "ru": "Гражданин страны из этих организаций: Казахстан состоит в первой, но страницы программы его прямо не называют\nСредняя оценка от 70 из 100\nIELTS от 5\nКандидата выдвигает государство",
+        "kk": "Осы ұйымдарға мүше елдің азаматы: Қазақстан біріншісіне мүше, бірақ бағдарлама беттерінде тікелей аталмаған\nОрташа баға 100-ден 70-тен жоғары\nIELTS 5-тен жоғары\nҮміткерді мемлекет ұсынады",
+        "en": "A citizen of a member country: Kazakhstan belongs to the first one, but the programme pages do not name it\nAverage grade from 70 out of 100\nIELTS from 5\nThe state nominates the candidate"
+      },
+      "how": {
+        "ru": "Спроси в Министерстве науки и высшего образования, как выдвигают кандидатов\nСобери документы и перевод аттестата\nПодай заявку: последний приём шёл с 16 февраля по 15 апреля 2026",
+        "kk": "Ғылым және жоғары білім министрлігінен үміткерлерді қалай ұсынатынын сұраңыз\nҚұжаттар мен аттестаттың аудармасын жинаңыз\nӨтінім беріңіз: соңғы қабылдау 2026 жылғы 16 ақпаннан 15 сәуірге дейін болды",
+        "en": "Ask the Ministry of Science and Higher Education how candidates are nominated\nCollect your documents and a translation of your school certificate\nApply: the last round ran from 16 February to 15 April 2026"
+      },
+      "note": {
+        "ru": "Размер выплаты на страницах программы не указан.",
+        "kk": "Төлем мөлшері бағдарлама беттерінде көрсетілмеген.",
+        "en": "The programme pages do not state the size of the allowance."
+      },
+      "opens_on": "2027-02-16", "closes_on": "2027-04-15", "dates_status": "estimated",
+      "source_url": "https://studyinazerbaijan.edu.az/heydar-aliyev-international-education-grant-program",
+      "extra_sources": ["https://international.khazar.org/en/event/heydar-aliyev-international-education-grant-program"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "intergovernmental-places",
+      "kind": "grant", "level": null, "provider": "foreign_state", "country_code": null,
+      "degree_levels": ["bachelor", "master"], "universities": [],
+      "title": {
+        "ru": "Места по договорам между странами",
+        "kk": "Елдер арасындағы келісім бойынша орындар",
+        "en": "Places under agreements between countries"
+      },
+      "summary": {
+        "ru": "Казахстан обменивается студентами с соседями и партнёрами. В 2026 году было 50 мест в Таджикистане, 11 в Польше, 10 в Азербайджане и 5 в Кыргызстане.",
+        "kk": "Қазақстан көршілерімен және серіктестерімен студент алмасады. 2026 жылы Тәжікстанда 50, Польшада 11, Әзербайжанда 10, Қырғызстанда 5 орын болды.",
+        "en": "Kazakhstan exchanges students with its neighbours and partners. In 2026 there were 50 places in Tajikistan, 11 in Poland, 10 in Azerbaijan and 5 in Kyrgyzstan."
+      },
+      "who": {
+        "ru": "Гражданин Казахстана\nОстальные условия у каждой страны свои",
+        "kk": "Қазақстан азаматы\nҚалған шарттар әр елде әртүрлі",
+        "en": "A citizen of Kazakhstan\nEach country has its own further conditions"
+      },
+      "how": {
+        "ru": "Следи за объявлениями Министерства науки и высшего образования\nПриём: Польша и Азербайджан в марте и апреле, Кыргызстан в апреле и мае, Таджикистан в августе\nСпроси в Центре международных программ, куда подавать документы",
+        "kk": "Ғылым және жоғары білім министрлігінің хабарландыруларын қадағалаңыз\nҚабылдау: Польша мен Әзербайжан наурыз-сәуірде, Қырғызстан сәуір-мамырда, Тәжікстан тамызда\nҚұжаттарды қайда тапсыру керегін Халықаралық бағдарламалар орталығынан сұраңыз",
+        "en": "Watch the announcements of the Ministry of Science and Higher Education\nApplications: Poland and Azerbaijan in March and April, Kyrgyzstan in April and May, Tajikistan in August\nAsk the Center for International Programs where to submit your documents"
+      },
+      "note": {
+        "ru": "Что именно оплачивают, источник не говорит.",
+        "kk": "Нақты не төленетіні дереккөзде айтылмаған.",
+        "en": "The source does not say what exactly is paid."
+      },
+      "opens_on": "2027-03-01", "closes_on": "2027-04-30", "dates_status": "estimated",
+      "source_url": "https://bes.media/news/ne-poluchili-gosgrant-kakie-esche-mozhno-poluchit-granty-v-2026-godu/",
+      "is_official_source": false, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "kaist-scholarship",
+      "kind": "grant", "level": "full", "provider": "university", "country_code": "KR",
+      "degree_levels": ["bachelor"], "universities": ["kaist"],
+      "coverage": {"tuition": "full", "stipend": {"amount": 350000, "currency": "KRW", "period": "month"}, "insurance": true},
+      "title": {
+        "ru": "Стипендия KAIST для иностранцев",
+        "kk": "KAIST-тің шетелдіктерге арналған стипендиясы",
+        "en": "KAIST scholarship for international students"
+      },
+      "summary": {
+        "ru": "KAIST оплачивает иностранным студентам все 8 семестров, даёт 350 000 вон в месяц и медицинскую страховку. Отдельной заявки нет, стипендия идёт вместе с поступлением.",
+        "kk": "KAIST шетелдік студенттердің барлық 8 семестрін төлейді, айына 350 000 вон және медициналық сақтандыру береді. Бөлек өтінім жоқ, стипендия қабылдаумен бірге беріледі.",
+        "en": "KAIST pays all 8 semesters for international students and gives 350,000 won a month and medical insurance. There is no separate application, the scholarship comes with admission."
+      },
+      "who": {
+        "ru": "Иностранец, которого приняли на бакалавриат\nАнглийский: рекомендуют IELTS 6.5 или TOEFL 83, Duolingo не принимают\nВо время учёбы средний балл нужен выше 2.7 из 4.3",
+        "kk": "Бакалавриатқа қабылданған шетелдік\nАғылшын тілі: IELTS 6.5 немесе TOEFL 83 ұсынылады, Duolingo қабылданбайды\nОқу кезінде орташа балл 4.3-тен 2.7-ден жоғары болуы керек",
+        "en": "An international student admitted to a bachelor's degree\nEnglish: IELTS 6.5 or TOEFL 83 recommended, Duolingo is not accepted\nYou must keep a GPA above 2.7 out of 4.3 while studying"
+      },
+      "how": {
+        "ru": "Подай заявку на univapply.kaist.ac.kr до 14 января 2027, 18:00 по Корее, это 14:00 в Казахстане\nОплати взнос 80 $, для Казахстана освобождения от него нет\nЗагрузи документы и эссе",
+        "kk": "univapply.kaist.ac.kr сайтында 2027 жылғы 14 қаңтар, Корея уақытымен 18:00-ге дейін өтінім беріңіз, бұл Қазақстанда 14:00\n80 $ жарна төлеңіз, Қазақстан үшін одан босату жоқ\nҚұжаттар мен эссені жүктеңіз",
+        "en": "Apply at univapply.kaist.ac.kr by 14 January 2027, 18:00 Korean time, which is 14:00 in Kazakhstan\nPay the $80 fee, there is no waiver for Kazakhstan\nUpload your documents and essays"
+      },
+      "opens_on": "2026-11-10", "closes_on": "2027-01-14", "dates_status": "confirmed",
+      "apply_url": "https://univapply.kaist.ac.kr",
+      "source_url": "https://admission.kaist.ac.kr/intl-undergraduate/support/scholarships/kaist",
+      "extra_sources": ["https://admission.kaist.ac.kr/intl-undergraduate/application/ApplicationGuide/ApplicationTimeline"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "snu-global-talent",
+      "kind": "grant", "level": "partial", "provider": "university", "country_code": "KR",
+      "degree_levels": ["bachelor"], "universities": ["snu"],
+      "coverage": {"tuition": "partial"},
+      "title": {
+        "ru": "SNU Global Talent Scholarship",
+        "kk": "SNU Global Talent Scholarship",
+        "en": "SNU Global Talent Scholarship"
+      },
+      "summary": {
+        "ru": "Сеульский национальный университет выбирает лучших иностранцев: один получает оплату всех 8 семестров и 1 000 000 вон в месяц, трое оплату двух семестров и такую же выплату, ещё двадцать оплату одного семестра.",
+        "kk": "Сеул ұлттық университеті үздік шетелдіктерді таңдайды: біреуіне барлық 8 семестр төленіп, айына 1 000 000 вон беріледі, үшеуіне екі семестр мен сондай төлем, тағы жиырмасына бір семестр төленеді.",
+        "en": "Seoul National University picks the best international students: one gets all 8 semesters paid and 1,000,000 won a month, three get two semesters and the same allowance, twenty more get one semester."
+      },
+      "who": {
+        "ru": "Поступаешь по набору Global Talent",
+        "kk": "Global Talent қабылдауы бойынша түсесіз",
+        "en": "You apply through the Global Talent track"
+      },
+      "how": {
+        "ru": "Подай заявку в SNU по набору Global Talent\nОтдельная заявка не нужна, стипендию назначают вместе с решением о приёме",
+        "kk": "SNU-ға Global Talent қабылдауы бойынша өтінім беріңіз\nБөлек өтінім керек емес, стипендия қабылдау шешімімен бірге тағайындалады",
+        "en": "Apply to SNU through the Global Talent track\nNo separate application is needed, the scholarship is decided together with admission"
+      },
+      "dates_status": "with_admission",
+      "source_url": "https://oga.snu.ac.kr/scholarship/snu-global-talent-scholarship-gt/",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "hku-belt-road",
+      "kind": "grant", "level": "partial", "provider": "university", "country_code": "HK",
+      "degree_levels": ["bachelor"], "universities": ["hku"],
+      "coverage": {"tuition": "partial"},
+      "title": {
+        "ru": "Belt and Road Scholarship в HKU",
+        "kk": "HKU-дағы Belt and Road Scholarship",
+        "en": "Belt and Road Scholarship at HKU"
+      },
+      "summary": {
+        "ru": "Гонконгский университет оплачивает до 100% учёбы студентам из стран «Пояса и пути», Казахстан в списке есть. Без стипендии год стоит от 250 000 гонконгских долларов.",
+        "kk": "Гонконг университеті «Белдеу мен жол» елдерінен келген студенттердің оқуының 100%-на дейін төлейді, Қазақстан тізімде бар. Стипендиясыз бір жыл 250 000 гонконг долларынан басталады.",
+        "en": "The University of Hong Kong pays up to 100% of tuition for students from Belt and Road countries, Kazakhstan is on the list. Without it a year costs from HK$250,000."
+      },
+      "who": {
+        "ru": "Гражданин страны из списка, Казахстан в нём есть\nПоступаешь на бакалавриат HKU в 2027 году",
+        "kk": "Тізімдегі елдің азаматы, Қазақстан онда бар\nHKU бакалавриатына 2027 жылы түсесіз",
+        "en": "A citizen of a listed country, Kazakhstan is on the list\nYou apply for a bachelor's degree at HKU starting in 2027"
+      },
+      "how": {
+        "ru": "Подай заявку в HKU\nВ той же анкете попроси эту стипендию: текст на страницу, резюме и четыре коротких абзаца\nУспей до 31 января 2027",
+        "kk": "HKU-ға өтінім беріңіз\nСол сауалнамада осы стипендияны сұраңыз: бір беттік мәтін, түйіндеме және төрт қысқа абзац\n2027 жылғы 31 қаңтарға дейін үлгеріңіз",
+        "en": "Apply to HKU\nAsk for this scholarship in the same form: a one-page text, a CV and four short paragraphs\nDo it by 31 January 2027"
+      },
+      "closes_on": "2027-01-31", "dates_status": "confirmed",
+      "apply_url": "https://admissions.hku.hk",
+      "source_url": "https://admissions.hku.hk/fees-and-scholarships/scholarships/belt-and-road-scholarship",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "mit-aid",
+      "kind": "grant", "level": "full", "provider": "university", "country_code": "US",
+      "degree_levels": ["bachelor"], "universities": ["mit"],
+      "coverage": {"tuition": "full", "stipend": true, "housing": true},
+      "title": {
+        "ru": "Финансовая помощь MIT",
+        "kk": "MIT қаржылық көмегі",
+        "en": "MIT financial aid"
+      },
+      "summary": {
+        "ru": "MIT не смотрит на доход семьи при приёме и закрывает всю сумму, которой ей не хватает, иностранцам тоже. Если семья зарабатывает меньше 200 000 $ в год, за учёбу обычно не платят.",
+        "kk": "MIT қабылдау кезінде отбасы табысына қарамайды және жетпейтін соманы толық жабады, шетелдіктерге де. Отбасы жылына 200 000 $-дан аз тапса, оқу үшін әдетте төлемейді.",
+        "en": "MIT does not look at family income when admitting and covers everything the family cannot pay, for international students too. Families earning under $200,000 a year usually pay no tuition."
+      },
+      "who": {
+        "ru": "Поступил в MIT, и семье не хватает денег на учёбу\nПомощь считают по доходам и имуществу семьи, а не по оценкам",
+        "kk": "MIT-ке түскен, бірақ отбасының оқуға ақшасы жетпейді\nКөмек бағаға емес, отбасының табысы мен мүлкіне қарай есептеледі",
+        "en": "You are admitted to MIT and your family cannot pay the full cost\nAid depends on family income and assets, not on grades"
+      },
+      "how": {
+        "ru": "Подай заявку в MIT\nЗаполни CSS Profile, код MIT 3514. Сервис не работает примерно до 15 января 2027\nЗагрузи документы о доходах до 15 февраля 2027",
+        "kk": "MIT-ке өтінім беріңіз\nCSS Profile толтырыңыз, MIT коды 3514. Сервис шамамен 2027 жылғы 15 қаңтарға дейін жұмыс істемейді\nТабыс туралы құжаттарды 2027 жылғы 15 ақпанға дейін жүктеңіз",
+        "en": "Apply to MIT\nFill in the CSS Profile, MIT's code is 3514. The service is down until about 15 January 2027\nUpload income documents by 15 February 2027"
+      },
+      "note": {
+        "ru": "На странице MIT не сказано, действует ли порог 200 000 $ для семей за пределами США.",
+        "kk": "MIT бетінде 200 000 $ шегі АҚШ-тан тыс отбасыларға қолданыла ма, айтылмаған.",
+        "en": "MIT's page does not say whether the $200,000 threshold applies to families outside the US."
+      },
+      "closes_on": "2027-02-15", "dates_status": "confirmed",
+      "apply_url": "https://apply.mitadmissions.org",
+      "source_url": "https://sfs.mit.edu/undergraduate-students/apply-for-aid/international/",
+      "extra_sources": ["https://sfs.mit.edu/undergraduate-students/the-cost-of-attendance/"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "asu-new-american-university",
+      "kind": "discount", "level": "partial", "provider": "university", "country_code": "US",
+      "degree_levels": ["bachelor"], "universities": ["asu"],
+      "coverage": {"tuition": "partial"},
+      "title": {
+        "ru": "New American University (Аризона)",
+        "kk": "New American University (Аризона)",
+        "en": "New American University (Arizona)"
+      },
+      "summary": {
+        "ru": "Университет штата Аризона сам снижает цену за хорошие оценки: от 10 000 до 17 500 $ в год. Заявка не нужна.",
+        "kk": "Аризона штатының университеті жақсы баға үшін бағаны өзі төмендетеді: жылына 10 000-нан 17 500 $-ға дейін. Өтінім керек емес.",
+        "en": "Arizona State University lowers the price for good grades by itself: from $10,000 to $17,500 a year. No application is needed."
+      },
+      "who": {
+        "ru": "GPA 4.0: 17 500 $ в год\nGPA 3.81–3.99: 15 500 $\nGPA 3.41–3.80: 13 500 $\nGPA 3.11–3.40: 12 000 $\nGPA 3.01–3.10: 10 000 $",
+        "kk": "GPA 4.0: жылына 17 500 $\nGPA 3.81–3.99: 15 500 $\nGPA 3.41–3.80: 13 500 $\nGPA 3.11–3.40: 12 000 $\nGPA 3.01–3.10: 10 000 $",
+        "en": "GPA 4.0: $17,500 a year\nGPA 3.81–3.99: $15,500\nGPA 3.41–3.80: $13,500\nGPA 3.11–3.40: $12,000\nGPA 3.01–3.10: $10,000"
+      },
+      "how": {
+        "ru": "Подай заявку в ASU\nСкидку посчитают по школьным оценкам и напишут в письме о зачислении",
+        "kk": "ASU-ға өтінім беріңіз\nЖеңілдік мектеп бағалары бойынша есептеліп, қабылдау хатында жазылады",
+        "en": "Apply to ASU\nThe discount is worked out from your school grades and written in the admission letter"
+      },
+      "note": {
+        "ru": "Суммы на 2027/28 год.",
+        "kk": "Сомалар 2027/28 оқу жылына.",
+        "en": "Amounts are for 2027/28."
+      },
+      "dates_status": "with_admission",
+      "source_url": "https://tuition.asu.edu/new-american-university/international",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "lester-pearson-toronto",
+      "kind": "grant", "level": "full", "provider": "university", "country_code": "CA",
+      "degree_levels": ["bachelor"], "universities": ["university-of-toronto"],
+      "coverage": {"tuition": "full", "housing": true, "books": true},
+      "title": {
+        "ru": "Lester B. Pearson (Торонто)",
+        "kk": "Lester B. Pearson (Торонто)",
+        "en": "Lester B. Pearson (Toronto)"
+      },
+      "summary": {
+        "ru": "Четыре года оплачены полностью: учёба, книги, сборы и общежитие. Стипендию получают около 37 человек в год со всего мира.",
+        "kk": "Төрт жыл толық төленеді: оқу, кітаптар, алымдар және жатақхана. Стипендияны бүкіл әлемнен жылына шамамен 37 адам алады.",
+        "en": "Four years fully paid: tuition, books, fees and residence. About 37 people from all over the world get it each year."
+      },
+      "who": {
+        "ru": "Тебя выдвинула школа: от каждой школы один человек\nПоступаешь на бакалавриат Университета Торонто",
+        "kk": "Сізді мектебіңіз ұсынды: әр мектептен бір адам\nТоронто университетінің бакалавриатына түсесіз",
+        "en": "Your school nominated you: one person from each school\nYou apply for a bachelor's degree at the University of Toronto"
+      },
+      "how": {
+        "ru": "В начале осени попроси школу выдвинуть тебя, в 2026 году срок был 9 октября\nПодай заявку в университет, срок был 16 октября\nЗаполни анкету стипендии, срок был 6 ноября",
+        "kk": "Күздің басында мектептен өзіңізді ұсынуын сұраңыз, 2026 жылы мерзім 9 қазан болды\nУниверситетке өтінім беріңіз, мерзім 16 қазан болды\nСтипендия сауалнамасын толтырыңыз, мерзім 6 қараша болды",
+        "en": "Ask your school to nominate you in early autumn, in 2026 the deadline was 9 October\nApply to the university, the deadline was 16 October\nFill in the scholarship form, the deadline was 6 November"
+      },
+      "note": {
+        "ru": "Приём на 2027 год закрыт. Следующий срок показан по прошлому году.",
+        "kk": "2027 жылға қабылдау жабық. Келесі мерзім өткен жыл бойынша көрсетілген.",
+        "en": "The 2027 intake is closed. The next date is based on last year."
+      },
+      "closes_on": "2027-10-09", "dates_status": "estimated",
+      "source_url": "https://future.utoronto.ca/pearson/about/",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "ucl-global-undergraduate",
+      "kind": "grant", "level": "tuition", "provider": "university", "country_code": "GB",
+      "degree_levels": ["bachelor"], "universities": ["ucl"],
+      "coverage": {"tuition": "full"},
+      "title": {
+        "ru": "UCL Global Undergraduate Scholarship",
+        "kk": "UCL Global Undergraduate Scholarship",
+        "en": "UCL Global Undergraduate Scholarship"
+      },
+      "summary": {
+        "ru": "До 32 стипендий для студентов из семей с низким доходом: 10 оплачивают и учёбу, и жизнь, 22 только учёбу.",
+        "kk": "Табысы төмен отбасылардан шыққан студенттерге 32-ге дейін стипендия: 10-ы оқу мен күнкөрісті, 22-сі тек оқуды төлейді.",
+        "en": "Up to 32 scholarships for students from low-income families: 10 pay for tuition and living costs, 22 for tuition only."
+      },
+      "who": {
+        "ru": "Иностранец из семьи с низким доходом\nУже подал заявку в UCL через UCAS",
+        "kk": "Табысы төмен отбасынан шыққан шетелдік\nUCAS арқылы UCL-ге өтінім беріп қойған",
+        "en": "An international student from a low-income family\nYou have already applied to UCL through UCAS"
+      },
+      "how": {
+        "ru": "Подай заявку в UCL через UCAS\nОткрой форму стипендии, она появится в январе 2027\nОтправь её до 26 апреля 2027, 17:00 по Лондону",
+        "kk": "UCAS арқылы UCL-ге өтінім беріңіз\nСтипендия формасын ашыңыз, ол 2027 жылғы қаңтарда пайда болады\nОны 2027 жылғы 26 сәуір, Лондон уақытымен 17:00-ге дейін жіберіңіз",
+        "en": "Apply to UCL through UCAS\nOpen the scholarship form, it appears in January 2027\nSend it by 26 April 2027, 17:00 London time"
+      },
+      "closes_on": "2027-04-26", "dates_status": "confirmed",
+      "source_url": "https://www.ucl.ac.uk/scholarships/ucl-global-undergraduate-scholarship",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "tum-fee-waiver",
+      "kind": "discount", "level": "tuition", "provider": "university", "country_code": "DE",
+      "degree_levels": ["bachelor", "master"], "universities": ["tum"],
+      "coverage": {"tuition": "full"},
+      "title": {
+        "ru": "Освобождение от оплаты в TUM",
+        "kk": "TUM-да төлемнен босату",
+        "en": "Tuition fee waiver at TUM"
+      },
+      "summary": {
+        "ru": "С зимы 2027/28 студенты не из ЕС платят за бакалавриат 2 300–3 400 € за семестр. TUM снимает эту плату с тех, кому не хватает денег, и с лучших студентов.",
+        "kk": "2027/28 қысынан бастап ЕО-дан тыс студенттер бакалавриат үшін семестріне 2 300–3 400 € төлейді. TUM ақшасы жетпейтіндер мен үздік студенттерді бұл төлемнен босатады.",
+        "en": "From winter 2027/28 non-EU students pay €2,300–3,400 a semester for a bachelor's degree. TUM waives it for students who cannot afford it and for the best ones."
+      },
+      "who": {
+        "ru": "Не хватает денег: можно с первого семестра, нужны выписки со счёта за 18 месяцев\nОтлично учишься: можно с третьего семестра",
+        "kk": "Ақша жетпейді: бірінші семестрден болады, шоттың 18 айлық үзіндісі керек\nӨте жақсы оқисыз: үшінші семестрден болады",
+        "en": "You are short of money: possible from the first semester, bank statements for 18 months are needed\nYou study very well: possible from the third semester"
+      },
+      "how": {
+        "ru": "Поступи на программу TUM\nПодай заявление на освобождение и выписки со счёта\nОтдельно можно попросить разовую помощь 500–1 800 €",
+        "kk": "TUM бағдарламасына түсіңіз\nБосату туралы өтініш пен шот үзінділерін беріңіз\nБөлек 500–1 800 € бір реттік көмек сұрауға болады",
+        "en": "Get admitted to a TUM programme\nSubmit the waiver request and bank statements\nYou can also ask for a one-time grant of €500–1,800"
+      },
+      "note": {
+        "ru": "Взнос 97 € за семестр платят все.",
+        "kk": "Семестріне 97 € жарнаны бәрі төлейді.",
+        "en": "Everyone pays the €97 semester fee."
+      },
+      "dates_status": "with_admission",
+      "source_url": "https://www.tum.de/en/studies/fees/tuition/scholarships-and-waivers",
+      "extra_sources": ["https://www.tum.de/en/studies/fees"],
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "germany-no-tuition",
+      "kind": "opportunity", "level": "tuition", "provider": "foreign_state", "country_code": "DE",
+      "degree_levels": ["bachelor", "master"], "universities": [],
+      "coverage": {"tuition": "full"},
+      "title": {
+        "ru": "Бесплатная учёба в Германии",
+        "kk": "Германияда тегін оқу",
+        "en": "Tuition-free study in Germany"
+      },
+      "summary": {
+        "ru": "В большинстве государственных вузов Германии иностранцы не платят за учёбу. Остаётся взнос 70–430 € за семестр.",
+        "kk": "Германияның көптеген мемлекеттік университеттерінде шетелдіктер оқу үшін төлемейді. Тек семестріне 70–430 € жарна қалады.",
+        "en": "At most state universities in Germany international students pay no tuition. Only a contribution of €70–430 a semester remains."
+      },
+      "who": {
+        "ru": "Поступил в государственный вуз\nИсключения: Баден-Вюртемберг берёт 1 500 € за семестр, часть вузов Баварии, например TUM, тоже берёт плату",
+        "kk": "Мемлекеттік университетке түскен\nЕрекше жағдайлар: Баден-Вюртемберг семестріне 1 500 € алады, Бавария университеттерінің бір бөлігі, мысалы TUM, да ақы алады",
+        "en": "You are admitted to a state university\nExceptions: Baden-Württemberg charges €1,500 a semester, some universities in Bavaria such as TUM also charge"
+      },
+      "how": {
+        "ru": "Выбери программу на сайте DAAD и проверь, платная ли она\nУзнай, хватает ли твоего аттестата: часто сначала нужен подготовительный Studienkolleg\nПодай заявку на сайте вуза или через uni-assist",
+        "kk": "DAAD сайтынан бағдарлама таңдап, оның ақылы-ақысызын тексеріңіз\nАттестатыңыз жеткілікті ме, біліңіз: көбіне алдымен дайындық Studienkolleg керек\nУниверситет сайтында немесе uni-assist арқылы өтінім беріңіз",
+        "en": "Choose a programme on the DAAD website and check whether it charges tuition\nFind out whether your school certificate is enough: often a preparatory Studienkolleg comes first\nApply on the university's website or through uni-assist"
+      },
+      "dates_status": "always",
+      "source_url": "https://www.daad.de/en/study-and-research-in-germany/plan-your-studies/costs-of-education-and-living/",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "italy-dsu",
+      "kind": "grant", "level": "partial", "provider": "foreign_state", "country_code": "IT",
+      "degree_levels": ["bachelor", "master"], "universities": [],
+      "coverage": {"stipend": {"amount": 5857, "amount_max": 8248, "currency": "EUR", "period": "year"}},
+      "title": {
+        "ru": "Региональная стипендия в Италии (DSU)",
+        "kk": "Италиядағы өңірлік стипендия (DSU)",
+        "en": "Regional scholarship in Italy (DSU)"
+      },
+      "summary": {
+        "ru": "Италия платит студентам из семей с небольшим доходом, иностранцам тоже. В Ломбардии на 2026/27 год это 5 857, 7 172 или 8 248 € в год для приезжих, вместе с обедами.",
+        "kk": "Италия табысы аз отбасылардан шыққан студенттерге, шетелдіктерге де төлейді. Ломбардияда 2026/27 оқу жылына басқа жақтан келгендерге бұл түскі аспен қоса жылына 5 857, 7 172 немесе 8 248 €.",
+        "en": "Italy pays students from families with a modest income, international ones too. In Lombardy for 2026/27 it is €5,857, €7,172 or €8,248 a year for those living away from home, meals included."
+      },
+      "who": {
+        "ru": "Поступил в вуз Италии\nДоход и имущество семьи ниже порога: в Ломбардии ISEE parificato до 26 887,93 €",
+        "kk": "Италия университетіне түскен\nОтбасының табысы мен мүлкі шектен төмен: Ломбардияда ISEE parificato 26 887,93 €-ға дейін",
+        "en": "You are admitted to a university in Italy\nFamily income and assets are below the limit: in Lombardy an ISEE parificato up to €26,887.93"
+      },
+      "how": {
+        "ru": "Поступи в итальянский вуз\nСобери документы о доходах семьи с переводом\nПодай заявку на сайте вуза или региона, в Ломбардии приём закрылся 30 сентября 2026",
+        "kk": "Италия университетіне түсіңіз\nОтбасы табысы туралы құжаттарды аудармасымен жинаңыз\nУниверситет немесе өңір сайтында өтінім беріңіз, Ломбардияда қабылдау 2026 жылғы 30 қыркүйекте жабылды",
+        "en": "Get admitted to an Italian university\nCollect translated documents on your family's income\nApply on the university's or the region's website, in Lombardy it closed on 30 September 2026"
+      },
+      "note": {
+        "ru": "У каждого региона свои суммы, порог и сроки. Здесь пример Ломбардии.",
+        "kk": "Әр өңірдің сомасы, шегі мен мерзімі өзгеше. Мұнда Ломбардия мысалы.",
+        "en": "Each region has its own amounts, limit and dates. Lombardy is shown as an example."
+      },
+      "opens_on": "2027-06-01", "closes_on": "2027-09-30", "dates_status": "estimated",
+      "source_url": "https://www.unimi.it/sites/default/files/2026-07/Bando_Borse_regionali%202026-27_IT_0.pdf",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "uwc-kazakhstan",
+      "kind": "opportunity", "level": null, "provider": "fund", "country_code": null,
+      "degree_levels": [], "universities": [],
+      "title": {
+        "ru": "UWC: старшие классы за рубежом",
+        "kk": "UWC: шетелде жоғары сыныптар",
+        "en": "UWC: final school years abroad"
+      },
+      "summary": {
+        "ru": "Два года в международной школе UWC и диплом IB, с которым берут в вузы мира. Место оплачивают полностью или частично, это зависит от дохода семьи.",
+        "kk": "Халықаралық UWC мектебінде екі жыл және әлем университеттері қабылдайтын IB дипломы. Орын отбасы табысына қарай толық немесе жартылай төленеді.",
+        "en": "Two years at an international UWC school and an IB diploma that universities around the world accept. The place is funded fully or partly, depending on family income."
+      },
+      "who": {
+        "ru": "Школьник, которому до вуза ещё два года\nТочный возраст смотри на сайте комитета UWC Kazakhstan",
+        "kk": "Университетке дейін екі жылы бар оқушы\nНақты жасты UWC Kazakhstan комитетінің сайтынан қараңыз",
+        "en": "A school student with two years left before university\nCheck the exact age on the UWC Kazakhstan website"
+      },
+      "how": {
+        "ru": "Зарегистрируйся на apply.uwc.org и выбери UWC Kazakhstan, приём шёл с 1 ноября по 20 декабря 2026\nЗагрузи анкету, эссе, рекомендации, оценки и согласие родителей\nПройди интервью в январе",
+        "kk": "apply.uwc.org сайтында тіркеліп, UWC Kazakhstan таңдаңыз, қабылдау 2026 жылғы 1 қарашадан 20 желтоқсанға дейін болды\nСауалнама, эссе, ұсыныстар, бағалар және ата-ана келісімін жүктеңіз\nҚаңтарда сұхбаттан өтіңіз",
+        "en": "Register at apply.uwc.org and choose UWC Kazakhstan, it was open from 1 November to 20 December 2026\nUpload the form, essays, references, grades and your parents' consent\nHave an interview in January"
+      },
+      "opens_on": "2027-11-01", "closes_on": "2027-12-20", "dates_status": "estimated",
+      "apply_url": "https://apply.uwc.org",
+      "source_url": "https://kz.uwc.org/how-to-apply",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "flex-exchange",
+      "kind": "opportunity", "level": null, "provider": "foreign_state", "country_code": "US",
+      "degree_levels": [], "universities": [],
+      "title": {
+        "ru": "FLEX: год в американской школе",
+        "kk": "FLEX: Америка мектебінде бір жыл",
+        "en": "FLEX: a year at an American school"
+      },
+      "summary": {
+        "ru": "Обмен для старшеклассников: учебный год в школе США и жизнь в принимающей семье. Казахстан есть в списке стран набора на 2027/28 год.",
+        "kk": "Жоғары сынып оқушыларына арналған алмасу: АҚШ мектебінде бір оқу жылы және қабылдаушы отбасында тұру. Қазақстан 2027/28 жылғы елдер тізімінде бар.",
+        "en": "An exchange for high school students: a school year in the US while living with a host family. Kazakhstan is on the list of countries for 2027/28."
+      },
+      "who": {
+        "ru": "Школьник старших классов из Казахстана\nТочный возраст и класс смотри на сайте программы",
+        "kk": "Қазақстандағы жоғары сынып оқушысы\nНақты жас пен сыныпты бағдарлама сайтынан қараңыз",
+        "en": "A high school student from Kazakhstan\nCheck the exact age and grade on the programme's website"
+      },
+      "how": {
+        "ru": "Зайди на discoverflexglobal.org и проверь, открыт ли ещё приём для Казахстана\nЗаполни анкету в системе American Councils\nПройди отбор и интервью",
+        "kk": "discoverflexglobal.org сайтына кіріп, Қазақстан үшін қабылдау әлі ашық па, тексеріңіз\nAmerican Councils жүйесінде сауалнама толтырыңыз\nІріктеу мен сұхбаттан өтіңіз",
+        "en": "Go to discoverflexglobal.org and check whether applications are still open for Kazakhstan\nFill in the form in the American Councils system\nPass the selection and the interview"
+      },
+      "note": {
+        "ru": "Срока для Казахстана на странице нет, а год назад он был в сентябре. Что именно оплачивают, проверь там же.",
+        "kk": "Бетте Қазақстан үшін мерзім көрсетілмеген, бір жыл бұрын ол қыркүйекте болды. Нақты не төленетінін де сол жерден тексеріңіз.",
+        "en": "The page gives no deadline for Kazakhstan, a year ago it was in September. Check there what exactly is paid."
+      },
+      "dates_status": "unknown",
+      "apply_url": "https://www.discoverflexglobal.org/apply-to-flex",
+      "source_url": "https://www.discoverflexglobal.org/apply-to-flex",
+      "is_official_source": true, "last_verified_at": "2026-12-27"
+    },
+    {
+      "slug": "educationusa",
+      "kind": "opportunity", "level": null, "provider": "foreign_state", "country_code": "US",
+      "degree_levels": ["bachelor", "master"], "universities": [],
+      "title": {
+        "ru": "EducationUSA: помощь с вузами США",
+        "kk": "EducationUSA: АҚШ университеттері бойынша көмек",
+        "en": "EducationUSA: help with US universities"
+      },
+      "summary": {
+        "ru": "Консультанты официальной сети EducationUSA помогают выбрать вуз, собрать заявку, написать эссе и найти стипендию. С апреля 2026 года центр в Шымкенте работает онлайн.",
+        "kk": "Ресми EducationUSA желісінің кеңесшілері университет таңдауға, өтінім жинауға, эссе жазуға және стипендия табуға көмектеседі. 2026 жылғы сәуірден бастап Шымкенттегі орталық онлайн жұмыс істейді.",
+        "en": "Advisers of the official EducationUSA network help you choose a university, put together an application, write essays and find scholarships. Since April 2026 the Shymkent centre works online."
+      },
+      "who": {
+        "ru": "Те, кто собирается учиться в США",
+        "kk": "АҚШ-та оқуды жоспарлағандар",
+        "en": "Anyone planning to study in the US"
+      },
+      "how": {
+        "ru": "Открой страницу центра на educationusa.state.gov\nЗапишись на личную или групповую консультацию\nПриходи на вебинары о заявках и стипендиях",
+        "kk": "educationusa.state.gov сайтында орталық бетін ашыңыз\nЖеке немесе топтық кеңеске жазылыңыз\nӨтінімдер мен стипендиялар туралы вебинарларға қатысыңыз",
+        "en": "Open the centre's page at educationusa.state.gov\nSign up for individual or group advising\nJoin webinars on applications and scholarships"
+      },
+      "note": {
+        "ru": "Страницу мы видели только в результатах поиска, поэтому проверь расписание на сайте.",
+        "kk": "Бұл бетті тек іздеу нәтижелерінен көрдік, сондықтан кестені сайттан тексеріңіз.",
+        "en": "We saw this page only in search results, so check the schedule on the website."
+      },
+      "dates_status": "always",
+      "apply_url": "https://educationusa.state.gov/node/2708",
+      "source_url": "https://educationusa.state.gov/node/2708",
+      "is_official_source": false, "last_verified_at": "2026-12-27"
+    }
+  ]
+}

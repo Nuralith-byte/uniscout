@@ -1,0 +1,330 @@
+/* Каркас: меню слева на компьютере, узкое меню на планшете, нижняя панель на телефоне. */
+.skip {
+  position: fixed;
+  z-index: 50;
+  top: 8px;
+  left: 8px;
+  translate: 0 -200%;
+}
+.skip:focus {
+  translate: none;
+}
+.test-strip {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  padding: 8px 16px;
+  background: #ffd84d;
+  color: #19181c;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.shell {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+}
+.side {
+  position: sticky;
+  top: var(--strip);
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - var(--strip));
+  padding: 24px 14px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 12px 16px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.logo svg {
+  flex: none;
+}
+.logo .test-tag {
+  padding: 4px 7px;
+  border-radius: 7px;
+  background: #ffd84d;
+  color: #19181c;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.nav-group {
+  padding: 14px 12px 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 2px;
+  padding: 10px 12px;
+  border-radius: var(--radius-s);
+  font-weight: 500;
+}
+.nav-item svg {
+  flex: none;
+}
+.nav-item[aria-current] {
+  background: var(--button);
+  color: var(--on-button);
+}
+.nav-count {
+  margin-left: auto;
+  font-size: 13.5px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+}
+.side-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 0 4px;
+}
+.next {
+  position: relative;
+  display: block;
+  flex: none;
+  margin-top: auto;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--soft);
+  line-height: 1.35;
+}
+.next .cover {
+  aspect-ratio: 2 / 1;
+  border-radius: 0;
+}
+.next p {
+  padding: 12px 14px;
+}
+.next small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+}
+.next b {
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.next + .side-bottom {
+  margin-top: 12px;
+}
+nav + .side-bottom {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 100dvh;
+  padding: 30px 34px 0;
+}
+.content > * {
+  width: 100%;
+  max-width: 1200px;
+}
+main {
+  flex: 1;
+}
+.top {
+  display: none;
+}
+.footer {
+  margin-top: 64px;
+  padding: 20px 0 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+/* Пока страница в пути, подвала не видно: иначе он прыгнет вниз, когда придут данные */
+main:has([aria-busy]) + .footer {
+  visibility: hidden;
+}
+.footer p {
+  max-width: 78ch;
+}
+.footer nav {
+  margin-top: 6px;
+}
+.tabbar {
+  display: none;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 14px -6px;
+  padding: 8px 6px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.more-list {
+  margin-top: 20px;
+}
+.more-list .nav-item {
+  min-height: 56px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  font-size: 17px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-item:not([aria-current]):hover {
+    background: var(--soft);
+  }
+  .back:hover {
+    color: var(--ink);
+  }
+}
+@media (max-height: 800px) {
+  .next .cover {
+    display: none;
+  }
+}
+@media (max-height: 700px) {
+  .next {
+    display: none;
+  }
+  .side .next + .side-bottom {
+    margin-top: auto;
+  }
+}
+
+/* планшет */
+@media (max-width: 1020px) {
+  .shell {
+    grid-template-columns: 108px minmax(0, 1fr);
+  }
+  .side {
+    padding: 18px 8px 12px;
+  }
+  .side .logo {
+    flex-direction: column;
+    padding: 0 0 12px;
+  }
+  .side .logo > span:not(.test-tag),
+  .nav-group,
+  .next {
+    display: none;
+  }
+  .side .nav-item {
+    position: relative;
+    flex-direction: column;
+    gap: 4px;
+    padding: 9px 2px;
+    font-size: 12.5px;
+    line-height: 1.2;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .side .nav-count {
+    position: absolute;
+    top: 6px;
+    left: calc(50% + 14px);
+    font-size: 12px;
+    opacity: 1;
+  }
+  .side-bottom {
+    flex-direction: column;
+    margin-top: auto;
+  }
+  .side .segmented {
+    flex-direction: column;
+  }
+  .content {
+    padding: 24px 22px 0;
+  }
+  h1 {
+    font-size: 31px;
+  }
+}
+
+/* телефон */
+@media (max-width: 640px) {
+  /* Полоса должна остаться в одну строку: её высоту знает карта */
+  .test-strip span,
+  .top .test-tag {
+    display: none;
+  }
+  .shell {
+    display: block;
+  }
+  .side {
+    display: none;
+  }
+  .content {
+    min-height: calc(100dvh - var(--tabbar));
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 0;
+  }
+  .top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 16px;
+  }
+  .top .logo {
+    padding: 0;
+  }
+  .top > div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .footer {
+    margin-top: 48px;
+    padding-bottom: calc(var(--tabbar) + 20px);
+  }
+  .tabbar {
+    position: fixed;
+    z-index: 20;
+    inset: auto 0 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(max-content, 1fr)); /* на узком экране длинное слово берёт место у коротких */
+    height: var(--tabbar);
+    padding: 5px 4px env(safe-area-inset-bottom, 0px);
+    border-top: 1px solid var(--line);
+    background: var(--card);
+  }
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 3px;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tab[aria-current] {
+    color: var(--accent);
+  }
+  .tab:active {
+    opacity: 0.6;
+  }
+}
+
+/* узкий телефон: шапка должна поместиться целиком */
+@media (max-width: 380px) {
+  .top .segmented button {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 340px) {
+  .top .logo span {
+    display: none;
+  }
+}

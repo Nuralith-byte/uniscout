@@ -8,28 +8,38 @@ on:
     - cron: '0 3 * * 1' # каждый понедельник 03:00 UTC (09:00 Астана)
   workflow_dispatch: {} # ручной запуск из вкладки Actions
 
+permissions:
+  contents: read
+
 jobs:
   pipeline:
     runs-on: ubuntu-latest
+    # secrets нельзя читать в if — GitHub отклоняет весь workflow, поэтому кладём их в env
+    env:
+      ENV: prod
+      DATABASE_URL: ${{ secrets.DATABASE_URL }}
+      SHEET_CSV_URLS: ${{ secrets.SHEET_CSV_URLS }}
     steps:
+      - name: Check config
+        if: env.DATABASE_URL == ''
+        run: echo "::warning::Секрет DATABASE_URL не задан - обновление данных пропущено"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - name: Install deps
+        if: env.DATABASE_URL != ''
         working-directory: backend
         run: pip install -r requirements.txt
       - name: Update FX rates
+        if: env.DATABASE_URL != ''
         working-directory: backend
-        env:
-          ENV: prod
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: python -m app.ingest.update_fx
       - name: Import curation sheet
-        if: ${{ secrets.SHEET_CSV_URLS != '' }}
+        if: env.DATABASE_URL != '' && env.SHEET_CSV_URLS != ''
         working-directory: backend
-        env:
-          ENV: prod
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-          SHEET_CSV_URLS: ${{ secrets.SHEET_CSV_URLS }}
         run: python -m app.ingest.import_sheet
+      - name: Link grants to new universities
+        if: env.DATABASE_URL != ''
+        working-directory: backend
+        run: python -m app.ingest.seed_scholarships

@@ -1,0 +1,458 @@
+/* Вкладка «Карта». Загружается только вместе с ней. */
+@layer components {
+  .content:has(> main > .map-page) {
+    height: calc(100dvh - var(--strip) - var(--tabbar));
+    min-height: 340px;
+    padding: 0;
+  }
+  .content:has(> main > .map-page) > * {
+    max-width: none;
+  }
+  .content:has(> main > .map-page) > .footer {
+    display: none; /* карта занимает весь экран, листать нечего */
+  }
+  main:has(> .map-page) {
+    display: grid;
+    min-height: 0;
+  }
+  .map-page {
+    --map-land: #dcd9d3;
+    --map-busy: #a39e95;
+    --map-hover: #19181c;
+    --map-home: #cf3a20;
+    --map-arc: rgb(25 24 28 / 0.2);
+    --map-target: #cf3a20;
+    position: relative;
+    overflow: hidden;
+    overflow: clip;
+    min-height: 340px;
+  }
+  [data-theme='dark'] .map-page {
+    --map-land: #33363c;
+    --map-busy: #6c727c;
+    --map-hover: #f3f3f1;
+    --map-home: #ff8069;
+    --map-arc: rgb(243 243 241 / 0.2);
+    --map-target: #ff8069;
+  }
+
+  /* --- сама карта --- */
+  .world {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    overflow: clip;
+    cursor: grab;
+    touch-action: none; /* пальцы двигают карту, а не страницу */
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .world:active {
+    cursor: grabbing;
+  }
+  .world:focus-visible {
+    outline-offset: -3px;
+  }
+  .world canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .pin {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    will-change: transform;
+  }
+  .pin:focus-visible {
+    outline: none;
+  }
+  .pin:focus-visible .face {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .face {
+    position: absolute;
+    top: -20px;
+    left: -20px;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--bg);
+    border-radius: 50%;
+    background: var(--button);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.28);
+    color: var(--on-button);
+    font-size: 15px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    transition: transform 180ms var(--ease-out);
+  }
+  .face::before {
+    content: '';
+    position: absolute;
+    inset: -5px; /* пальцу нужно не меньше 44 точек */
+    border-radius: 50%;
+  }
+  .face .cover {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    font-size: 11px;
+    pointer-events: none;
+  }
+  /* Зелёное кольцо: здесь есть полный грант */
+  .pin.full .face {
+    border-color: #0c6e45;
+  }
+  [data-theme='dark'] .pin.full .face {
+    border-color: #35b57c;
+  }
+  .pin[data-on] {
+    z-index: 2;
+  }
+  .pin[data-on] .face {
+    transform: scale(1.25);
+  }
+  .pin:active .face {
+    transform: scale(0.95);
+  }
+  .tag {
+    position: absolute;
+    top: 23px;
+    left: 0;
+    max-width: 130px;
+    overflow: hidden;
+    padding: 0 5px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 19px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    translate: -50%;
+    transition: opacity 140ms ease;
+  }
+  .pin[data-tag] .tag,
+  .pin:focus-visible .tag {
+    opacity: 1;
+  }
+  .pin[data-on] .tag {
+    top: 28px;
+  }
+  /* Скопление разошлось: новые метки мягко проявляются */
+  .face,
+  .tag {
+    animation: appear 180ms ease backwards;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  .map-tip {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+  }
+  .map-tip[data-on] {
+    display: block;
+    margin: 18px 0 0 14px;
+    padding: 4px 10px;
+    border-radius: 9px;
+    background: var(--button);
+    color: var(--on-button);
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .map-tip[data-left] {
+    translate: calc(-100% - 28px);
+  }
+
+  /* --- то, что лежит поверх карты --- */
+  .map-head {
+    position: absolute;
+    z-index: 4;
+    inset: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px 24px;
+    padding: 28px 28px 18px 34px;
+    background: linear-gradient(var(--bg) 72%, transparent);
+    pointer-events: none;
+  }
+  .map-head .note {
+    margin-top: 6px;
+  }
+  .map-head button,
+  .map-head .empty {
+    pointer-events: auto;
+  }
+  .map-head > .warning,
+  .map-head > .empty,
+  .map-head > [aria-busy] {
+    width: 100%;
+  }
+  .map-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    min-width: 0;
+  }
+  .map-tools .segmented {
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .map-tools .segmented button {
+    min-height: 40px;
+    padding: 4px 14px;
+    font-size: 14px;
+    white-space: nowrap;
+  }
+  .map-tools .segmented button[aria-pressed='true'] {
+    background: var(--button);
+    color: var(--on-button);
+  }
+  .map-tools .chips {
+    margin: 0;
+    padding: 0;
+  }
+  .map-tools .chip:not([aria-pressed='true']) {
+    background: var(--card);
+  }
+  .chip.full::before {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border: 3px solid #0c6e45;
+    border-radius: 50%;
+  }
+  [data-theme='dark'] .chip.full::before,
+  .chip.full[aria-pressed='true']::before {
+    border-color: #35b57c;
+  }
+  .map-zoom {
+    position: absolute;
+    z-index: 4;
+    right: 24px;
+    bottom: 24px;
+    display: grid;
+    overflow: hidden;
+    border-radius: var(--radius-s);
+    background: var(--card);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .map-zoom button {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+  }
+  .map-zoom button + button {
+    border-top: 1px solid var(--line);
+  }
+  .map-zoom button:active {
+    background: var(--soft);
+  }
+
+  .map-card {
+    position: absolute;
+    z-index: 5;
+    bottom: 24px;
+    left: 28px;
+    display: grid;
+    gap: 12px;
+    width: 336px;
+    max-height: calc(100% - 48px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 14px;
+    border-radius: var(--radius);
+    background: var(--card);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 16px 40px rgb(0 0 0 / 0.16);
+    animation: rise 220ms var(--ease-out);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+  .map-card .photo {
+    position: relative;
+  }
+  .map-card .photo .level {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+  }
+  .map-card h2 {
+    padding-right: 34px;
+    font-size: 18px;
+    text-wrap: pretty;
+  }
+  .map-card .photo + .text h2 {
+    padding-right: 0;
+  }
+  .map-card .note {
+    margin: 6px 0 4px;
+  }
+  .map-card .shut {
+    position: absolute;
+    z-index: 1;
+    top: 22px;
+    right: 22px;
+    background: var(--card);
+    color: var(--ink);
+  }
+  .map-card.listed .shut {
+    top: 6px;
+    right: 8px;
+    background: none;
+  }
+  .map-card.listed ul {
+    display: grid;
+    gap: 2px;
+    margin: 0 -8px;
+  }
+  .map-card.listed li button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px;
+    border-radius: var(--radius-s);
+    text-align: left;
+  }
+  .map-card.listed b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .pin:hover {
+      z-index: 3;
+    }
+    .pin:not([data-on]):hover .face {
+      transform: scale(1.1);
+    }
+    .pin:hover .tag {
+      opacity: 1;
+    }
+    .map-zoom button:hover,
+    .map-card.listed li button:hover {
+      background: var(--soft);
+    }
+  }
+
+  @media (max-width: 1020px) {
+    .map-head {
+      padding: 20px 20px 16px 22px;
+    }
+    .map-tools {
+      align-items: flex-start;
+    }
+  }
+  /* На телефоне и на узком экране важнее карта: остаются только кнопки */
+  @media (max-width: 760px) {
+    .map-head > :first-child {
+      position: absolute;
+      overflow: hidden;
+      width: 1px;
+      height: 1px;
+      clip-path: inset(50%);
+    }
+    .map-tools {
+      flex: 1;
+      align-items: stretch;
+    }
+    .map-tools .segmented button {
+      flex: auto;
+      padding: 4px 6px;
+    }
+  }
+  @media (max-width: 640px) {
+    .content:has(> main > .map-page) > .top {
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 10px;
+    }
+    .map-head {
+      padding: 4px 12px 16px;
+    }
+    .map-zoom {
+      right: 12px;
+      bottom: 12px;
+    }
+    .map-card {
+      right: 10px;
+      bottom: 10px;
+      left: 10px;
+      grid-template: auto 1fr auto / 104px minmax(0, 1fr);
+      gap: 8px 14px;
+      width: auto;
+      max-height: 62%;
+    }
+    .map-card.listed {
+      grid-template: auto / minmax(0, 1fr);
+    }
+    /* Фото слева, справа сначала грант, потом название */
+    .map-card .photo {
+      display: contents;
+    }
+    .map-card .photo .cover {
+      grid-row: 1 / 3;
+      align-self: start;
+      aspect-ratio: 1;
+      border-radius: var(--radius-s);
+    }
+    .map-card .photo .level {
+      position: static;
+      justify-self: start;
+    }
+    .map-card .text {
+      grid-column: 2;
+    }
+    .map-card .text h2 {
+      font-size: 16.5px;
+    }
+    .map-card .cover + .text h2 {
+      padding-right: 34px;
+    }
+    .map-card .shut {
+      top: 6px;
+      right: 6px;
+      background: none;
+    }
+    .map-card .actions {
+      grid-column: 1 / -1;
+      margin-top: 6px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .map-card {
+      animation: appear 160ms ease;
+    }
+    .pin:active .face,
+    .pin:not([data-on]):hover .face {
+      transform: none;
+    }
+  }
+}

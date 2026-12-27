@@ -1,0 +1,89 @@
+/* Цвета, скругления и движение. Меняешь здесь — меняется весь сайт. */
+:root {
+  color-scheme: light;
+  --bg: #fff;
+  --card: #fff;
+  --soft: #f4f3f0;
+  --ink: #19181c;
+  --muted: #65636c;
+  --line: #e6e4e0;
+  --accent: #cf3a20;
+  --button: #19181c;
+  --on-button: #fff;
+  --hot: #c2341d;
+  --hot-soft: #ffe6df;
+  --ok: #0c6e45;
+  --ok-soft: #ddf4e7;
+  --bad: #a12c3a;
+  --bad-soft: #fbe7e9;
+
+  --radius: 22px;
+  --radius-s: 14px;
+
+  /* Быстрое начало и мягкая остановка: интерфейс отвечает сразу */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
+  --tabbar: 0px;
+  --strip: 0px;
+}
+@media (max-width: 640px) {
+  :root {
+    /* Нижнее меню вместе с полоской «домой» у iPhone */
+    --tabbar: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+}
+/* Жёлтая полоса есть только на тестовом сайте */
+:root:has(.test-strip) {
+  --strip: 37px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111214;
+  --card: #1b1d20;
+  --soft: #282b30;
+  --ink: #f3f3f1;
+  --muted: #a9adb4;
+  --line: #2f3237;
+  --accent: #ff8069;
+  --button: #f3f3f1;
+  --on-button: #111214;
+  --hot: #ffa593;
+  --hot-soft: #45261f;
+  --ok: #8fe3b4;
+  --ok-soft: #173627;
+  --bad: #ffb4ba;
+  --bad-soft: #432428;
+}
+
+/* Те же цвета для классов Tailwind: text-muted, bg-soft, border-line */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --font-sans: 'Geologica Variable', 'Geologica Fallback', 'Segoe UI', system-ui, sans-serif;
+}
+
+/* Пока грузится Geologica, текст показывает Arial, подогнанный под её размеры.
+   Поэтому строки не прыгают, когда шрифт приходит. */
+@font-face {
+  font-family: 'Geologica Fallback';
+  src: local('Arial'), local('Roboto');
+  font-weight: 400 500;
+  size-adjust: 107.5%;
+  ascent-override: 90.7%;
+  descent-override: 25.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Geologica Fallback';
+  src: local('Arial Bold'), local('Roboto Bold');
+  font-weight: 600 700;
+  size-adjust: 103.5%;
+  ascent-override: 94.2%;
+  descent-override: 26.6%;
+  line-gap-override: 0%;
+}

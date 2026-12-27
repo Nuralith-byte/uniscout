@@ -1,1 +1,8 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/geologica/wght.css';
+@import './styles/tokens.css';
+@import './styles/base.css' layer(components);
+@import './styles/layout.css' layer(components);
+@import './styles/cards.css' layer(components);
+@import './styles/pages.css' layer(components);
+@import './styles/agent.css' layer(components);

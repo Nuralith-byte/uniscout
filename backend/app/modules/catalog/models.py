@@ -28,14 +28,25 @@ class University(Base):
     slug: Mapped[str] = mapped_column(String(100), unique=True, index=True)
     name_en: Mapped[str] = mapped_column(String(300))
     name_ru: Mapped[str | None] = mapped_column(String(300))
+    name_kk: Mapped[str | None] = mapped_column(String(300))
+    short_name: Mapped[str | None] = mapped_column(String(20))  # MIT, KAIST — для карты и таблицы
     aliases: Mapped[list | None] = mapped_column(JSON)  # ["Гарвард", "Havard"] — русские написания/опечатки
     country_code: Mapped[str] = mapped_column(String(2), index=True)
     city: Mapped[str | None] = mapped_column(String(120))
+    city_ru: Mapped[str | None] = mapped_column(String(120))
+    city_kk: Mapped[str | None] = mapped_column(String(120))
+    lat: Mapped[float | None]
+    lon: Mapped[float | None]
+    timezone: Mapped[str | None] = mapped_column(String(40))  # 'Europe/Berlin' — разница во времени на карте
     website_url: Mapped[str | None] = mapped_column(Text)
     apply_url: Mapped[str | None] = mapped_column(Text)  # прямая ссылка на портал подачи — главное поле
     application_system: Mapped[str | None] = mapped_column(String(40))  # common_app | ucas | direct | ...
     logo_url: Mapped[str | None] = mapped_column(Text)
+    # {url, author, license, license_url, source_url} — лицензии CC требуют показать автора
+    photo: Mapped[dict | None] = mapped_column(JSON)
     description_ru: Mapped[str | None] = mapped_column(Text)
+    description_kk: Mapped[str | None] = mapped_column(Text)
+    description_en: Mapped[str | None] = mapped_column(Text)
     rankings: Mapped[dict | None] = mapped_column(JSON)  # {"qs": 145} — только номер + ссылка наружу
     external_ids: Mapped[dict | None] = mapped_column(JSON)  # {"scorecard_id": 166027} — ключи upsert'а
     is_published: Mapped[bool] = mapped_column(Boolean, default=False, index=True)
@@ -94,6 +105,8 @@ class AdmissionRequirement(Base):
     gpa_min: Mapped[float | None] = mapped_column(Numeric(3, 2))
     extracurriculars_weight: Mapped[str | None] = mapped_column(String(20))  # none | considered | important
     notes_ru: Mapped[str | None] = mapped_column(Text)
+    notes_kk: Mapped[str | None] = mapped_column(Text)
+    notes_en: Mapped[str | None] = mapped_column(Text)
     extra: Mapped[dict | None] = mapped_column(JSON)  # {"ent_accepted": true, "topik_level": 3}
     data_source: Mapped[str] = mapped_column(String(40), default="manual")
     source_url: Mapped[str | None] = mapped_column(Text)
@@ -114,6 +127,7 @@ class Cost(Base):
     degree_level: Mapped[str] = mapped_column(String(20))
     cost_type: Mapped[str] = mapped_column(String(30))
     amount: Mapped[float] = mapped_column(Numeric(12, 2))  # всегда в оригинальной валюте
+    amount_max: Mapped[float | None] = mapped_column(Numeric(12, 2))  # если цена зависит от программы
     currency: Mapped[str] = mapped_column(String(3))
     amount_usd: Mapped[float | None] = mapped_column(Numeric(12, 2))  # пересчитывается update_fx.py
     academic_year: Mapped[str | None] = mapped_column(String(10))  # '2026/27'

@@ -14,8 +14,8 @@ class ProfileIn(BaseModel):
     ielts_score: float | None = Field(None, ge=0, le=9)
     toefl_score: int | None = Field(None, ge=0, le=120)
     gpa: float | None = Field(None, ge=0, le=5)
-    budget_usd_year: int | None = Field(None, ge=0)
-    target_degree: str | None = None
+    budget_usd_year: int | None = Field(None, ge=0, le=10_000_000)
+    target_degree: str | None = Field(None, pattern="^(bachelor|master|phd|foundation)$")
 
 
 class ProfileOut(ProfileIn):

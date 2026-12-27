@@ -1,9 +1,11 @@
-fastapi>=0.115
-uvicorn[standard]>=0.30
-sqlalchemy>=2.0
-alembic>=1.13
-pydantic>=2.7
-pydantic-settings>=2.3
-httpx>=0.27
-PyJWT>=2.8
-psycopg[binary]>=3.1
+# ~= ставит исправления (0.168.5 → 0.168.6), но не новые версии, которые могут сломать сайт.
+# Обновления предлагает Dependabot: .github/dependabot.yml
+fastapi~=0.168.5
+uvicorn[standard]~=0.58.0
+sqlalchemy~=2.1.10
+alembic~=1.20.1
+pydantic~=2.14.4
+pydantic-settings~=2.16.4
+httpx~=0.29.0
+PyJWT~=2.15.1
+psycopg[binary]~=3.3.11

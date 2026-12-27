@@ -1,0 +1,289 @@
+/* Фото вуза, карточка в каталоге и строка гранта. */
+
+/* Нет фото или оно не загрузилось: цветной фон и короткое имя вуза */
+.cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  background: oklch(0.44 0.08 var(--hue, 250));
+  color: #fff;
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  container-type: inline-size;
+}
+.cover > span {
+  font-size: min(1em, 130cqi / var(--word));
+  line-height: 1.1;
+  text-align: center;
+}
+.cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.cover.thumb {
+  flex: none;
+  width: 76px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 22px;
+}
+/* Первые две карточки каталога крупнее остальных */
+.cards.first-big {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.cards.first-big > * {
+  grid-column: span 2;
+}
+.cards.first-big > :nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.cards.first-big > :nth-child(-n + 2) h3 {
+  font-size: 20px;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+}
+.card .cover img {
+  transition: transform 300ms var(--ease-out);
+}
+/* Ссылка на всю карточку: нажать можно в любое место */
+.whole::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.whole:focus-visible {
+  outline: none;
+}
+.whole:focus-visible::after {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.on-photo {
+  position: absolute;
+  z-index: 1;
+  border-radius: 20px;
+  background: #fff;
+  color: #19181c;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+}
+.card .when {
+  top: 14px;
+  left: 14px;
+  padding: 4px 13px;
+}
+.card .when.hot {
+  background: #c7361e;
+  color: #fff;
+}
+.card .photo {
+  position: relative;
+}
+.card .photo .level {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+}
+.card .star {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 12px;
+  background: #fff;
+  color: #4a4950;
+}
+.card .star[aria-pressed='true'] {
+  color: #cf3a20;
+}
+.card .text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 13px 2px 0;
+}
+.price {
+  margin: 8px 0 6px;
+  color: var(--muted);
+}
+.price b {
+  color: var(--ink);
+  font-size: 17px;
+  font-weight: 600;
+}
+.demo {
+  margin-left: 8px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 12.5px;
+  white-space: nowrap;
+}
+.card .actions {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+/* --- гранты --- */
+.grant {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 190px;
+  gap: 0 18px;
+  padding: 20px 8px;
+  border-top: 1px solid var(--line);
+}
+.grant:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.grant > .flag,
+.grant > .many {
+  width: 40px;
+  height: 30px;
+  margin-top: 2px;
+  border-radius: 6px;
+}
+.many {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--muted);
+}
+.grant h3 {
+  font-size: 18px;
+}
+.grant .summary {
+  margin-top: 4px;
+  max-width: 68ch;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.covers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.covers li {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.covers svg {
+  flex: none;
+  color: var(--ok);
+}
+.grant .side-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  text-align: right;
+}
+.timing {
+  font-weight: 600;
+  line-height: 1.35;
+}
+.timing.hot {
+  color: var(--hot);
+}
+.timing small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+}
+.timing.calm {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card:hover .cover img {
+    transform: scale(1.04);
+  }
+  .grant:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+  }
+  .card .star:hover {
+    background: #fff;
+    color: #19181c;
+  }
+  .card .star[aria-pressed='true']:hover {
+    color: #cf3a20;
+  }
+}
+
+@media (max-width: 1020px) {
+  .cards,
+  .cards.first-big {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards.first-big > *,
+  .cards.first-big > :nth-child(-n + 2) {
+    grid-column: auto;
+  }
+  .cards.first-big > :nth-child(-n + 2) h3 {
+    font-size: 17px;
+  }
+}
+@media (max-width: 640px) {
+  .cards,
+  .cards.first-big {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .grant {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0 12px;
+    padding: 18px 0;
+  }
+  .grant > .flag,
+  .grant > .many {
+    width: 32px;
+    height: 24px;
+    border-radius: 5px;
+  }
+  .grant h3 {
+    font-size: 17px;
+  }
+  .grant .side-info {
+    grid-column: 2;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 6px 12px;
+    margin-top: 12px;
+    text-align: left;
+  }
+  .grant .timing small {
+    display: inline;
+    margin-left: 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card:hover .cover img {
+    transform: none;
+  }
+}

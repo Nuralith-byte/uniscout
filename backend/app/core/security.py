@@ -1,3 +1,5 @@
+import secrets
+
 import jwt
 from fastapi import Depends, HTTPException, Request
 
@@ -16,6 +18,9 @@ def get_current_user_id(request: Request) -> str:
             return debug_user
         raise HTTPException(401, "Auth не настроен: задай SUPABASE_JWT_SECRET или заголовок X-Debug-User")
 
+    if not settings.supabase_jwt_secret:
+        raise HTTPException(401, "Вход не настроен")
+
     auth = request.headers.get("Authorization", "")
     if not auth.startswith("Bearer "):
         raise HTTPException(401, "Нужен заголовок Authorization: Bearer <jwt>")
@@ -26,14 +31,21 @@ def get_current_user_id(request: Request) -> str:
             settings.supabase_jwt_secret,
             algorithms=["HS256"],
             audience="authenticated",
+            options={"require": ["sub", "aud", "exp"]},  # бессрочный токен после кражи не отозвать
         )
     except jwt.PyJWTError as e:
-        raise HTTPException(401, f"Невалидный токен: {e}") from e
+        raise HTTPException(401, "Войди заново") from e
     return payload["sub"]
 
 
+DEV_ADMIN_KEY = "dev-admin-key"  # лежит в публичном .env.example — вне dev не годится
+
+
 def require_admin_key(request: Request) -> None:
-    if request.headers.get("X-Admin-Key") != settings.admin_api_key:
+    key = settings.admin_api_key
+    if not key or (settings.env != "dev" and key == DEV_ADMIN_KEY):
+        raise HTTPException(403, "ADMIN_API_KEY не настроен")
+    if not secrets.compare_digest(request.headers.get("X-Admin-Key", "").encode(), key.encode()):
         raise HTTPException(403, "Неверный X-Admin-Key")
 
 

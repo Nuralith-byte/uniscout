@@ -1,0 +1,518 @@
+/* Общие детали: текст, кнопки, поля, пометки. */
+html {
+  scrollbar-gutter: stable; /* страница не сдвигается, когда появляется прокрутка */
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent; /* у всех кнопок есть своё нажатие, серая вспышка не нужна */
+}
+body {
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.5 var(--font-sans);
+  overflow-wrap: break-word; /* длинная почта или ссылка не растянет страницу */
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+[tabindex='-1']:focus {
+  outline: none; /* сюда фокус переносит страница, а не человек */
+}
+h1 {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+h2 {
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+h3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.lead {
+  margin: 8px 0 20px;
+  max-width: 62ch;
+  color: var(--muted);
+  font-size: 16px;
+  text-wrap: pretty;
+}
+.lead b,
+.lead a {
+  color: var(--ink);
+  font-weight: 600;
+}
+.note {
+  color: var(--muted);
+  font-size: 14px;
+  text-wrap: pretty;
+}
+.link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  text-underline-offset: 3px;
+}
+.empty {
+  padding: 32px 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+.empty > .btn {
+  margin-top: 16px;
+}
+
+/* --- кнопки --- */
+button,
+summary,
+select,
+[type='checkbox'],
+[type='range'] {
+  cursor: pointer;
+}
+button,
+.btn,
+.chip,
+.nav-item,
+.tab,
+summary {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-s);
+  background: var(--button);
+  color: var(--on-button);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease;
+}
+.btn.quiet {
+  background: var(--soft);
+  color: var(--ink);
+}
+.btn.small {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 14px;
+}
+.btn:active,
+.chip:active,
+.icon-btn:active {
+  transform: scale(0.97);
+}
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+  transform: none;
+}
+.actions {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.icon-btn {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--muted);
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.icon-btn::before {
+  content: '';
+  position: absolute;
+  inset: -2px; /* пальцу нужно не меньше 44 точек */
+}
+.star[aria-pressed='true'] {
+  color: var(--accent);
+}
+.star[aria-pressed='true'] svg {
+  fill: currentColor;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 24px;
+}
+.chip {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  font-size: 14.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: transform 140ms var(--ease-out);
+}
+.chip span {
+  opacity: 0.65;
+  font-variant-numeric: tabular-nums;
+}
+.chip[aria-pressed='true'] {
+  border-color: transparent;
+  background: var(--button);
+  color: var(--on-button);
+}
+
+/* --- поля --- */
+.field {
+  position: relative;
+  display: block;
+  color: var(--muted);
+}
+.field > svg {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+}
+.field > svg:first-child {
+  left: 15px;
+}
+.field > svg:last-child {
+  right: 13px;
+}
+.input,
+.field select {
+  width: 100%;
+  height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--card);
+  color: var(--ink);
+  font-size: 16px; /* меньше нельзя: iPhone увеличит всю страницу */
+  text-overflow: ellipsis;
+}
+.input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+textarea.input {
+  display: block;
+  height: auto;
+  min-height: 132px;
+  max-height: 60dvh; /* длинное эссе прокручивается внутри: до конца страницы можно добраться */
+  padding: 12px 14px;
+  line-height: 1.5;
+  resize: vertical;
+  field-sizing: content; /* поле растёт вместе с текстом там, где браузер это умеет */
+}
+.input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+.input[type='search'] {
+  padding-left: 46px;
+}
+.input[type='search']::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+.field select {
+  appearance: none;
+  padding-right: 38px;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.segmented button {
+  position: relative;
+  min-height: 34px;
+  padding: 4px 11px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+.segmented button::before {
+  content: '';
+  position: absolute;
+  inset: -5px 0; /* пальцу нужно не меньше 44 точек в высоту */
+}
+.segmented button[aria-pressed='true'] {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Список с галочками: документы, условия гранта, дела */
+.ticks li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.ticks label {
+  display: flex;
+  flex: 1;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 11px 0;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.ticks input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent);
+}
+.ticks label > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ticks small {
+  display: block;
+  color: var(--muted);
+  font-size: 14px;
+}
+.ticks.struck input:checked + span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.ticks .icon-btn {
+  width: 34px;
+  height: 34px;
+}
+
+/* Раскрывающаяся строка */
+.fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 0;
+  font-weight: 500;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary svg {
+  flex: none;
+  transition: transform 160ms var(--ease-out);
+}
+[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+/* Надпись на кнопке меняется, а ширина кнопки нет */
+.swap {
+  display: inline-grid;
+}
+.swap > * {
+  grid-area: 1 / 1;
+}
+
+/* --- пометки --- */
+.hot {
+  color: var(--hot);
+}
+.bad {
+  color: var(--bad);
+}
+.place {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.flag {
+  flex: none;
+  width: 20px;
+  height: 15px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(128 128 128 / 0.3);
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--soft);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.pill.hot {
+  background: var(--hot-soft);
+  color: var(--hot);
+}
+/* Уровень гранта — главное, что ищут, поэтому полный грант самый заметный */
+.level {
+  display: inline-block;
+  flex: none;
+  padding: 4px 11px;
+  border-radius: 20px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.level.full {
+  background: #0c6e45;
+  color: #fff;
+}
+.level.tuition {
+  background: #ddf4e7;
+  color: #0c6e45;
+}
+.fit {
+  display: flex;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.fit svg {
+  flex: none;
+  margin-top: 2px;
+}
+.fit.yes {
+  color: var(--ok);
+}
+.fit.no {
+  color: var(--bad);
+}
+
+.panel {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.panel.soft {
+  border-color: transparent;
+  background: var(--soft);
+}
+.panel h2 {
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+.warning {
+  padding: 12px 16px;
+  border-radius: var(--radius-s);
+  background: var(--hot-soft);
+  color: var(--hot);
+  font-size: 14.5px;
+  text-wrap: pretty;
+}
+
+.skeleton {
+  border-radius: 8px;
+  background: var(--soft);
+  animation: breathe 1.4s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover {
+    text-decoration-color: currentColor;
+  }
+  .btn.quiet:not(:disabled):hover,
+  .icon-btn:hover {
+    background: color-mix(in srgb, var(--soft) 88%, var(--ink));
+  }
+  .icon-btn:hover {
+    color: var(--ink);
+  }
+  .star[aria-pressed='true']:hover {
+    color: var(--accent);
+  }
+  .chip:not([aria-pressed='true']):hover {
+    background: var(--soft);
+  }
+  .segmented button:hover {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 560px) {
+  h1 {
+    font-size: clamp(24px, 7.4vw, 29px); /* «исследовательский» помещается и на узком экране */
+  }
+  /* Фильтры листаются пальцем в одну строку, а не занимают пол-экрана */
+  .chips {
+    flex-wrap: nowrap;
+    margin-inline: -16px;
+    padding-inline: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .panel {
+    padding: 18px;
+  }
+  /* Два списка в ряд: подпись должна читаться целиком */
+  .field select {
+    padding: 0 30px 0 12px;
+  }
+  .field select + svg {
+    right: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-property: opacity, color, background-color !important;
+  }
+  .btn:active,
+  .chip:active,
+  .icon-btn:active {
+    transform: none;
+  }
+  .skeleton {
+    animation: none;
+  }
+}

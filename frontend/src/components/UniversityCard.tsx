@@ -1,68 +1,59 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { COUNTRY_NAMES, type UniversityCard as CardData } from '../api/client'
-import { isFavorite, toggleFavorite } from '../lib/favorites'
+import type { ReactNode } from 'react'
+import { Link } from 'react-router'
+import type { UniversityCard as Card } from '../api/client'
+import { local, useLang, useT } from '../i18n'
+import { daysLeft, money } from '../lib/format'
+import Cover from './Cover'
+import { Fit, Level, StarButton } from './controls'
+import { Place } from './Flag'
 
-function daysAgo(dateStr: string | null): string | null {
-  if (!dateStr) return null
-  const days = Math.floor((Date.now() - new Date(dateStr).getTime()) / 86_400_000)
-  if (days <= 0) return 'проверено сегодня'
-  return `проверено ${days} дн. назад`
+export const SOON = 30 // дней: столько считаем «скоро»
+
+export function Price({ uni }: { uni: Pick<Card, 'tuition_usd' | 'tuition_from' | 'data_source'> }) {
+  const t = useT()
+  const lang = useLang()
+  if (uni.tuition_usd === null) return <p className="price">{t.card.priceUnknown}</p>
+  const free = uni.tuition_usd === 0 && !uni.tuition_from
+  const [before, after] = free ? ['', ''] : t.card.price(uni.tuition_from)
+  return (
+    <p className="price">
+      {before}
+      <b>{free ? t.card.free : money(uni.tuition_usd, 'USD', lang)}</b>
+      {after}
+      {uni.data_source === 'sample' && (
+        <span className="demo" title={t.common.demoHint}>
+          {t.common.demo}
+        </span>
+      )}
+    </p>
+  )
 }
 
-export default function UniversityCard({ uni }: { uni: CardData }) {
-  const [fav, setFav] = useState(isFavorite(uni.id))
-  const verified = daysAgo(uni.last_verified_at)
-
+export default function UniversityCard({ uni, eager, children }: { uni: Card; eager?: boolean; children?: ReactNode }) {
+  const t = useT()
+  const lang = useLang()
+  const left = uni.next_deadline && daysLeft(uni.next_deadline)
   return (
-    <div className="relative rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:shadow-md">
-      <button
-        onClick={() => setFav(toggleFavorite(uni.id))}
-        title={fav ? 'Убрать из избранного' : 'В избранное'}
-        className="absolute right-3 top-3 text-xl"
-      >
-        {fav ? '★' : '☆'}
-      </button>
-
-      <Link to={`/u/${uni.slug}`} className="block pr-8">
-        <h3 className="font-semibold leading-snug hover:text-blue-600">
-          {uni.name_ru ?? uni.name_en}
-        </h3>
-        <p className="text-sm text-slate-500">
-          {COUNTRY_NAMES[uni.country_code] ?? uni.country_code}
-          {uni.city ? ` · ${uni.city}` : ''}
-        </p>
-      </Link>
-
-      <div className="mt-3 flex flex-wrap gap-2 text-xs">
-        {uni.tuition_usd != null && (
-          <span className="rounded-full bg-emerald-50 px-2 py-1 text-emerald-700">
-            ≈ ${Math.round(uni.tuition_usd).toLocaleString('ru')} / год
-          </span>
-        )}
-        {uni.sat_p25 != null && uni.sat_p75 != null && (
-          <span className="rounded-full bg-blue-50 px-2 py-1 text-blue-700">
-            SAT {uni.sat_p25}–{uni.sat_p75}
-          </span>
-        )}
-        {uni.ielts_min != null && (
-          <span className="rounded-full bg-blue-50 px-2 py-1 text-blue-700">
-            IELTS {uni.ielts_min}+
-          </span>
-        )}
-        {uni.next_deadline && (
-          <span className="rounded-full bg-amber-50 px-2 py-1 text-amber-700">
-            дедлайн {new Date(uni.next_deadline).toLocaleDateString('ru')}
-          </span>
-        )}
-        {uni.requirements_unknown && (
-          <span className="rounded-full bg-slate-100 px-2 py-1 text-slate-500">
-            требования уточняйте на сайте
-          </span>
-        )}
+    <article className="card">
+      <div className="photo">
+        <Cover of={uni} small eager={eager} />
+        <span className={`on-photo when ${typeof left === 'number' && left <= SOON ? 'hot' : ''}`}>
+          {typeof left === 'number' ? t.common.daysLeft(left) : t.common.dateUnknown}
+        </span>
+        <Level level={uni.grant_level} />
       </div>
-
-      {verified && <p className="mt-2 text-[11px] text-slate-400">{verified}</p>}
-    </div>
+      <StarButton id={uni.id} />
+      <div className="text">
+        <h3>
+          <Link className="whole" to={`/u/${uni.slug}`}>
+            {local(uni, 'name', lang)}
+          </Link>
+        </h3>
+        <Place of={uni} />
+        <Price uni={uni} />
+        <Fit uni={uni} />
+        {children && <div className="actions">{children}</div>}
+      </div>
+    </article>
   )
 }

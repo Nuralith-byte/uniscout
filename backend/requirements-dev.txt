@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest~=9.2
+pyyaml~=6.0  # тест читает render.yaml
+pillow~=13.0  # python -m app.ingest.photos

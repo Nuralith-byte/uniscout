@@ -19,7 +19,15 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.core.db import SessionLocal
-from app.modules.catalog.models import AdmissionRequirement, Cost, Deadline, University
+from app.ingest.photos import PHOTOS
+from app.ingest.update_fx import recalc_amount_usd, refresh_rates
+from app.modules.catalog.models import (
+    AdmissionRequirement,
+    Cost,
+    CurrencyRate,
+    Deadline,
+    University,
+)
 
 
 class UniversityRow(BaseModel):
@@ -28,13 +36,22 @@ class UniversityRow(BaseModel):
     slug: str = Field(min_length=2, max_length=100, pattern=r"^[a-z0-9-]+$")
     name_en: str = Field(min_length=2)
     name_ru: str | None = None
+    name_kk: str | None = None
+    short_name: str | None = Field(None, max_length=20)
     aliases: str | None = None  # через |: "Гарвард|Havard"
     country_code: str = Field(min_length=2, max_length=2)
     city: str | None = None
+    city_ru: str | None = None
+    city_kk: str | None = None
+    lat: float | None = Field(None, ge=-90, le=90)
+    lon: float | None = Field(None, ge=-180, le=180)
+    timezone: str | None = Field(None, max_length=40, pattern=r"^[A-Za-z_]+(/[A-Za-z_-]+)+$")
     website_url: HttpUrl | None = None
     apply_url: HttpUrl | None = None
     application_system: str | None = None
     description_ru: str | None = None
+    description_kk: str | None = None
+    description_en: str | None = None
     is_published: bool = False
     source_url: HttpUrl | None = None
     last_verified_at: date | None = None
@@ -47,8 +64,12 @@ class UniversityRow(BaseModel):
     sat_required: str | None = None
     ielts_min: float | None = Field(None, ge=0, le=9)
     toefl_ibt_min: int | None = Field(None, ge=0, le=120)
+    gpa_min: float | None = Field(None, ge=2, le=5)  # средний балл аттестата по казахстанской шкале
     notes_ru: str | None = None
+    notes_kk: str | None = None
+    notes_en: str | None = None
     tuition_amount: float | None = Field(None, ge=0)
+    tuition_amount_max: float | None = Field(None, ge=0)  # если цена зависит от программы
     tuition_currency: str | None = Field(None, min_length=3, max_length=3)
     application_fee_amount: float | None = Field(None, ge=0)
     application_fee_currency: str | None = Field(None, min_length=3, max_length=3)
@@ -68,6 +89,12 @@ class UniversityRow(BaseModel):
         return None if isinstance(v, str) and not v.strip() else v
 
 
+# Колонки появились позже: если в таблице их ещё нет, импорт не должен стирать то, что уже в базе
+UNI_OPTIONAL = (
+    "name_kk", "short_name", "city_ru", "city_kk", "lat", "lon", "timezone", "description_kk", "description_en",
+)
+
+
 def _upsert_row(db: Session, row: UniversityRow) -> str:
     uni = db.scalars(select(University).where(University.slug == row.slug)).first()
     action = "updated" if uni else "created"
@@ -85,6 +112,11 @@ def _upsert_row(db: Session, row: UniversityRow) -> str:
     uni.apply_url = str(row.apply_url) if row.apply_url else None
     uni.application_system = row.application_system
     uni.description_ru = row.description_ru
+    for field in UNI_OPTIONAL:
+        if field in row.model_fields_set:
+            setattr(uni, field, getattr(row, field))
+    if row.slug in PHOTOS:
+        uni.photo = PHOTOS[row.slug]
     uni.is_published = row.is_published
     uni.data_source = "manual"
     uni.source_url = str(row.source_url) if row.source_url else None
@@ -102,11 +134,14 @@ def _upsert_row(db: Session, row: UniversityRow) -> str:
     req.sat_min, req.sat_p25, req.sat_p75 = row.sat_min, row.sat_p25, row.sat_p75
     req.sat_required, req.ielts_min, req.toefl_ibt_min = row.sat_required, row.ielts_min, row.toefl_ibt_min
     req.notes_ru = row.notes_ru
+    for field in ("gpa_min", "notes_kk", "notes_en"):
+        if field in row.model_fields_set:
+            setattr(req, field, getattr(row, field))
     for k, v in meta.items():
         setattr(req, k, v)
     db.add(req)
 
-    def upsert_cost(cost_type: str, amount: float | None, currency: str | None):
+    def upsert_cost(cost_type: str, amount: float | None, currency: str | None, amount_max: float | None = None):
         if amount is None or not currency:
             return
         cost = db.scalars(
@@ -115,12 +150,14 @@ def _upsert_row(db: Session, row: UniversityRow) -> str:
             )
         ).first() or Cost(university_id=uni.id, degree_level="bachelor", cost_type=cost_type,
                           amount=amount, currency=currency.upper())
-        cost.amount, cost.currency = amount, currency.upper()
+        if cost.amount != amount or cost.currency != currency.upper():
+            cost.amount_usd = None  # старый пересчёт больше не верен; новый — в import_from_urls
+        cost.amount, cost.amount_max, cost.currency = amount, amount_max, currency.upper()
         for k, v in meta.items():
             setattr(cost, k, v)
         db.add(cost)
 
-    upsert_cost("tuition_year", row.tuition_amount, row.tuition_currency)
+    upsert_cost("tuition_year", row.tuition_amount, row.tuition_currency, row.tuition_amount_max)
     upsert_cost("application_fee", row.application_fee_amount, row.application_fee_currency)
 
     if row.deadline_regular:
@@ -137,11 +174,12 @@ def _upsert_row(db: Session, row: UniversityRow) -> str:
             setattr(dl, k, v)
         db.add(dl)
 
+    db.flush()
     return action
 
 
 def import_from_urls(db: Session, urls: list[str]) -> dict:
-    report = {"created": 0, "updated": 0, "rejected": []}
+    report = {"created": 0, "updated": 0, "rejected": [], "missing_rates": []}
     for url in [u.strip() for u in urls if u.strip()]:
         resp = httpx.get(url, timeout=30, follow_redirects=True)
         resp.raise_for_status()
@@ -153,6 +191,17 @@ def import_from_urls(db: Session, urls: list[str]) -> dict:
                 report["rejected"].append({"line": i, "slug": raw.get("slug"), "errors": str(e)})
                 continue
             report[_upsert_row(db, row)] += 1
+
+    # Без amount_usd вуз выпадает из фильтра по бюджету, поэтому считаем сразу, а не ждём cron
+    if not db.scalars(select(CurrencyRate).limit(1)).first():
+        try:
+            refresh_rates(db)
+        except httpx.HTTPError as e:
+            print(f"Курсы валют недоступны ({e}) — импорт продолжаю без них")
+    recalc_amount_usd(db)
+    report["missing_rates"] = sorted(
+        db.scalars(select(Cost.currency).where(Cost.amount_usd.is_(None)).distinct())
+    )
     db.commit()
     return report
 
@@ -168,5 +217,10 @@ if __name__ == "__main__":
             print(f"ОТКЛОНЕНО строк: {len(result['rejected'])}")
             for r in result["rejected"]:
                 print(f"  строка {r['line']} ({r['slug']}): {r['errors']}")
+        if result["missing_rates"]:
+            print(
+                f"НЕТ КУРСА для валют: {', '.join(result['missing_rates'])} — эти вузы не попадут "
+                "в фильтр по бюджету. Проверь код валюты и запусти python -m app.ingest.update_fx"
+            )
     finally:
         session.close()

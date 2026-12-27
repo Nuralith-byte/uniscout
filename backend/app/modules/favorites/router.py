@@ -1,9 +1,10 @@
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core.db import get_db
+from app.core.inputs import Id
 from app.core.security import get_current_user_id
 from app.modules.catalog.models import University
 from app.modules.catalog.schemas import UniversityCard
@@ -14,13 +15,13 @@ router = APIRouter(prefix="/me/favorites", tags=["favorites"])
 
 
 class FavoriteIn(BaseModel):
-    university_id: int
+    university_id: Id
 
 
 class FavoritesMergeIn(BaseModel):
     """Мёрдж localStorage-избранного в БД при первом логине."""
 
-    university_ids: list[int]
+    university_ids: list[Id] = Field(max_length=500)
 
 
 @router.get("", response_model=list[UniversityCard])
@@ -62,7 +63,7 @@ def merge_favorites(
 
 @router.delete("/{university_id}", status_code=204)
 def remove_favorite(
-    university_id: int, user_id: str = Depends(get_current_user_id), db: Session = Depends(get_db)
+    university_id: Id, user_id: str = Depends(get_current_user_id), db: Session = Depends(get_db)
 ):
     fav = db.get(Favorite, (user_id, university_id))
     if fav:

@@ -10,6 +10,7 @@ import Flag from '../components/Flag'
 import GrantRow from '../components/GrantRow'
 import Icon from '../components/Icon'
 import Meter from '../components/Meter'
+import Page from '../components/Page'
 import { Failed, Loading, RowSkeletons, useTitle } from '../components/states'
 import UniversityCard from '../components/UniversityCard'
 import { useLang, useT, type Lang } from '../i18n'
@@ -164,15 +165,15 @@ function Suggestions({ unis, grants }: { unis: Card[]; grants: Grant[] }) {
       {cards.length > 0 && (
         <div className="cards mb-8">
           {cards.map((uni) => (
-            <UniversityCard key={uni.id} uni={uni}>
+            <UniversityCard key={uni.id} uni={uni} sub>
               <ApplyButton target={{ kind: 'uni', ref: uni.id }} small />
             </UniversityCard>
           ))}
         </div>
       )}
-      <ul>
+      <ul className="grants">
         {rows.map((grant) => (
-          <GrantRow key={grant.slug} grant={grant} />
+          <GrantRow key={grant.slug} grant={grant} sub />
         ))}
       </ul>
     </section>
@@ -229,9 +230,7 @@ export default function Agent() {
   const preparing = cases.filter(({ app }) => app.status === 'preparing').sort((a, b) => late(a).localeCompare(late(b)))
 
   return (
-    <>
-      <h1>{t.agent.title}</h1>
-      <p className="lead">{t.agent.lead}</p>
+    <Page title={t.agent.title} lead={t.agent.lead}>
       <About />
       {failed && <Failed onRetry={retry} />}
       {!failed && !(unis && grants) && (
@@ -263,6 +262,6 @@ export default function Agent() {
         </>
       )}
       <Privacy />
-    </>
+    </Page>
   )
 }

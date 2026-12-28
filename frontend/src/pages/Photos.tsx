@@ -1,5 +1,6 @@
 import { useAllUnis } from '../api/queries'
 import Cover from '../components/Cover'
+import Page from '../components/Page'
 import { Failed, Loading, RowSkeletons, useTitle } from '../components/states'
 import { local, useLang, useT } from '../i18n'
 import { safeUrl } from '../lib/links'
@@ -11,9 +12,7 @@ export default function Photos() {
   const { data, error, refetch } = useAllUnis()
   useTitle(t.credits.title)
   return (
-    <>
-      <h1>{t.credits.title}</h1>
-      <p className="lead">{t.credits.lead}</p>
+    <Page title={t.credits.title} lead={t.credits.lead}>
       {error && !data && <Failed onRetry={refetch} />}
       {!data && !error && (
         <Loading>
@@ -49,6 +48,6 @@ export default function Photos() {
         })}
       </ul>
       <p className="note mt-8">{t.credits.more}</p>
-    </>
+    </Page>
   )
 }

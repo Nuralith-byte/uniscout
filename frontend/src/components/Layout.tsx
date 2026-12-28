@@ -7,10 +7,9 @@ import { applications } from '../lib/applications'
 import { compare } from '../lib/compare'
 import { collectDeadlines } from '../lib/deadlines'
 import { favorites } from '../lib/favorites'
-import { daysLeft } from '../lib/format'
+import { dayMonth, daysLeft } from '../lib/format'
 import { useStore } from '../lib/store'
 import { toggleTheme, useTheme } from '../lib/theme'
-import Cover from './Cover'
 import Icon, { type IconName } from './Icon'
 
 const IS_TEST = import.meta.env.VITE_SITE === 'test'
@@ -78,11 +77,11 @@ export function ThemeButton() {
   )
 }
 
+/** Знак: буква U, концы которой завиты, как қошқар мүйіз в казахском орнаменте. */
 const Logo = () => (
   <Link to="/" className="logo" aria-label="UniScout">
-    <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-      <path d="M6 5v10a9 9 0 0 0 18 0v-1" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="24" cy="5" r="4" fill="var(--accent)" />
+    <svg viewBox="-21.5 -7.7 43 26.2" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true">
+      <path d="M7.8 0v9A7.8 7.8 0 0 1-7.8 9V0m15.6 0a6 6 0 0 1 12 0 3 3 0 0 1-6 0M-7.8 0a6 6 0 0 0-12 0 3 3 0 0 0 6 0" />
     </svg>
     <span>UniScout</span>
     {IS_TEST && <span className="test-tag">TEST</span>}
@@ -103,12 +102,11 @@ function NextDeadline() {
   const { uni, grant } = next
   return (
     <Link to={next.to} className="next">
-      {uni && <Cover of={uni} small />}
-      <p>
-        <small>{t.nav.nearest}</small>
-        <b>{uni ? local(uni, 'name', lang) : grant && local(grant, 'title', lang)}</b>
-        <small>{next.expected ? t.deadlines.expected : t.common.daysLeft(daysLeft(next.date))}</small>
-      </p>
+      <small>{t.nav.nearest}</small>
+      <b>{uni ? (uni.short_name ?? local(uni, 'name', lang)) : grant && local(grant, 'title', lang)}</b>
+      <small>
+        {dayMonth(next.date, lang)}, {next.expected ? t.deadlines.expected : t.common.daysLeft(daysLeft(next.date))}
+      </small>
     </Link>
   )
 }
@@ -176,7 +174,7 @@ export default function Layout() {
               {t.site.about} {t.site.check}
             </p>
             <nav>
-              <Link to="/photos" className="link">
+              <Link to="/photos" className="link alone">
                 {t.site.credits}
               </Link>
             </nav>
@@ -186,7 +184,9 @@ export default function Layout() {
       <nav className="tabbar" aria-label={t.nav.label}>
         {TABS.map(({ to, icon, name }) => (
           <NavLink key={to} to={to} end={to === '/'} className="tab">
-            <Icon name={icon} size={22} />
+            <i>
+              <Icon name={icon} size={22} />
+            </i>
             {t.nav[name]}
           </NavLink>
         ))}

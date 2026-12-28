@@ -11,16 +11,19 @@ interface Props {
   eager?: boolean // видна сразу при открытии: не откладывать загрузку
 }
 
-/** Короткое имя вуза или первые буквы названия: показываем, если фотографии нет. */
-const initials = (uni: Pictured) =>
-  uni.short_name ?? uni.name_en.split(/\s+/).filter((word) => /^[A-Z]/.test(word)).map((word) => word[0]).join('').slice(0, 4)
+/** Подпись, если фотографии нет: короткое имя вуза или первые буквы. От «ITMO» осталась бы одна «I», поэтому одно слово пишем целиком. */
+const label = (uni: Pictured) => {
+  if (uni.short_name) return uni.short_name
+  const initials = uni.name_en.split(/\s+/).filter((word) => /^[A-Z]/.test(word)).map((word) => word[0]).join('').slice(0, 4)
+  return initials.length > 1 ? initials : uni.name_en
+}
 
 export default function Cover({ of: uni, alt = '', small, thumb, eager }: Props) {
   const [broken, setBroken] = useState<string | null>(null)
   const url = uni.photo && uni.photo.url !== broken ? uni.photo.url : null
-  const text = initials(uni)
+  const text = label(uni)
   // --word: длина самого длинного слова, по ней стили подбирают размер букв
-  const vars = { '--hue': (uni.id * 47) % 360, '--word': Math.max(...text.split(/\s+/).map((word) => word.length), 1) }
+  const vars = { '--hue': 28 + ((uni.id * 23) % 56), '--word': Math.max(...text.split(/\s+/).map((word) => word.length), 1) }
   return (
     <div className={thumb ? 'cover thumb' : 'cover'} style={vars as CSSProperties}>
       {url ? (

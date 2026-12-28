@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { useAllUnis } from '../api/queries'
 import { ApplyButton, CompareButton } from '../components/controls'
 import Icon from '../components/Icon'
+import Page from '../components/Page'
 import { CardSkeletons, Failed, Loading, useTitle } from '../components/states'
 import UniversityCard from '../components/UniversityCard'
 import { useT } from '../i18n'
@@ -18,8 +19,7 @@ export default function Favorites() {
   useTitle(t.favorites.title)
 
   return (
-    <>
-      <h1>{t.favorites.title}</h1>
+    <Page title={t.favorites.title} lead={ids.length > 0 && t.favorites.lead(ids.length)}>
       {ids.length === 0 ? (
         <div className="empty">
           <p>{t.favorites.empty}</p>
@@ -29,12 +29,11 @@ export default function Favorites() {
         </div>
       ) : (
         <>
-          <p className="lead">{t.favorites.lead(ids.length)}</p>
           {compared > 0 && (
             <Link to="/compare" className="btn quiet mb-6">
               <Icon name="compare" size={18} />
               {t.favorites.openCompare}
-              <span className="opacity-65">{compared}</span>
+              <span className="opacity-75">{compared}</span>
             </Link>
           )}
           {error && !data && <Failed onRetry={refetch} />}
@@ -53,6 +52,6 @@ export default function Favorites() {
           </div>
         </>
       )}
-    </>
+    </Page>
   )
 }

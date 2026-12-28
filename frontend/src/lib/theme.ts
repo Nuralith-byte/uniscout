@@ -27,7 +27,7 @@ function apply() {
   root.dataset.theme = current()
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg'))
+    ?.setAttribute('content', getComputedStyle(root).getPropertyValue('--shell'))
 }
 
 export function followTheme(): void {

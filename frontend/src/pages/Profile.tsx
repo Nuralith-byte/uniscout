@@ -4,6 +4,7 @@ import { useAllUnis } from '../api/queries'
 import CopyButton from '../components/CopyButton'
 import Cover from '../components/Cover'
 import Icon from '../components/Icon'
+import Page from '../components/Page'
 import { useTitle } from '../components/states'
 import { local, useLang, useT } from '../i18n'
 import { describe, LEVELS, type Achievement } from '../lib/achievement'
@@ -200,9 +201,7 @@ export default function Profile() {
   useTitle(t.profile.title)
 
   return (
-    <>
-      <h1>{t.profile.title}</h1>
-      <p className="lead">{t.profile.lead}</p>
+    <Page title={t.profile.title} lead={t.profile.lead}>
       <div className="scores">
         <div className="grid gap-5">
           <section className="panel">
@@ -216,23 +215,29 @@ export default function Profile() {
         </div>
         <section className="panel soft">
           <h2>{t.profile.fitCount}</h2>
-          <b className="big">{fitting?.length ?? '–'}</b>
-          <p className="note">{unis && t.profile.of(unis.length)}</p>
-          <Link to="/?show=fit" className="btn mt-4">
-            {t.profile.show}
-          </Link>
-          <ul className="fitting">
-            {fitting?.map((uni) => (
-              <li key={uni.id}>
-                <Cover of={uni} small />
-                <Link className="whole" to={`/u/${uni.slug}`}>
-                  {uni.short_name ?? local(uni, 'name', lang)}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {hasScores(me) ? (
+            <>
+              <b className="big">{fitting?.length ?? '–'}</b>
+              <p className="note">{unis && t.profile.of(unis.length)}</p>
+              <Link to="/?show=fit" className="btn mt-4">
+                {t.profile.show}
+              </Link>
+              <ul className="fitting">
+                {fitting?.map((uni) => (
+                  <li key={uni.id}>
+                    <Cover of={uni} small />
+                    <Link className="whole" to={`/u/${uni.slug}`}>
+                      {uni.short_name ?? local(uni, 'name', lang)}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="note">{t.profile.fitEmpty}</p>
+          )}
         </section>
       </div>
-    </>
+    </Page>
   )
 }

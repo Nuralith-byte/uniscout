@@ -1,6 +1,6 @@
 import { useId, useState, type InputHTMLAttributes } from 'react'
-import { Link } from 'react-router'
 import Icon from '../components/Icon'
+import Page from '../components/Page'
 import { useTitle } from '../components/states'
 import { useT } from '../i18n'
 import { form, formProblems, LONGEST, type Field, type FormProblem } from '../lib/form'
@@ -62,13 +62,7 @@ export default function Form() {
   useTitle(t.agent.form)
 
   return (
-    <>
-      <Link to="/agent" className="back">
-        <Icon name="back" size={18} />
-        {t.agent.title}
-      </Link>
-      <h1>{t.agent.form}</h1>
-      <p className="lead">{t.agent.formLead}</p>
+    <Page back={{ to: '/agent', name: t.agent.title }} title={t.agent.form} lead={t.agent.formLead}>
       <p className="form-left" role="status">
         <Icon name={problems.length ? 'todo' : 'check'} />
         {problems.length ? t.agent.fieldsLeft(problems.length) : t.agent.formDone}
@@ -87,6 +81,6 @@ export default function Form() {
         </section>
       ))}
       <p className="note mt-4">{t.agent.formSecret}</p>
-    </>
+    </Page>
   )
 }

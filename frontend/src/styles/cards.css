@@ -7,9 +7,9 @@
   place-items: center;
   overflow: hidden;
   aspect-ratio: 16 / 10;
-  border-radius: var(--radius);
-  background: oklch(0.44 0.08 var(--hue, 250));
-  color: #fff;
+  border-radius: var(--radius-m);
+  background: oklch(0.42 0.05 var(--hue, 60));
+  color: #fbf1e0;
   font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -27,39 +27,50 @@
   height: 100%;
   object-fit: cover;
 }
+.skeleton.cover {
+  background: var(--soft);
+}
 .cover.thumb {
   flex: none;
-  width: 76px;
-  border-radius: 12px;
+  width: 78px;
+  border-radius: 14px;
   font-size: 14px;
 }
 
+/* Карточка сама смотрит на свою ширину: узкая ставит фото сверху, широкая слева */
 .cards {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px 22px;
-}
-/* Первые две карточки каталога крупнее остальных */
-.cards.first-big {
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-}
-.cards.first-big > * {
-  grid-column: span 2;
-}
-.cards.first-big > :nth-child(-n + 2) {
-  grid-column: span 3;
-}
-.cards.first-big > :nth-child(-n + 2) h3 {
-  font-size: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 440px), 1fr));
+  gap: 18px;
 }
 .card {
   position: relative;
-  display: flex;
-  flex-direction: column;
   border-radius: var(--radius);
+  background: var(--card);
+  box-shadow: var(--lift);
+  container-type: inline-size;
+}
+.card-in {
+  display: grid;
+  height: 100%;
+  padding: 9px;
+}
+.card .cover {
+  aspect-ratio: 2.3;
 }
 .card .cover img {
+  filter: saturate(0.86) sepia(0.07); /* снимки разных лет и погоды держатся одной тёплой гаммы */
   transition: transform 300ms var(--ease-out);
+}
+.card .star {
+  top: 17px;
+  right: 17px;
+}
+.card .text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 11px 12px;
 }
 /* Ссылка на всю карточку: нажать можно в любое место */
 .whole::after {
@@ -68,6 +79,9 @@
   inset: 0;
   border-radius: inherit;
 }
+.card .whole::after {
+  border-radius: var(--radius);
+}
 .whole:focus-visible {
   outline: none;
 }
@@ -75,91 +89,122 @@
   outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
-.on-photo {
-  position: absolute;
-  z-index: 1;
-  border-radius: 20px;
-  background: #fff;
-  color: #19181c;
-  font-size: 14px;
-  font-weight: 600;
-  pointer-events: none;
-}
-.card .when {
-  top: 14px;
-  left: 14px;
-  padding: 4px 13px;
-}
-.card .when.hot {
-  background: #c7361e;
-  color: #fff;
-}
-.card .photo {
-  position: relative;
-}
-.card .photo .level {
-  position: absolute;
-  bottom: 14px;
-  left: 14px;
-}
-.card .star {
-  position: absolute;
-  z-index: 1;
-  top: 10px;
-  right: 12px;
-  background: #fff;
-  color: #4a4950;
-}
-.card .star[aria-pressed='true'] {
-  color: #cf3a20;
-}
-.card .text {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  padding: 13px 2px 0;
-}
-.price {
-  margin: 8px 0 6px;
-  color: var(--muted);
-}
-.price b {
-  color: var(--ink);
-  font-size: 17px;
-  font-weight: 600;
-}
 .demo {
-  margin-left: 8px;
-  padding: 1px 8px;
-  border: 1px solid var(--line);
+  margin-left: auto;
+  padding: 1px 9px;
   border-radius: 20px;
+  background: var(--soft);
   color: var(--muted);
-  font-size: 12.5px;
+  font-size: 13px;
+  font-weight: 550;
   white-space: nowrap;
 }
-.card .actions {
+
+/* Четыре главных факта: грант, цена, баллы, срок */
+.key-facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 13px 10px;
   margin-top: auto;
-  padding-top: 12px;
+  padding-top: 14px;
+  line-height: 1.3;
+}
+.key-facts dt {
+  color: var(--muted);
+  font-size: 14.5px;
+}
+.key-facts dd {
+  margin-top: 2px;
+  font-size: 17px;
+  font-weight: 650;
+}
+.key-facts small {
+  display: block;
+  color: var(--muted);
+  font-size: 14.5px;
+  font-weight: 450;
+}
+.key-facts .level {
+  margin: 1px 0 0 -3px;
+}
+.key-facts svg {
+  display: inline;
+  margin: -3px 5px 0 0;
+}
+.key-facts .enough {
+  color: var(--ok);
+}
+.key-facts .short {
+  color: var(--bad);
+}
+.key-facts .calm {
+  color: var(--muted);
+  font-size: 15.5px;
+  font-weight: 500;
+}
+.key-facts .hot,
+.key-facts .hot small {
+  color: var(--hot);
+}
+.card .actions {
+  padding-top: 16px;
+}
+
+@container (min-width: 420px) {
+  .card-in {
+    grid-template-columns: minmax(150px, 1fr) minmax(0, 326px); /* фактам нужно место, остальное получает фото */
+  }
+  .card .cover {
+    height: 100%;
+    min-height: 206px;
+    aspect-ratio: auto;
+  }
+  .card .star {
+    right: auto;
+    left: 17px;
+  }
+  .card .text {
+    padding: 9px 7px 9px 18px;
+  }
+}
+@container (min-width: 620px) {
+  .card-in {
+    grid-template-columns: 290px minmax(0, 1fr);
+  }
+  .card .text {
+    padding-left: 24px;
+  }
+}
+/* Четыре факта в одну строку: только когда ни одно слово не придётся переносить */
+@container (min-width: 880px) {
+  .key-facts {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
 }
 
 /* --- гранты --- */
+.grants {
+  display: grid;
+  gap: 12px;
+  max-width: 1240px;
+}
 .grant {
   position: relative;
   display: grid;
-  grid-template-columns: 40px minmax(0, 1fr) 190px;
+  grid-template-columns: 44px minmax(0, 1fr) 236px;
   gap: 0 18px;
-  padding: 20px 8px;
-  border-top: 1px solid var(--line);
-}
-.grant:last-child {
-  border-bottom: 1px solid var(--line);
+  padding: 20px 24px 20px 20px;
+  border-radius: 24px;
+  background: var(--card);
+  box-shadow: var(--lift);
 }
 .grant > .flag,
 .grant > .many {
-  width: 40px;
-  height: 30px;
+  width: 44px;
+  height: 33px;
   margin-top: 2px;
-  border-radius: 6px;
+  border-radius: 9px;
 }
 .many {
   display: grid;
@@ -167,27 +212,25 @@
   background: var(--soft);
   color: var(--muted);
 }
-.grant h3 {
-  font-size: 18px;
-}
 .grant .summary {
   margin-top: 4px;
   max-width: 68ch;
   color: var(--muted);
+  font-size: 15.5px;
   text-wrap: pretty;
 }
 .covers {
   display: flex;
   flex-wrap: wrap;
   gap: 2px 16px;
-  margin-top: 8px;
-  font-size: 14px;
-  font-weight: 500;
+  margin-top: 9px;
+  font-size: 15px;
+  font-weight: 550;
 }
 .covers li {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
 }
 .covers svg {
   flex: none;
@@ -197,12 +240,13 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 8px;
+  gap: 9px;
   text-align: right;
 }
 .timing {
-  font-weight: 600;
+  font-weight: 650;
   line-height: 1.35;
+  text-wrap: balance;
 }
 .timing.hot {
   color: var(--hot);
@@ -210,64 +254,43 @@
 .timing small {
   display: block;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 400;
 }
 .timing.calm {
   color: var(--muted);
-  font-weight: 500;
+  font-weight: 550;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover .cover img {
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
-  .grant:hover h3 {
+  .card:hover .item-name,
+  .grant:hover .item-name {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
   }
-  .card .star:hover {
-    background: #fff;
-    color: #19181c;
-  }
-  .card .star[aria-pressed='true']:hover {
-    color: #cf3a20;
-  }
 }
 
-@media (max-width: 1020px) {
-  .cards,
-  .cards.first-big {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .cards.first-big > *,
-  .cards.first-big > :nth-child(-n + 2) {
-    grid-column: auto;
-  }
-  .cards.first-big > :nth-child(-n + 2) h3 {
-    font-size: 17px;
-  }
-}
 @media (max-width: 640px) {
-  .cards,
-  .cards.first-big {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
+  .cards {
+    gap: 14px;
+  }
+  .card .text {
+    padding-inline: 9px;
   }
   .grant {
     grid-template-columns: 32px minmax(0, 1fr);
     gap: 0 12px;
-    padding: 18px 0;
+    padding: 17px 16px;
   }
   .grant > .flag,
   .grant > .many {
     width: 32px;
     height: 24px;
-    border-radius: 5px;
-  }
-  .grant h3 {
-    font-size: 17px;
+    border-radius: 7px;
   }
   .grant .side-info {
     grid-column: 2;

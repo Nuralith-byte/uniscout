@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { useRef, type ReactNode, type RefObject } from 'react'
+import { useRef, type RefObject } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, useParams } from 'react-router'
 import { api, type GrantDetail, type UniversityCard } from '../api/client'
@@ -13,7 +13,8 @@ import Flag, { Place } from '../components/Flag'
 import { Timing } from '../components/GrantRow'
 import Icon, { type IconName } from '../components/Icon'
 import Meter from '../components/Meter'
-import { Failed, Loading, NotFound, Problem, RowSkeletons, useTitle } from '../components/states'
+import Page from '../components/Page'
+import { Broken, Loading, NotFound, Problem, RowSkeletons, useTitle } from '../components/states'
 import { SOON } from '../components/UniversityCard'
 import { localLines, useLang, useT } from '../i18n'
 import type { Dict } from '../i18n/ru'
@@ -183,7 +184,7 @@ function Send({ one, checks, site }: { one: Case; checks: Check[]; site: string 
         <Link to="/applications" className="btn">
           {t.nav.applications}
         </Link>
-        <button type="button" className="btn quiet on-soft" onClick={() => status('preparing')}>
+        <button type="button" className="btn quiet" onClick={() => status('preparing')}>
           {t.applications.undo}
         </button>
       </aside>
@@ -214,7 +215,7 @@ function Send({ one, checks, site }: { one: Case; checks: Check[]; site: string 
       ) : (
         <p className="note">{t.agent.noSite}</p>
       )}
-      <button type="button" className="btn quiet on-soft" onClick={() => status('sent')}>
+      <button type="button" className="btn quiet" onClick={() => status('sent')}>
         {t.applications.markSent}
       </button>
     </aside>
@@ -234,39 +235,40 @@ function Preparing({ uni, grant, site, unis }: { uni?: UniversityCard; grant?: G
   const one: Case | undefined = app && { app, uni, grant }
   const checks = one ? check({ ...one, who, unis }) : []
   const has = (doc: string) => app?.docs.some(({ id }) => id === doc)
-  const head: ReactNode = (
-    <>
-      {uni && <Place of={uni} />}
-      {grant && (
-        <p className="place">
-          {grant.country_code && <Flag code={grant.country_code} />}
-          {grant.country_code ? countryName(grant.country_code, lang) : t.grants.differentCountries}
-        </p>
-      )}
-      <h1>{title}</h1>
-      <p className="mt-3">
-        <Link className="link" to={uni ? `/u/${uni.slug}` : `/grants/${grant!.slug}`}>
-          {uni ? t.agent.page.uni : t.agent.page.grant}
-        </Link>
-      </p>
-      {/* На телефоне «Отправка» в самом конце страницы, а срок нужен сразу */}
-      {app?.status === 'preparing' && (
-        <div className="when">
-          <When uni={uni} grant={grant} />
-        </div>
-      )}
-    </>
-  )
 
   return (
-    <article className="prepare">
-      <Link to="/agent" className="back">
-        <Icon name="back" size={18} />
-        {t.agent.title}
-      </Link>
-      <div className="grant-head">
+    <Page
+      back={{ to: '/agent', name: t.agent.title }}
+      place={
+        <>
+          {uni && <Place of={uni} />}
+          {grant && (
+            <p className="place">
+              {grant.country_code && <Flag code={grant.country_code} />}
+              {grant.country_code ? countryName(grant.country_code, lang) : t.grants.differentCountries}
+            </p>
+          )}
+        </>
+      }
+      title={title}
+      under={
+        <>
+          <p className="mt-3">
+            <Link className="link alone" to={uni ? `/u/${uni.slug}` : `/grants/${grant!.slug}`}>
+              {uni ? t.agent.page.uni : t.agent.page.grant}
+            </Link>
+          </p>
+          {/* На телефоне «Отправка» в самом конце страницы, а срок нужен сразу */}
+          {app?.status === 'preparing' && (
+            <div className="when">
+              <When uni={uni} grant={grant} />
+            </div>
+          )}
+        </>
+      }
+    >
+      <div className="split prepare">
         <div>
-          {head}
           {!one && (
             <div className="empty">
               <p className="mb-4">{t.agent.notAdded}</p>
@@ -292,13 +294,14 @@ function Preparing({ uni, grant, site, unis }: { uni?: UniversityCard; grant?: G
         </div>
         {one && <Send one={one} checks={checks} site={site} />}
       </div>
-    </article>
+    </Page>
   )
 }
 
 /** Одна страница на вуз (/agent/u/kaist) и на грант (/agent/grants/gks-bachelor). */
 export default function Prepare() {
   const { kind, slug = '' } = useParams()
+  const t = useT()
   const unis = useAllUnis()
   const uni = useQuery({ ...uniQuery(slug), enabled: kind === 'u' })
   const grant = useQuery({ ...grantQuery(slug), enabled: kind === 'grants' })
@@ -306,12 +309,14 @@ export default function Prepare() {
   if (kind !== 'u' && kind !== 'grants') return <NotFound />
   const one = kind === 'u' ? uni : grant
   if (one.error && !one.data) return <Problem error={one.error} onRetry={one.refetch} />
-  if (unis.error && !unis.data) return <Failed onRetry={unis.refetch} />
+  if (unis.error && !unis.data) return <Broken onRetry={unis.refetch} />
   if (!one.data || !unis.data)
     return (
-      <Loading>
-        <RowSkeletons count={4} />
-      </Loading>
+      <Page back={{ to: '/agent', name: t.agent.title }}>
+        <Loading>
+          <RowSkeletons count={4} />
+        </Loading>
+      </Page>
     )
   const card = unis.data.find((other) => other.id === uni.data?.id)
   if (kind === 'u' && !card) return <NotFound />

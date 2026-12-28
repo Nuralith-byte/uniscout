@@ -7,6 +7,7 @@ import Flag, { Place } from '../components/Flag'
 import { Timing } from '../components/GrantRow'
 import Icon from '../components/Icon'
 import Meter from '../components/Meter'
+import Page from '../components/Page'
 import { Failed, Loading, RowSkeletons, useTitle } from '../components/states'
 import { SOON } from '../components/UniversityCard'
 import { useLang, useT } from '../i18n'
@@ -114,8 +115,19 @@ export default function Applications() {
   useTitle(t.applications.title)
 
   return (
-    <>
-      <h1>{t.applications.title}</h1>
+    <Page
+      title={t.applications.title}
+      lead={
+        apps.length > 0 && (
+          <>
+            {t.applications.lead}{' '}
+            <Link className="link" to="/agent">
+              {t.agent.openPlan}
+            </Link>
+          </>
+        )
+      }
+    >
       {apps.length === 0 ? (
         <div className="empty">
           <p>{t.applications.empty}</p>
@@ -125,12 +137,6 @@ export default function Applications() {
         </div>
       ) : (
         <>
-          <p className="lead">
-            {t.applications.lead}{' '}
-            <Link className="link" to="/agent">
-              {t.agent.openPlan}
-            </Link>
-          </p>
           {failed && <Failed onRetry={retry} />}
           {!ready && !failed && (
             <Loading>
@@ -159,6 +165,6 @@ export default function Applications() {
           )}
         </>
       )}
-    </>
+    </Page>
   )
 }

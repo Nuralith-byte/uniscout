@@ -31,7 +31,7 @@ export function headTags(env: SiteEnv, files: string[]): HtmlTagDescriptor[] {
     ...(env.VITE_SITE === 'test' ? [meta({ name: 'robots', content: 'noindex, nofollow' })] : []),
     // Без этого браузер узнаёт о шрифте, только когда прочитает стили, и текст перерисовывается на глазах
     ...files
-      .filter((file) => /geologica-(cyrillic|latin)-wght-normal.*\.woff2$/.test(file))
+      .filter((file) => /commissioner-(cyrillic|latin)-flar-normal.*\.woff2$/.test(file))
       .map((file): HtmlTagDescriptor => ({
         tag: 'link',
         attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: `/${file}`, crossorigin: '' },

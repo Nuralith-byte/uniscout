@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { UniversityCard } from '../api/client'
-import { fitParams, gaps } from './fit'
+import { fitParams, gaps, needs } from './fit'
 
 const uni = (over: Partial<UniversityCard>) =>
   ({ sat_required: 'optional', sat_min: null, sat_p25: null, ielts_min: null, tuition_usd: 10_000, grant_level: null, ...over }) as UniversityCard
@@ -23,6 +23,12 @@ test('несданный экзамен считается недостающи�
     { kind: 'sat', need: 1200 },
     { kind: 'ielts', need: 6 },
   ])
+})
+
+test('нужные баллы: SAT называем, только если без него не примут', () => {
+  expect(needs(uni({ sat_required: 'required', sat_p25: 1520, ielts_min: 7.5 }))).toEqual({ sat: 1520, ielts: 7.5 })
+  expect(needs(uni({ sat_required: 'optional', sat_min: 1240, ielts_min: 6 }))).toEqual({ sat: null, ielts: 6 })
+  expect(needs(uni({ sat_required: 'not_used', sat_min: 1240 }))).toEqual({ sat: null, ielts: null })
 })
 
 test('полный грант покрывает нехватку денег, скидка нет', () => {

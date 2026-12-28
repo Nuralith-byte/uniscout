@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { local, useLang } from '../i18n'
 import { countryName } from '../lib/countries'
 
@@ -15,7 +16,7 @@ export default function Flag({ code }: { code: string }) {
 type City = { country_code: string; city: string | null; city_ru: string | null; city_kk: string | null }
 
 /** Флаг, город и страна одной строкой. */
-export function Place({ of }: { of: City }) {
+export function Place({ of, children }: { of: City; children?: ReactNode }) {
   const lang = useLang()
   const country = countryName(of.country_code, lang)
   const city = local({ city_ru: of.city_ru, city_kk: of.city_kk, city_en: of.city }, 'city', lang)
@@ -23,6 +24,7 @@ export function Place({ of }: { of: City }) {
     <p className="place">
       <Flag code={of.country_code} />
       {city && city !== country ? `${city}, ${country}` : country}
+      {children}
     </p>
   )
 }

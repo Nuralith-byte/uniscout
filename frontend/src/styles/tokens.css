@@ -1,24 +1,48 @@
-/* Цвета, скругления и движение. Меняешь здесь — меняется весь сайт. */
+/* Цвета, скругления и движение. Меняешь здесь — меняется весь сайт.
+   Контраст пар «текст и фон» посчитан: обычный текст не ниже 4,5:1, границы полей и значки не ниже 3:1. */
 :root {
   color-scheme: light;
-  --bg: #fff;
-  --card: #fff;
-  --soft: #f4f3f0;
-  --ink: #19181c;
-  --muted: #65636c;
-  --line: #e6e4e0;
-  --accent: #cf3a20;
-  --button: #19181c;
-  --on-button: #fff;
-  --hot: #c2341d;
-  --hot-soft: #ffe6df;
-  --ok: #0c6e45;
-  --ok-soft: #ddf4e7;
-  --bad: #a12c3a;
-  --bad-soft: #fbe7e9;
 
-  --radius: 22px;
-  --radius-s: 14px;
+  /* Тёмный войлок: меню слева, шапка страницы, нижние вкладки */
+  --shell: #38261b;
+  --shell-up: #4a3425;
+  --shell-line: #5f4532;
+  --on-shell: #fbf1e0;
+  --on-shell-muted: #d3b591;
+  --mark: #b5834f; /* карамель: раздел, в котором ты сейчас */
+  --on-mark: #27180f;
+  --gold: #dda768; /* знак сайта, звёздочка и рамка фокуса на тёмном */
+
+  /* Светлый лист, на котором лежит работа */
+  --bg: #f1e6d5;
+  --card: #fbf5ea;
+  --soft: #e6d6be;
+  --ink: #33231a;
+  --muted: #6b5443;
+  --line: #dfcdb3;
+  --edge: #8f7355; /* граница поля: её видно и на листе, и на карточке */
+  --accent: #96562a;
+  --button: #38261b;
+  --on-button: #fbf1e0;
+  --hot: #9e3a1e; /* срок близко */
+  --hot-soft: #f3d6c6;
+  --ok: #4f5a2a; /* хватает, готово */
+  --ok-soft: #e0e2c2;
+  --bad: #8c2f33;
+  --bad-soft: #f2d5d0;
+
+  /* Уровень гранта: чем больше платят, тем темнее */
+  --full: #38261b;
+  --on-full: #fbf1e0;
+  --tuition: #7d5434;
+  --on-tuition: #fff6e8;
+  --partial: #e2c096;
+  --on-partial: #33231a;
+
+  --radius: 30px; /* карточки и панели */
+  --radius-m: 21px; /* фото внутри карточки: ровно на отступ меньше, чем она сама */
+  --radius-s: 18px; /* кнопки и строки меню */
+  --lift: 0 1px 2px rgb(56 38 27 / 0.06), 0 12px 28px -16px rgb(56 38 27 / 0.3);
 
   /* Быстрое начало и мягкая остановка: интерфейс отвечает сразу */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -30,31 +54,47 @@
 @media (max-width: 640px) {
   :root {
     /* Нижнее меню вместе с полоской «домой» у iPhone */
-    --tabbar: calc(62px + env(safe-area-inset-bottom, 0px));
+    --tabbar: calc(66px + env(safe-area-inset-bottom, 0px));
   }
 }
-/* Жёлтая полоса есть только на тестовом сайте */
+/* Полоса «Тестовая версия» есть только на тестовом сайте */
 :root:has(.test-strip) {
   --strip: 37px;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #111214;
-  --card: #1b1d20;
-  --soft: #282b30;
-  --ink: #f3f3f1;
-  --muted: #a9adb4;
-  --line: #2f3237;
-  --accent: #ff8069;
-  --button: #f3f3f1;
-  --on-button: #111214;
-  --hot: #ffa593;
-  --hot-soft: #45261f;
-  --ok: #8fe3b4;
-  --ok-soft: #173627;
-  --bad: #ffb4ba;
-  --bad-soft: #432428;
+  --shell: #1b110b;
+  --shell-up: #2f2018;
+  --shell-line: #463224;
+  --on-shell: #f6e9d6;
+  --on-shell-muted: #c4a684;
+
+  --bg: #271c14;
+  --card: #34271d;
+  --soft: #443427;
+  --ink: #f4e8d7;
+  --muted: #c6af93;
+  --line: #4d3b2d;
+  --edge: #94795b;
+  --accent: #dda768;
+  --button: #ecd3ac;
+  --on-button: #27180f;
+  --hot: #f4a588;
+  --hot-soft: #54291a;
+  --ok: #c0ce92;
+  --ok-soft: #39431f;
+  --bad: #f3a9a4;
+  --bad-soft: #532527;
+
+  --full: #f1e0c4;
+  --on-full: #27180f;
+  --tuition: #c9975f;
+  --on-tuition: #27180f;
+  --partial: #5e4531;
+  --on-partial: #f4e8d7;
+
+  --lift: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -16px rgb(0 0 0 / 0.7);
 }
 
 /* Те же цвета для классов Tailwind: text-muted, bg-soft, border-line */
@@ -64,26 +104,26 @@
   --color-soft: var(--soft);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: 'Geologica Variable', 'Geologica Fallback', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Commissioner Variable', 'Commissioner Fallback', 'Segoe UI', system-ui, sans-serif;
 }
 
-/* Пока грузится Geologica, текст показывает Arial, подогнанный под её размеры.
+/* Пока грузится Commissioner, текст показывает Arial, подогнанный под его размеры.
    Поэтому строки не прыгают, когда шрифт приходит. */
 @font-face {
-  font-family: 'Geologica Fallback';
+  font-family: 'Commissioner Fallback';
   src: local('Arial'), local('Roboto');
-  font-weight: 400 500;
-  size-adjust: 107.5%;
-  ascent-override: 90.7%;
-  descent-override: 25.6%;
+  font-weight: 400 560;
+  size-adjust: 99.4%;
+  ascent-override: 102.3%;
+  descent-override: 20.7%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Geologica Fallback';
+  font-family: 'Commissioner Fallback';
   src: local('Arial Bold'), local('Roboto Bold');
-  font-weight: 600 700;
-  size-adjust: 103.5%;
-  ascent-override: 94.2%;
-  descent-override: 26.6%;
+  font-weight: 561 750;
+  size-adjust: 94.7%;
+  ascent-override: 107.3%;
+  descent-override: 21.7%;
   line-gap-override: 0%;
 }

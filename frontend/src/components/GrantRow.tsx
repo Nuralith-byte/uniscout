@@ -67,8 +67,10 @@ export function Timing({ grant }: { grant: Grant }) {
   return <p className="timing calm">{(expected ? t.grants.expected : t.grants.open)(date(timing.date))}</p>
 }
 
-export default function GrantRow({ grant }: { grant: Grant }) {
+/** sub: строка стоит под подзаголовком, а не сразу под названием страницы. */
+export default function GrantRow({ grant, sub }: { grant: Grant; sub?: boolean }) {
   const lang = useLang()
+  const Name = sub ? 'h3' : 'h2'
   return (
     <li className="grant">
       {grant.country_code ? (
@@ -79,11 +81,11 @@ export default function GrantRow({ grant }: { grant: Grant }) {
         </span>
       )}
       <div>
-        <h3>
+        <Name className="item-name">
           <Link className="whole" to={`/grants/${grant.slug}`}>
             {local(grant, 'title', lang)}
           </Link>
-        </h3>
+        </Name>
         <p className="summary">{local(grant, 'summary', lang)}</p>
         <Covers grant={grant} />
       </div>

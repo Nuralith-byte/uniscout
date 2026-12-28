@@ -4,6 +4,7 @@ import { useGrants } from '../api/queries'
 import { Count } from '../components/controls'
 import GrantRow from '../components/GrantRow'
 import Icon from '../components/Icon'
+import Page from '../components/Page'
 import { Failed, Loading, RowSkeletons, useTitle } from '../components/states'
 import { useLang, useT } from '../i18n'
 import { countryName } from '../lib/countries'
@@ -47,9 +48,10 @@ export default function Grants() {
     .sort((a, b) => a.name.localeCompare(b.name, lang))
 
   return (
-    <>
-      <h1>{t.grants.title}</h1>
-      <p className="lead min-h-6">{data && t.grants.lead(data.length)}</p>
+    <Page
+      title={t.grants.title}
+      lead={<span className={data ? undefined : 'invisible'}>{t.grants.lead(data?.length ?? 29)}</span>} // место занято заранее: шапка не прыгнет
+    >
       <div className="tools two">
         <label className="field">
           <select value={country} aria-label={t.grants.where} onChange={(event) => change('country', event.target.value)}>
@@ -104,12 +106,12 @@ export default function Grants() {
           </button>
         </div>
       )}
-      <ul>
+      <ul className="grants">
         {shown.map((grant) => (
           <GrantRow key={grant.id} grant={grant} />
         ))}
       </ul>
       {data && <p className="note mt-6">{t.grants.missing}</p>}
-    </>
+    </Page>
   )
 }

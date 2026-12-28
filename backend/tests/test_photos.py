@@ -62,6 +62,20 @@ def test_refusal_is_not_retried(monkeypatch):
     assert len(sent) == 1
 
 
+def test_evening_photo_becomes_lighter(monkeypatch, tmp_path):
+    """Снимок сохраняется в трёх размерах, а из LIGHTER ещё и осветляется, чтобы не темнеть среди дневных."""
+    Image = pytest.importorskip("PIL.Image")
+    monkeypatch.setattr(photos, "FOLDER", tmp_path)
+    monkeypatch.setattr(photos, "LIGHTER", {"evening": 1.6})
+    dusk = Image.new("RGB", (1400, 900), (60, 60, 60))
+    for slug in ("evening", "day"):
+        photos.save(slug, dusk)
+    tone = {path.stem: Image.open(path).convert("L").getpixel((5, 5)) for path in tmp_path.iterdir()}
+    assert len(tone) == 6
+    assert abs(tone["day"] - 60) <= 3
+    assert 95 <= tone["evening"] <= 110
+
+
 @pytest.mark.parametrize("slug", sorted(PHOTOS))
 def test_every_photo_has_files_and_credit(slug):
     photo = PHOTOS[slug]

@@ -7,6 +7,7 @@ import { Fit, Level } from '../components/controls'
 import Cover from '../components/Cover'
 import { Place } from '../components/Flag'
 import Icon from '../components/Icon'
+import Page from '../components/Page'
 import { Failed, Loading, RowSkeletons, useTitle } from '../components/states'
 import { local, useLang, useT } from '../i18n'
 import { compare, COMPARE_MAX, toggleCompare } from '../lib/compare'
@@ -175,9 +176,7 @@ export default function Compare() {
   ]
 
   return (
-    <>
-      <h1>{t.compare.title}</h1>
-      <p className="lead">{t.compare.lead}</p>
+    <Page title={t.compare.title} lead={t.compare.lead}>
       {error && !all && <Failed onRetry={refetch} />}
       {lost.length > 0 && <Failed onRetry={() => lost.forEach((query) => query.refetch())} />}
       {!opened && !(error && !all) && (
@@ -210,7 +209,7 @@ export default function Compare() {
                         <Cover of={uni} small />
                         <button
                           type="button"
-                          className="icon-btn"
+                          className="icon-btn on-photo"
                           aria-label={t.compare.remove(local(uni, 'name', lang))}
                           title={t.compare.remove(local(uni, 'name', lang))}
                           onClick={() => toggleCompare(uni.id)}
@@ -249,6 +248,6 @@ export default function Compare() {
       >
         {picking && all && <Picker unis={all} onClose={() => dialog.current?.close()} />}
       </dialog>
-    </>
+    </Page>
   )
 }

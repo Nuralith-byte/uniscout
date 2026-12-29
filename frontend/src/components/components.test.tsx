@@ -96,7 +96,7 @@ test('пока баллов нет, страница просит их указ�
   profile.set(before)
 })
 
-test('каждый экзамен из анкеты стоит в «О тебе» отдельно: длинный список в одной плашке не читается', () => {
+test('экзамены из анкеты стоят в «О тебе» через запятую, пустые пропускаются', () => {
   form.set({ ...EMPTY_FORM, exams: 'TOEFL 95, HSK 4,, TOPIK II level 5 ' })
   const html = renderToStaticMarkup(
     <MemoryRouter>
@@ -104,7 +104,7 @@ test('каждый экзамен из анкеты стоит в «О тебе�
     </MemoryRouter>,
   )
   form.set(EMPTY_FORM)
-  expect([...html.matchAll(/<li class="pill">([^<]*)<\/li>/g)].map(([, text]) => text)).toEqual(['TOEFL 95', 'HSK 4', 'TOPIK II level 5'])
+  expect(html).toContain('<p class="facts">TOEFL 95, HSK 4, TOPIK II level 5</p>')
 })
 
 test('пока число не пришло, на кнопке занято место под две цифры', () => {

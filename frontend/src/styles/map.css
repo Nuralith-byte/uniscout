@@ -18,12 +18,12 @@
     min-height: 0;
   }
   .map-stage {
-    --map-land: #d6c3a4;
-    --map-busy: #a98a63;
-    --map-hover: #38261b;
-    --map-home: #9e3a1e;
-    --map-arc: rgb(56 38 27 / 0.24);
-    --map-target: #9e3a1e;
+    --map-land: #dcd4c5;
+    --map-busy: #a5b79c;
+    --map-hover: #2e221b;
+    --map-home: #46634a;
+    --map-arc: rgb(46 34 27 / 0.2);
+    --map-target: #46634a;
     position: relative;
     min-height: 0;
     padding: 0;
@@ -34,27 +34,21 @@
     max-width: none;
   }
   [data-theme='dark'] .map-stage {
-    --map-land: #4b3828;
-    --map-busy: #8a6a48;
-    --map-hover: #f1e0c4;
-    --map-home: #f4a588;
-    --map-arc: rgb(244 232 215 / 0.24);
-    --map-target: #f4a588;
+    --map-land: #40382f;
+    --map-busy: #5f7a5e;
+    --map-hover: #f2ebe0;
+    --map-home: #a3c29f;
+    --map-arc: rgb(242 235 224 / 0.2);
+    --map-target: #a3c29f;
   }
 
   /* --- шапка: название, часть света и фильтры --- */
   .map-head {
-    --band: 28%;
     flex-flow: row wrap;
     align-items: center;
     justify-content: space-between;
     gap: 14px 24px;
-    padding-block: 18px 22px;
-  }
-  @supports (width: round(down, 28%, 1px)) {
-    .map-head {
-      --band: round(down, 28%, var(--tile));
-    }
+    padding-block: 26px 16px;
   }
   .map-head .note {
     margin-top: 10px;
@@ -79,11 +73,11 @@
     content: '';
     width: 13px;
     height: 13px;
-    border: 3px solid var(--gold);
+    border: 3px solid var(--accent);
     border-radius: 50%;
   }
   .chip.full[aria-pressed='true']::before {
-    border-color: #96562a;
+    border-color: currentColor;
   }
 
   /* --- сама карта --- */
@@ -136,7 +130,7 @@
     border: 3px solid var(--card);
     border-radius: 50%;
     background: var(--button);
-    box-shadow: 0 2px 8px rgb(39 24 15 / 0.35);
+    box-shadow: 0 2px 8px rgb(46 34 27 / 0.3);
     color: var(--on-button);
     font-size: 15px;
     font-weight: 700;
@@ -155,7 +149,7 @@
     font-size: 11px;
     pointer-events: none;
   }
-  /* Медное кольцо: здесь есть полный грант */
+  /* Кольцо цвета шалфея: здесь есть полный грант */
   .pin.full .face {
     border-color: var(--accent);
   }
@@ -288,7 +282,7 @@
     background: var(--card);
     box-shadow:
       0 0 0 1px var(--line),
-      0 20px 44px -12px rgb(39 24 15 / 0.38);
+      0 20px 44px -12px rgb(46 34 27 / 0.32);
     animation: rise 220ms var(--ease-out);
   }
   @keyframes rise {
@@ -411,7 +405,7 @@
   }
   @media (max-width: 640px) {
     .map-head {
-      padding-block: calc(38px + 14px) 16px;
+      padding-block: 6px 12px;
     }
     .map-zoom {
       right: 12px;

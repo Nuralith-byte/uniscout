@@ -31,7 +31,7 @@ export function StarButton({ id, onPhoto }: { id: number; onPhoto?: boolean }) {
 }
 
 /** «Добавить в заявки» кладёт туда вуз или грант, после этого кнопка ведёт к ним. */
-export function ApplyButton({ target, small, onAdded }: { target: Target; small?: boolean; onAdded?: () => void }) {
+export function ApplyButton({ target, small, quiet, onAdded }: { target: Target; small?: boolean; quiet?: boolean; onAdded?: () => void }) {
   const t = useT()
   const link = useRef<HTMLAnchorElement>(null)
   const size = small ? ' small' : ''
@@ -52,7 +52,7 @@ export function ApplyButton({ target, small, onAdded }: { target: Target; small?
       </Link>
     )
   return (
-    <button type="button" className={`btn${size}`} onClick={add}>
+    <button type="button" className={`btn${quiet ? ' quiet' : ''}${size}`} onClick={add}>
       {t.card.apply}
     </button>
   )

@@ -25,22 +25,79 @@
 .about .note[role='status']:not(:empty) {
   margin-top: 12px;
 }
+/* Рассказанное о себе — одна строка и три ссылки, а не панель с плашками */
+.about.brief {
+  margin-top: 44px;
+}
+.about.brief:first-child {
+  margin-top: 0;
+}
+.about.brief h2 {
+  margin-bottom: 6px;
+}
 .facts {
+  max-width: 78ch;
+  color: var(--muted);
+}
+.links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 20px 24px; /* между строками ссылок остаётся место для пальца */
+  margin-top: 12px;
+}
+.links .link {
+  min-height: 24px; /* вместе с невидимым запасом у .alone выходит больше 44 точек */
 }
 
-/* --- план и заявки --- */
+/* --- одно дело сейчас, остальное по срокам --- */
 .agent {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 48px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 56px;
   align-items: start;
+}
+.panel + .agent,
+.about + .agent {
   margin-top: 40px;
 }
-.agent h2 {
-  margin-bottom: 8px;
+/* Единственный цветной блок на странице: взгляд начинает с него */
+.focus {
+  padding: 26px 28px 28px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+.focus h2 {
+  margin: 4px 0 10px;
+  font-size: 29px;
+}
+.focus p:not(.due) {
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+.focus p + p:not(.due) {
+  margin-top: 2px;
+}
+.focus .due::first-letter,
+.next-tasks h3::first-letter,
+.day::first-letter {
+  text-transform: uppercase;
+}
+.focus .due:not(.hot) {
+  color: inherit;
+}
+.focus .actions {
+  margin-top: 20px;
+}
+.focus .btn.quiet {
+  background: var(--card);
+}
+.next-tasks {
+  margin-top: 34px;
+}
+.next-tasks h3 {
+  margin: 16px 0 2px;
+  color: var(--muted);
+  font-size: 15.5px;
 }
 .plan li {
   gap: 14px;
@@ -68,36 +125,70 @@
   font-weight: 550;
   overflow-wrap: anywhere;
 }
+.plan .due,
 .plan small {
   font-weight: 400;
 }
-.plan .due {
-  flex: none;
+
+/* Строки без карточек: сроки заявок и советы, куда податься */
+.rows {
+  margin-top: 6px;
+}
+.rows li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  border-radius: 4px;
+}
+.rows li:first-child {
+  border-top: 0;
+}
+.rows h3 {
+  font-size: 16.5px;
+}
+.rows .hot {
+  font-size: 15px;
+}
+/* Флагу подложка не нужна: четыре бежевых прямоугольника подряд только мешают */
+.rows .thumb-flag {
+  background: none;
+}
+.day {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.day b {
+  display: block;
+  font-weight: 650;
+}
+.day small {
+  display: block;
+  font-size: 14.5px;
+}
+.day small:not(.hot) {
+  color: var(--muted);
+}
+.day.calm {
   color: var(--muted);
   font-size: 15px;
 }
-.plan .pill {
-  flex: none;
+.rows.offers li {
+  grid-template-columns: 78px minmax(0, 1fr) 280px 190px;
+  align-items: center;
+  gap: 4px 20px;
 }
-.cases li {
-  position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 14px 0;
-  border-top: 1px solid var(--line);
-  border-radius: 4px;
-  font-size: 15px;
+.offers .side-info {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  gap: 14px;
+  align-items: center;
+  justify-items: start;
 }
-.cases li:first-child {
-  border-top: 0;
-}
-.cases li > div:last-child {
-  flex: 1;
-  min-width: 0;
-}
-.cases .meter {
-  margin: 8px 0 6px;
+.offers .actions {
+  justify-content: flex-end;
 }
 
 /* --- подготовка заявки --- */
@@ -121,13 +212,13 @@
   color: var(--muted);
 }
 .checks [data-weight='stop'] > svg {
-  color: var(--bad);
+  color: var(--hot);
 }
 .checks [data-weight='risk'] > svg {
   color: var(--hot);
 }
 .checks [data-weight='ok'] > svg {
-  color: var(--ok);
+  color: var(--accent);
 }
 .checks .fold {
   margin-top: 10px;
@@ -184,9 +275,6 @@
 .head .when {
   display: none;
   margin-top: 14px;
-}
-.head .timing.hot {
-  color: var(--gold);
 }
 .prepare aside .timing {
   margin-bottom: 14px;
@@ -255,7 +343,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .plan a:hover > span,
-  .cases li:hover h3 {
+  .rows li:hover h3 {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
@@ -267,10 +355,49 @@
 @media (max-width: 1020px) {
   .agent {
     grid-template-columns: minmax(0, 1fr);
-    gap: 34px;
+    gap: 40px;
+  }
+  .rows.offers li {
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+  }
+  .offers .side-info {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: 2 / 2;
+    gap: 4px 12px;
+  }
+  .offers .day b,
+  .offers .day small {
+    display: inline-block; /* «168 дней» не разрывается между строками */
+    margin-right: 6px;
+  }
+  .offers .actions {
+    grid-area: 1 / 3 / 3;
   }
 }
 @media (max-width: 640px) {
+  .focus {
+    padding: 20px 18px;
+  }
+  .focus h2 {
+    font-size: 24px;
+  }
+  .focus .btn {
+    width: 100%;
+  }
+  .rows li {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+  .rows.offers li {
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 14px;
+  }
+  .offers .actions {
+    grid-area: 3 / 2;
+    justify-content: flex-start;
+  }
   .form > div {
     grid-template-columns: minmax(0, 1fr);
   }

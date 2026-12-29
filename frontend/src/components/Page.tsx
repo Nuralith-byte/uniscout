@@ -10,11 +10,11 @@ interface Props {
   star?: ReactNode // звёздочка «в избранное» рядом с названием вуза
   place?: ReactNode // под названием: город вуза, кто платит грант
   under?: ReactNode // ниже всего: кнопки, ссылка, срок
-  photo?: ReactNode // у страницы вуза вместо орнамента фото
+  photo?: ReactNode // у страницы вуза справа от названия фото
   children?: ReactNode
 }
 
-/** Каждая страница: тёмная шапка с казахским орнаментом и светлый лист, на котором лежит работа. */
+/** Каждая страница: название, одна-две строки о ней и сразу работа. */
 export default function Page({ title, lead, back, star, place, under, photo, children }: Props) {
   const text = (
     <>

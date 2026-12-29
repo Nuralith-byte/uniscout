@@ -9,7 +9,7 @@
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-m);
   background: oklch(0.42 0.05 var(--hue, 60));
-  color: #fbf1e0;
+  color: #fbf7ef;
   font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -47,7 +47,6 @@
   position: relative;
   border-radius: var(--radius);
   background: var(--card);
-  box-shadow: var(--lift);
   container-type: inline-size;
 }
 .card-in {
@@ -91,12 +90,8 @@
 }
 .demo {
   margin-left: auto;
-  padding: 1px 9px;
-  border-radius: 20px;
-  background: var(--soft);
   color: var(--muted);
-  font-size: 13px;
-  font-weight: 550;
+  font-size: 13.5px;
   white-space: nowrap;
 }
 
@@ -124,27 +119,35 @@
   font-size: 14.5px;
   font-weight: 450;
 }
-.key-facts .level {
+.key-facts .level.full {
   margin: 1px 0 0 -3px;
+}
+.key-facts .level:not(.full) {
+  font-size: 17px;
+  white-space: normal; /* «Учёба бесплатно» на узком телефоне встаёт в две строки */
 }
 .key-facts svg {
   display: inline;
   margin: -3px 5px 0 0;
 }
 .key-facts .enough {
-  color: var(--ok);
+  color: var(--accent);
 }
 .key-facts .short {
-  color: var(--bad);
+  color: var(--hot);
 }
 .key-facts .calm {
   color: var(--muted);
   font-size: 15.5px;
   font-weight: 500;
 }
-.key-facts .hot,
+/* Дата обычным цветом, терракотовым только «осталось 8 дней» */
+.key-facts .hot {
+  color: inherit;
+}
 .key-facts .hot small {
   color: var(--hot);
+  font-weight: 600;
 }
 .card .actions {
   padding-top: 16px;
@@ -197,7 +200,6 @@
   padding: 20px 24px 20px 20px;
   border-radius: 24px;
   background: var(--card);
-  box-shadow: var(--lift);
 }
 .grant > .flag,
 .grant > .many {
@@ -234,7 +236,7 @@
 }
 .covers svg {
   flex: none;
-  color: var(--ok);
+  color: var(--accent);
 }
 .grant .side-info {
   display: flex;

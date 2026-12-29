@@ -117,24 +117,22 @@ function KeyFacts({ uni }: { uni: Card }) {
 interface Props {
   uni: Card
   eager?: boolean
-  sub?: boolean // карточка стоит под подзаголовком, а не сразу под названием страницы
   children?: ReactNode
 }
 
-export default function UniversityCard({ uni, eager, sub, children }: Props) {
+export default function UniversityCard({ uni, eager, children }: Props) {
   const lang = useLang()
-  const Name = sub ? 'h3' : 'h2'
   return (
     <article className="card">
       <div className="card-in">
         <Cover of={uni} small eager={eager} />
         <StarButton id={uni.id} onPhoto />
         <div className="text">
-          <Name className="item-name">
+          <h2 className="item-name">
             <Link className="whole" to={`/u/${uni.slug}`}>
               {local(uni, 'name', lang)}
             </Link>
-          </Name>
+          </h2>
           <Place of={uni}>{uni.data_source === 'sample' && <Demo />}</Place>
           <KeyFacts uni={uni} />
           {children && <div className="actions">{children}</div>}

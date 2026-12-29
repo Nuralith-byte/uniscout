@@ -77,7 +77,7 @@ export function ThemeButton() {
   )
 }
 
-/** Знак: буква U, концы которой завиты, как қошқар мүйіз в казахском орнаменте. */
+/** Знак: буква U, концы которой завиты, как қошқар мүйіз. */
 const Logo = () => (
   <Link to="/" className="logo" aria-label="UniScout">
     <svg viewBox="-21.5 -7.7 43 26.2" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" aria-hidden="true">

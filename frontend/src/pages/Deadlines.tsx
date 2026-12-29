@@ -43,7 +43,7 @@ function Stop({ item }: { item: DeadlineItem }) {
           </Link>
         </h3>
       </div>
-      <span className={hot ? 'pill hot' : 'left'}>{item.sent ? t.deadlines.sent : t.common.daysLeft(left)}</span>
+      <span className={hot ? 'due hot' : 'due'}>{item.sent ? t.deadlines.sent : t.common.daysLeft(left)}</span>
     </li>
   )
 }

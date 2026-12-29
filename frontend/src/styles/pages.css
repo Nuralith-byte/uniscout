@@ -7,7 +7,7 @@
   gap: 10px;
 }
 .tools.two {
-  grid-template-columns: 240px 240px;
+  grid-template-columns: repeat(2, minmax(0, 240px));
 }
 .demo-note {
   max-width: 78ch;
@@ -29,17 +29,13 @@
   transition: opacity 200ms ease 150ms;
 }
 
-/* --- страница вуза: в шапке вместо орнамента фото --- */
+/* --- страница вуза: справа от названия фото --- */
 .head.uni {
-  --band: 0px;
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
   gap: 40px;
   align-items: center;
-  padding: 32px var(--gutter) 36px;
-}
-.head.uni::after {
-  content: none;
+  padding: 32px var(--gutter) 10px;
 }
 .head.uni figure {
   order: 1;
@@ -57,11 +53,11 @@
 }
 .head.uni h1 {
   padding-right: 52px;
-  font-size: 44px;
+  font-size: 38px;
 }
 /* Длинное официальное название вуза или гранта: мельче, чтобы шапка не заняла весь экран */
 .head h1.long {
-  font-size: 32px;
+  font-size: 30px;
   line-height: 1.12;
 }
 .head.uni .star {
@@ -108,7 +104,7 @@
 .big {
   display: block;
   margin: 4px 0 2px;
-  font-size: 64px;
+  font-size: 56px;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.035em;
@@ -128,7 +124,7 @@
   padding-top: 2px;
 }
 .panel.soft .pairs > div {
-  border-color: color-mix(in srgb, var(--soft) 78%, var(--edge));
+  border-color: var(--line);
 }
 .pairs dt {
   color: var(--muted);
@@ -247,7 +243,6 @@
   overflow-x: auto;
   border-radius: var(--radius);
   background: var(--card);
-  box-shadow: var(--lift);
   overscroll-behavior-x: contain;
 }
 .compare {
@@ -330,7 +325,7 @@
 }
 .compare .best,
 .compare .best small {
-  color: var(--ok);
+  color: var(--accent);
 }
 .compare-tools {
   display: flex;
@@ -370,7 +365,7 @@
   }
 }
 .dialog::backdrop {
-  background: rgb(27 17 11 / 0.6);
+  background: rgb(28 22 18 / 0.5);
 }
 .dialog header {
   display: flex;
@@ -416,11 +411,10 @@
 }
 .board h2::before {
   content: '';
-  width: 12px;
-  height: 12px;
-  border-radius: 3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
   background: var(--dot);
-  rotate: 45deg;
 }
 .board h2 span {
   color: var(--muted);
@@ -432,7 +426,6 @@
   padding: 18px 20px 20px;
   border-radius: var(--radius);
   background: var(--card);
-  box-shadow: var(--lift);
 }
 .app > .cover {
   margin: -9px -11px 14px;
@@ -457,8 +450,9 @@
   top: 12px;
   right: 12px;
 }
-.app .pill {
-  margin-top: 12px;
+.app > .due {
+  display: block;
+  margin-top: 10px;
 }
 .app .actions {
   margin-top: 14px;
@@ -468,7 +462,7 @@
 }
 .docs summary {
   display: block;
-  padding: 2px 0;
+  padding: 4px 0;
   list-style: none;
 }
 .docs summary p {
@@ -479,7 +473,7 @@
   font-weight: 550;
 }
 .meter {
-  height: 8px;
+  height: 6px;
   margin-bottom: 8px;
   overflow: hidden;
   border-radius: 8px;
@@ -492,9 +486,6 @@
   background: var(--accent);
   transform: translateX(calc(var(--done) - 100%));
   transition: transform 240ms var(--ease-out);
-}
-.meter.full i {
-  background: var(--ok);
 }
 .inline-form {
   display: flex;
@@ -512,15 +503,15 @@
   margin-top: 14px;
   padding: 9px 16px 10px;
   border-radius: 14px;
-  background: var(--ok-soft);
-  color: var(--ok);
+  background: var(--accent-soft);
+  color: var(--accent);
   font-size: 17px;
   font-weight: 650;
   line-height: 1.15;
 }
 .stamp.no {
-  background: var(--bad-soft);
-  color: var(--bad);
+  background: var(--soft);
+  color: var(--muted);
 }
 
 /* --- дедлайны --- */
@@ -548,7 +539,7 @@
   padding: 4px 0;
   font-weight: 650;
 }
-/* Отметки на линии: ромбы, как в орнаменте */
+/* Отметки на линии */
 .now::before,
 .stop::before {
   content: '';
@@ -558,9 +549,8 @@
   width: 14px;
   height: 14px;
   border: 3px solid var(--ink);
-  border-radius: 4px;
+  border-radius: 50%;
   background: var(--ink);
-  rotate: 45deg;
   translate: 0 -50%;
 }
 .stop {
@@ -572,18 +562,17 @@
   padding: 10px 20px 10px 10px;
   border-radius: 22px;
   background: var(--card);
-  box-shadow: var(--lift);
 }
 .stop::before {
   border-color: var(--edge);
   background: var(--bg);
 }
 .stop.hot {
-  color: var(--ink); /* красными остаются отметка и число дней, а не название */
+  color: var(--ink); /* терракотовым остаётся только число дней */
 }
+/* Срок близко: отметка закрашена */
 .stop.hot::before {
-  border-color: var(--hot);
-  background: var(--hot);
+  background: var(--edge);
 }
 .thumb-flag {
   display: grid;
@@ -607,11 +596,6 @@
 .stop .date {
   color: var(--muted);
   font-size: 15px;
-}
-.stop .left {
-  flex: none;
-  color: var(--muted);
-  font-weight: 600;
 }
 
 /* --- баллы --- */
@@ -810,12 +794,12 @@
   .head.uni {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: 28px;
-    padding-block: 26px 30px;
+    padding-block: 26px 8px;
   }
   /* Название обтекает звёздочку: длинным словам нужна вся ширина */
   .head.uni h1 {
     padding-right: 0;
-    font-size: 34px;
+    font-size: 31px;
   }
   .head h1.long {
     font-size: 27px;
@@ -874,13 +858,13 @@
   }
   .head.uni {
     gap: 16px;
-    padding: 6px var(--gutter) 24px;
+    padding: 6px var(--gutter) 4px;
   }
   .head.uni .cover {
     aspect-ratio: 16 / 10;
   }
   .head.uni h1 {
-    font-size: clamp(25px, 8.2vw, 33px);
+    font-size: clamp(24px, 7.4vw, 29px);
   }
   .head h1.long {
     font-size: 23px;

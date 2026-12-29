@@ -22,6 +22,10 @@ export interface Case {
   grant?: Grant
 }
 
+/** Рассказал ли человек о себе хоть что-то: баллы, бюджет, экзамены или достижения. */
+export const isKnown = ({ me, form }: Me) =>
+  [me.sat, me.ielts, me.unt, me.gpa, me.budget].some((score) => score !== null) || me.achievements.length > 0 || !!form.exams.trim()
+
 /** Всё, что человек рассказал о себе. */
 export const useMe = (): Me => ({ me: useStore(profile), form: useStore(form), essays: useStore(essays) })
 
@@ -165,6 +169,27 @@ export interface Task {
   need?: number // какой балл нужен
   due: string | null
   apps: Case[]
+}
+
+/** Дела к одному дню: «К 6 января». */
+export interface Stage {
+  date: string | null
+  expected: boolean // дата по прошлому году, новую ещё не объявили
+  tasks: Task[]
+}
+
+/** План по срокам заявок. Дело, общее для нескольких заявок, стоит у самой ранней. */
+export function byDeadline(tasks: Task[], today = new Date()): Stage[] {
+  const stages = new Map<string, Stage>()
+  for (const task of tasks) {
+    const dated = task.apps.map((one) => ({ date: deadlineOf(one, today), expected: !!one.grant && grantTiming(one.grant, today).state === 'expected' }))
+    const date = dated.map((one) => one.date).filter((day) => day !== null).sort()[0] ?? null
+    const stage = stages.get(date ?? '') ?? { date, expected: true, tasks: [] }
+    stage.tasks.push(task)
+    if (dated.some((one) => one.date === date && !one.expected)) stage.expected = false
+    stages.set(date ?? '', stage)
+  }
+  return [...stages.values()].sort((a, b) => (a.date ?? '9999').localeCompare(b.date ?? '9999'))
 }
 
 /** Длинный план сначала короткий. Одно-два дела не прячем: кнопка «Показать все» займёт столько же места. */

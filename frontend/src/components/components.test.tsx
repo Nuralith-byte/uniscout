@@ -1,12 +1,13 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { MemoryRouter } from 'react-router'
+import { MemoryRouter, Route, Routes } from 'react-router'
 import { beforeAll, expect, test } from 'vitest'
 import type { UniversityCard as Uni } from '../api/client'
 import { language } from '../i18n'
 import { EMPTY_FORM, form } from '../lib/form'
 import { isoDate, shiftDate } from '../lib/format'
 import { profile } from '../lib/profile'
+import Letters from '../pages/Letters'
 import Profile from '../pages/Profile'
 import About from './About'
 import { Count, SourceLinks } from './controls'
@@ -110,4 +111,22 @@ test('экзамены из анкеты стоят в «О тебе» чере�
 test('пока число не пришло, на кнопке занято место под две цифры', () => {
   expect(renderToStaticMarkup(<Count value={undefined} />)).toBe('<span>\u2007\u2007</span>')
   expect(renderToStaticMarkup(<Count value={0} />)).toBe('<span>0</span>')
+})
+
+test('раздел «Письма» открывается и у того, кто ещё ничего не добавил: сразу первый вопрос, а не бесконечная загрузка', () => {
+  const page = (path: string) =>
+    renderToStaticMarkup(
+      <QueryClientProvider client={new QueryClient()}>
+        <MemoryRouter initialEntries={[path]}>
+          <Routes>
+            <Route path="/letters" element={<Letters />} />
+            <Route path="/letters/:tab" element={<Letters />} />
+          </Routes>
+        </MemoryRouter>
+      </QueryClientProvider>,
+    )
+  expect(page('/letters')).toContain('Что ты хочешь изучать и зачем?')
+  expect(page('/letters')).not.toContain('aria-busy')
+  expect(page('/letters/interview')).toContain('Tell us about yourself.')
+  expect(page('/letters/no-such-tab')).toContain('Такой страницы нет')
 })

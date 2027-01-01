@@ -1,374 +1,359 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-29T17:15:15Z",
+  "generatedAt": "2026-12-30T14:40:11Z",
   "title": "Design System: UniScout",
   "extensions": {
     "colorMeta": {
-      "paper": {
+      "ground": {
         "role": "neutral",
-        "displayName": "Бумага",
-        "canonical": "oklch(97.1% 0.010 87)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#282623",
-          "#474540",
-          "#686660",
-          "#8c8983",
-          "#b0aea8",
-          "#d2d1cd",
-          "#efeeec"
-        ]
-      },
-      "menu": {
-        "role": "neutral",
-        "displayName": "Меню",
-        "canonical": "oklch(94.1% 0.016 86)",
-        "tonalRamp": [
-          "#0c0b08",
-          "#292620",
-          "#48453d",
-          "#6a665c",
-          "#8d897f",
-          "#b2aea5",
-          "#d3d1cb",
-          "#f0eeeb"
-        ]
-      },
-      "card": {
-        "role": "neutral",
-        "displayName": "Карточка",
-        "canonical": "oklch(99.7% 0.004 91)",
+        "displayName": "Фон",
+        "canonical": "oklch(94.6% 0.006 129)",
         "tonalRamp": [
           "#0b0b0a",
-          "#272625",
-          "#464543",
-          "#676663",
-          "#8a8986",
-          "#afaeab",
-          "#d1d1cf",
-          "#efeeed"
+          "#262725",
+          "#444643",
+          "#656763",
+          "#888a86",
+          "#adaeab",
+          "#d0d1cf",
+          "#eeefed"
         ]
       },
-      "sand": {
+      "panel": {
         "role": "neutral",
-        "displayName": "Песок",
-        "canonical": "oklch(92.3% 0.017 85)",
+        "displayName": "Панель",
+        "canonical": "oklch(100.0% 0.000 90)",
         "tonalRamp": [
-          "#0d0b08",
-          "#292620",
-          "#49443c",
-          "#6b655b",
-          "#8e897e",
-          "#b2ada4",
-          "#d4d1ca",
-          "#f0eeeb"
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "quiet": {
+        "role": "neutral",
+        "displayName": "Тихий",
+        "canonical": "oklch(95.8% 0.007 124)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262724",
+          "#444642",
+          "#656762",
+          "#888a85",
+          "#adafab",
+          "#d0d1cf",
+          "#eeefed"
         ]
       },
       "ink": {
-        "role": "neutral",
+        "role": "primary",
         "displayName": "Чернила",
-        "canonical": "oklch(26.4% 0.022 52)",
+        "canonical": "oklch(22.8% 0.008 118)",
         "tonalRamp": [
-          "#0f0a07",
-          "#2d2420",
-          "#4e423b",
-          "#71635b",
-          "#95867d",
-          "#b8aba3",
-          "#d8cfca",
-          "#f2edeb"
+          "#0b0b0a",
+          "#262724",
+          "#444641",
+          "#656762",
+          "#888a85",
+          "#adaeaa",
+          "#d0d1ce",
+          "#eeefed"
         ]
       },
       "ink-muted": {
         "role": "neutral",
         "displayName": "Чернила для пояснений",
-        "canonical": "oklch(47.7% 0.022 57)",
+        "canonical": "oklch(47.0% 0.013 124)",
         "tonalRamp": [
-          "#0e0a07",
-          "#2d251f",
-          "#4e433b",
-          "#70635a",
-          "#94867c",
-          "#b8aba3",
-          "#d7cfc9",
-          "#f2edea"
+          "#0b0c09",
+          "#252722",
+          "#44463f",
+          "#64675f",
+          "#878b82",
+          "#acafa8",
+          "#d0d2cd",
+          "#eeefec"
         ]
       },
       "hairline": {
         "role": "neutral",
         "displayName": "Линия",
-        "canonical": "oklch(90.0% 0.019 83)",
+        "canonical": "oklch(91.1% 0.011 123)",
         "tonalRamp": [
-          "#0d0b07",
-          "#2a261f",
-          "#4a443b",
-          "#6b655a",
-          "#8f887c",
-          "#b3ada3",
-          "#d4d0c9",
-          "#f0eeea"
+          "#0b0c09",
+          "#262723",
+          "#444640",
+          "#656760",
+          "#888a83",
+          "#adafa8",
+          "#d0d2cd",
+          "#eeefec"
         ]
       },
       "field-edge": {
         "role": "neutral",
         "displayName": "Край поля",
-        "canonical": "oklch(62.1% 0.025 67)",
+        "canonical": "oklch(62.4% 0.014 126)",
         "tonalRamp": [
-          "#0e0a07",
-          "#2c251d",
-          "#4d4338",
-          "#706457",
-          "#94877a",
-          "#b7aca0",
-          "#d7cfc8",
-          "#f2eeea"
+          "#0a0c09",
+          "#252722",
+          "#43463f",
+          "#64685f",
+          "#878b82",
+          "#acafa7",
+          "#cfd2cd",
+          "#eeefec"
         ]
       },
-      "coffee": {
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "Текст на чернилах",
+        "canonical": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#262626",
+          "#454545",
+          "#666666",
+          "#898989",
+          "#aeaeae",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "lime": {
         "role": "primary",
-        "displayName": "Кофе",
-        "canonical": "oklch(28.1% 0.024 53)",
+        "displayName": "Лайм",
+        "canonical": "oklch(89.8% 0.205 123)",
         "tonalRamp": [
-          "#0f0a07",
-          "#2d241f",
-          "#4f423a",
-          "#726359",
-          "#96857c",
-          "#b9aba2",
-          "#d8cfc9",
-          "#f2edea"
+          "#080e00",
+          "#202b00",
+          "#3c4d01",
+          "#597101",
+          "#799717",
+          "#9abf21",
+          "#c3dd89",
+          "#e7f5cb"
         ]
       },
-      "on-coffee": {
-        "role": "neutral",
-        "displayName": "Текст на кофе",
-        "canonical": "oklch(97.7% 0.011 85)",
-        "tonalRamp": [
-          "#0c0b09",
-          "#282622",
-          "#48453f",
-          "#69665f",
-          "#8c8982",
-          "#b1aea7",
-          "#d3d1cc",
-          "#efeeec"
-        ]
-      },
-      "sage": {
+      "lilac": {
         "role": "secondary",
-        "displayName": "Шалфей",
-        "canonical": "oklch(46.9% 0.053 148)",
+        "displayName": "Сиреневый",
+        "canonical": "oklch(87.3% 0.073 300)",
         "tonalRamp": [
-          "#050e06",
-          "#192b1c",
-          "#334c37",
-          "#516f55",
-          "#749278",
-          "#9bb69e",
-          "#c5d7c7",
-          "#e8f1e9"
+          "#0d0817",
+          "#2a203c",
+          "#4a3d63",
+          "#6c5c8a",
+          "#907faf",
+          "#b4a6d0",
+          "#d5cce8",
+          "#f0ecfb"
         ]
       },
-      "sage-soft": {
+      "moss": {
         "role": "secondary",
-        "displayName": "Шалфей, фон",
-        "canonical": "oklch(92.8% 0.024 133)",
+        "displayName": "Мох",
+        "canonical": "oklch(44.8% 0.111 130)",
         "tonalRamp": [
-          "#090c08",
-          "#232820",
-          "#40483c",
-          "#61695b",
-          "#838d7e",
-          "#a9b1a4",
-          "#ced3ca",
-          "#edefeb"
+          "#050f00",
+          "#1b2d00",
+          "#334f06",
+          "#517226",
+          "#73964a",
+          "#9bba7a",
+          "#c4daaf",
+          "#e8f3dd"
         ]
       },
-      "terracotta": {
+      "ember": {
         "role": "tertiary",
-        "displayName": "Терракота",
-        "canonical": "oklch(49.1% 0.142 37)",
+        "displayName": "Уголь",
+        "canonical": "oklch(53.1% 0.178 33)",
         "tonalRamp": [
-          "#1e0100",
-          "#490f00",
-          "#7a2202",
-          "#a74121",
-          "#d06646",
-          "#ef9176",
-          "#fcc1b0",
-          "#fee9e3"
+          "#200000",
+          "#4b0b01",
+          "#7e1c06",
+          "#b62c0d",
+          "#e05639",
+          "#ff866d",
+          "#ffbfb1",
+          "#fee9e4"
         ]
       },
-      "terracotta-soft": {
+      "ember-soft": {
         "role": "tertiary",
-        "displayName": "Терракота, фон",
-        "canonical": "oklch(93.1% 0.024 51)",
+        "displayName": "Уголь, фон",
+        "canonical": "oklch(94.1% 0.031 38)",
         "tonalRamp": [
-          "#0f0a07",
-          "#2d241f",
-          "#4f423b",
-          "#72625a",
-          "#96857c",
-          "#b9aba3",
-          "#d8cfc9",
-          "#f2edea"
+          "#100907",
+          "#30231f",
+          "#53403a",
+          "#76605a",
+          "#9b837c",
+          "#bea9a2",
+          "#dccdc9",
+          "#f4edea"
         ]
       },
-      "paper-night": {
+      "map-sea": {
         "role": "neutral",
-        "displayName": "Бумага ночью",
-        "canonical": "oklch(21.3% 0.009 59)",
+        "displayName": "Море на карте",
+        "canonical": "oklch(90.8% 0.011 123)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#292624",
-          "#484441",
-          "#6a6561",
-          "#8d8884",
-          "#b2ada9",
-          "#d3d0ce",
-          "#f0eeed"
+          "#0b0c09",
+          "#262723",
+          "#444640",
+          "#656760",
+          "#888a83",
+          "#adafa8",
+          "#d0d2cd",
+          "#eeefec"
+        ]
+      },
+      "map-land": {
+        "role": "neutral",
+        "displayName": "Суша на карте",
+        "canonical": "oklch(85.2% 0.014 125)",
+        "tonalRamp": [
+          "#0a0c09",
+          "#252722",
+          "#43463f",
+          "#64685f",
+          "#878b81",
+          "#acafa7",
+          "#d0d2cc",
+          "#eeefec"
+        ]
+      },
+      "ground-night": {
+        "role": "neutral",
+        "displayName": "Фон ночью",
+        "canonical": "oklch(18.5% 0.004 129)",
+        "tonalRamp": [
+          "#0b0b0a",
+          "#262725",
+          "#444543",
+          "#656664",
+          "#888a87",
+          "#adaeac",
+          "#d0d1d0",
+          "#eeeeee"
         ]
       },
       "menu-night": {
         "role": "neutral",
         "displayName": "Меню ночью",
-        "canonical": "oklch(18.9% 0.008 67)",
+        "canonical": "oklch(22.7% 0.008 129)",
         "tonalRamp": [
-          "#0c0b0a",
-          "#282624",
-          "#484441",
-          "#696561",
-          "#8c8884",
-          "#b1adaa",
-          "#d3d0ce",
-          "#efeeed"
+          "#0b0b0a",
+          "#252724",
+          "#444642",
+          "#656762",
+          "#878a85",
+          "#acafaa",
+          "#d0d1ce",
+          "#eeefed"
         ]
       },
-      "card-night": {
+      "panel-night": {
         "role": "neutral",
-        "displayName": "Карточка ночью",
-        "canonical": "oklch(25.6% 0.011 61)",
+        "displayName": "Панель ночью",
+        "canonical": "oklch(24.0% 0.008 129)",
         "tonalRamp": [
-          "#0d0b09",
-          "#292623",
-          "#494440",
-          "#6b6560",
-          "#8e8883",
-          "#b2ada8",
-          "#d4d0cd",
-          "#f0eeec"
+          "#0b0b0a",
+          "#262724",
+          "#444642",
+          "#656762",
+          "#888a85",
+          "#acafaa",
+          "#d0d1ce",
+          "#eeefed"
         ]
       },
-      "sand-night": {
+      "quiet-night": {
         "role": "neutral",
-        "displayName": "Песок ночью",
-        "canonical": "oklch(30.7% 0.015 63)",
+        "displayName": "Тихий ночью",
+        "canonical": "oklch(29.6% 0.011 129)",
         "tonalRamp": [
-          "#0d0b08",
-          "#2a2521",
-          "#4a443e",
-          "#6c645e",
-          "#908780",
-          "#b4aca6",
-          "#d5d0cc",
-          "#f0eeec"
+          "#0a0c09",
+          "#252723",
+          "#434640",
+          "#646761",
+          "#878b83",
+          "#acafa9",
+          "#d0d2cd",
+          "#eeefed"
         ]
       },
       "ink-night": {
-        "role": "neutral",
+        "role": "primary",
         "displayName": "Чернила ночью",
-        "canonical": "oklch(94.3% 0.017 79)",
+        "canonical": "oklch(96.5% 0.008 114)",
         "tonalRamp": [
-          "#0d0b08",
-          "#292620",
-          "#49443c",
-          "#6b655c",
-          "#8f887e",
-          "#b3ada4",
-          "#d4d0ca",
-          "#f0eeeb"
+          "#0b0b0a",
+          "#262724",
+          "#454541",
+          "#666761",
+          "#898a84",
+          "#aeaeaa",
+          "#d1d1ce",
+          "#eeefed"
         ]
       },
       "ink-muted-night": {
         "role": "neutral",
         "displayName": "Пояснения ночью",
-        "canonical": "oklch(74.8% 0.025 70)",
+        "canonical": "oklch(74.7% 0.019 121)",
         "tonalRamp": [
-          "#0e0a06",
-          "#2c251d",
-          "#4d4338",
-          "#706457",
-          "#938779",
-          "#b7aca0",
-          "#d7d0c8",
-          "#f2eeea"
+          "#0b0c08",
+          "#252720",
+          "#44473d",
+          "#64685c",
+          "#878b7f",
+          "#acb0a5",
+          "#d0d2cb",
+          "#eeefeb"
         ]
       },
-      "coffee-night": {
-        "role": "primary",
-        "displayName": "Кнопка ночью",
-        "canonical": "oklch(92.5% 0.024 80)",
-        "tonalRamp": [
-          "#0e0b06",
-          "#2b261d",
-          "#4b4438",
-          "#6d6557",
-          "#918879",
-          "#b5ada0",
-          "#d6d0c8",
-          "#f1eeea"
-        ]
-      },
-      "sage-night": {
+      "lilac-night": {
         "role": "secondary",
-        "displayName": "Шалфей ночью",
-        "canonical": "oklch(78.2% 0.059 142)",
+        "displayName": "Сиреневый ночью",
+        "canonical": "oklch(81.8% 0.098 298)",
         "tonalRamp": [
-          "#050e04",
-          "#1a2c18",
-          "#344c32",
-          "#536f4f",
-          "#759371",
-          "#9cb799",
-          "#c5d7c3",
-          "#e8f1e7"
+          "#0e061b",
+          "#2b1e43",
+          "#4b396e",
+          "#6d5997",
+          "#907cbd",
+          "#b4a3dc",
+          "#d5caf0",
+          "#f0ebff"
         ]
       },
-      "sage-soft-night": {
-        "role": "secondary",
-        "displayName": "Шалфей ночью, фон",
-        "canonical": "oklch(34.2% 0.031 147)",
-        "tonalRamp": [
-          "#070d08",
-          "#202920",
-          "#3b493c",
-          "#5b6b5c",
-          "#7d8f7e",
-          "#a4b3a4",
-          "#cad4cb",
-          "#ebf0eb"
-        ]
-      },
-      "terracotta-night": {
+      "ember-night": {
         "role": "tertiary",
-        "displayName": "Терракота ночью",
-        "canonical": "oklch(78.2% 0.102 42)",
+        "displayName": "Уголь ночью",
+        "canonical": "oklch(79.4% 0.121 35)",
         "tonalRamp": [
-          "#1a0400",
-          "#421806",
-          "#6d3119",
-          "#965034",
-          "#bd7357",
-          "#de9c83",
-          "#f2c6b5",
-          "#ffe9e1"
+          "#1d0200",
+          "#471205",
+          "#742a17",
+          "#9f4832",
+          "#c76c55",
+          "#e79681",
+          "#f9c2b4",
+          "#fee9e4"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Название страницы",
-        "purpose": "Одно на страницу. Ось FLAR включена."
+        "purpose": "Одно на страницу. Плотный, вес 650."
       },
       "headline": {
         "displayName": "Раздел",
@@ -394,12 +379,12 @@
     "shadows": [
       {
         "name": "lift",
-        "value": "0 0 0 1px #e4ddd0, 0 16px 36px -14px rgb(46 34 27 / 0.28)",
-        "purpose": "Только то, что лежит поверх карты."
+        "value": "0 0 0 1px #e0e3db, 0 18px 40px -16px rgb(28 29 25 / 0.3)",
+        "purpose": "Только то, что лежит поверх карты и фото."
       },
       {
         "name": "lift-night",
-        "value": "0 0 0 1px #3b342d, 0 16px 36px -14px rgb(0 0 0 / 0.7)",
+        "value": "0 0 0 1px #31342d, 0 18px 40px -16px rgb(0 0 0 / 0.7)",
         "purpose": "То же в тёмной теме."
       }
     ],
@@ -447,7 +432,7 @@
       "refersTo": "button-primary",
       "description": "Одно главное действие на блок.",
       "html": "<button class=\"ds-btn\">Добавить в заявки</button>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 20px; border: 0; border-radius: 18px; font: 600 15.5px/1.25 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease; background: var(--button, #33261e); color: var(--on-button, #fbf7ef); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid var(--accent, #46634a); outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-btn:hover { background: color-mix(in srgb, var(--button, #33261e) 88%, var(--accent, #46634a)); } } @media (prefers-reduced-motion: reduce) { .ds-btn:active { transform: none; } }"
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 20px; border: 0; border-radius: 18px; font: 600 15.5px/1.25 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease; background: var(--button, #1c1d19); color: var(--on-button, #ffffff); } .ds-btn:active { transform: scale(0.97); } .ds-btn:focus-visible { outline: 3px solid var(--accent, #40600f); outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-btn:hover { background: color-mix(in srgb, var(--button, #1c1d19) 88%, var(--accent, #40600f)); } } @media (prefers-reduced-motion: reduce) { .ds-btn:active { transform: none; } }"
     },
     {
       "name": "Тихая кнопка",
@@ -455,7 +440,7 @@
       "refersTo": "button-quiet",
       "description": "Второе действие рядом с главным.",
       "html": "<button class=\"ds-btn-quiet\">Показать на карте</button>",
-      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 20px; border: 0; border-radius: 18px; font: 600 15.5px/1.25 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease; background: var(--soft, #ebe5d9); color: var(--ink, #2e221b); } .ds-btn-quiet:active { transform: scale(0.97); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--accent, #46634a); outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-btn-quiet:hover { background: color-mix(in srgb, var(--soft, #ebe5d9) 90%, var(--ink, #2e221b)); } } @media (prefers-reduced-motion: reduce) { .ds-btn-quiet:active { transform: none; } }"
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 8px 20px; border: 0; border-radius: 18px; font: 600 15.5px/1.25 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease; background: var(--soft, #f0f2ed); color: var(--ink, #1c1d19); } .ds-btn-quiet:active { transform: scale(0.97); } .ds-btn-quiet:focus-visible { outline: 3px solid var(--accent, #40600f); outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-btn-quiet:hover { background: color-mix(in srgb, var(--soft, #f0f2ed) 90%, var(--ink, #1c1d19)); } } @media (prefers-reduced-motion: reduce) { .ds-btn-quiet:active { transform: none; } }"
     },
     {
       "name": "Фильтр",
@@ -463,7 +448,7 @@
       "refersTo": "chip",
       "description": "Быстрый отбор над списком, справа число найденных.",
       "html": "<div class=\"ds-chips\"><button class=\"ds-chip\" aria-pressed=\"true\">Все <span>10</span></button><button class=\"ds-chip\" aria-pressed=\"false\">Полный грант <span>5</span></button></div>",
-      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 7px 17px; border: 0; border-radius: 21px; background: var(--card, #fffefb); box-shadow: inset 0 0 0 1px var(--line, #e4ddd0); color: var(--ink, #2e221b); font-size: 15.5px; font-weight: 550; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease; } .ds-chip span { opacity: 0.75; } .ds-chip[aria-pressed='true'] { background: var(--button, #33261e); color: var(--on-button, #fbf7ef); } .ds-chip:active { transform: scale(0.97); } .ds-chip:focus-visible { outline: 3px solid var(--accent, #46634a); outline-offset: 2px; }"
+      "css": ".ds-chips { display: flex; gap: 8px; } .ds-chip { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; display: inline-flex; align-items: center; gap: 7px; min-height: 42px; padding: 7px 17px; border: 0; border-radius: 21px; background: var(--card, #ffffff); box-shadow: inset 0 0 0 1px var(--line, #e0e3db); color: var(--ink, #1c1d19); font-size: 15.5px; font-weight: 550; cursor: pointer; transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease; } .ds-chip span { opacity: 0.75; } .ds-chip[aria-pressed='true'] { background: var(--button, #1c1d19); color: var(--on-button, #ffffff); } .ds-chip:active { transform: scale(0.97); } .ds-chip:focus-visible { outline: 3px solid var(--accent, #40600f); outline-offset: 2px; }"
     },
     {
       "name": "Поле поиска",
@@ -471,30 +456,30 @@
       "refersTo": "field",
       "description": "Поле ввода. Шрифт не мельче 16 px, иначе iPhone увеличит страницу.",
       "html": "<label class=\"ds-field\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.9-3.9\"/></svg><input type=\"search\" placeholder=\"Вуз или город\" aria-label=\"Поиск вуза или города\"></label>",
-      "css": ".ds-field { position: relative; display: block; max-width: 420px; color: var(--muted, #675a51); } .ds-field svg { position: absolute; top: 15px; left: 17px; } .ds-field input { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; width: 100%; height: 50px; padding: 0 16px 0 48px; border: 1px solid var(--edge, #918477); border-radius: 20px; background: var(--card, #fffefb); color: var(--ink, #2e221b); font-size: 16px; box-sizing: border-box; } .ds-field input::placeholder { color: var(--muted, #675a51); opacity: 1; } .ds-field input:focus-visible { outline: 3px solid var(--accent, #46634a); outline-offset: 2px; }"
+      "css": ".ds-field { position: relative; display: block; max-width: 420px; color: var(--muted, #595c54); } .ds-field svg { position: absolute; top: 15px; left: 17px; } .ds-field input { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; width: 100%; height: 50px; padding: 0 16px 0 48px; border: 1px solid var(--edge, #858980); border-radius: 20px; background: var(--card, #ffffff); color: var(--ink, #1c1d19); font-size: 16px; box-sizing: border-box; } .ds-field input::placeholder { color: var(--muted, #595c54); opacity: 1; } .ds-field input:focus-visible { outline: 3px solid var(--accent, #40600f); outline-offset: 2px; }"
     },
     {
       "name": "Язык в одно нажатие",
       "kind": "nav",
       "description": "Три языка видны всегда, выбранный тёмный.",
       "html": "<div class=\"ds-lang\" role=\"group\" aria-label=\"Язык\"><button aria-pressed=\"false\">Қаз</button><button aria-pressed=\"true\">Рус</button><button aria-pressed=\"false\">Eng</button></div>",
-      "css": ".ds-lang { display: inline-flex; padding: 4px; border-radius: 19px; background: var(--soft, #ebe5d9); } .ds-lang button { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; min-height: 36px; padding: 4px 12px; border: 0; border-radius: 15px; background: none; color: var(--muted, #675a51); font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; } .ds-lang button[aria-pressed='true'] { background: var(--button, #33261e); color: var(--on-button, #fbf7ef); } .ds-lang button:focus-visible { outline: 3px solid var(--accent, #46634a); outline-offset: 2px; }"
+      "css": ".ds-lang { display: inline-flex; padding: 4px; border-radius: 19px; background: var(--soft, #f0f2ed); } .ds-lang button { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; min-height: 36px; padding: 4px 12px; border: 0; border-radius: 15px; background: none; color: var(--muted, #595c54); font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; } .ds-lang button[aria-pressed='true'] { background: var(--button, #1c1d19); color: var(--on-button, #ffffff); } .ds-lang button:focus-visible { outline: 3px solid var(--accent, #40600f); outline-offset: 2px; }"
     },
     {
       "name": "Строка меню",
       "kind": "nav",
       "refersTo": "nav-current",
-      "description": "Раздел сайта. Текущий стоит на белом, жирным.",
+      "description": "Раздел сайта. Текущий стоит на лайме.",
       "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Каталог</a><a href=\"#\">Гранты</a></nav>",
-      "css": ".ds-nav { width: 212px; padding: 14px; background: var(--side, #f0ebe0); } .ds-nav a { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; display: flex; align-items: center; min-height: 44px; padding: 9px 13px; border-radius: 18px; color: var(--ink, #2e221b); font-size: 16px; font-weight: 550; line-height: 1.2; text-decoration: none; box-sizing: border-box; } .ds-nav a[aria-current] { background: var(--card, #fffefb); font-weight: 700; } .ds-nav a:focus-visible { outline: 3px solid var(--accent, #46634a); outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-nav a:not([aria-current]):hover { background: var(--soft, #ebe5d9); } }"
+      "css": ".ds-nav { width: 212px; padding: 14px; background: var(--side, #ffffff); } .ds-nav a { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; display: flex; align-items: center; min-height: 44px; padding: 9px 13px; border-radius: 18px; color: var(--ink, #1c1d19); font-size: 16px; font-weight: 550; line-height: 1.2; text-decoration: none; box-sizing: border-box; } .ds-nav a[aria-current] { background: var(--lime, #c5f235); color: var(--on-lime, #1c1d19); font-weight: 700; } .ds-nav a:focus-visible { outline: 3px solid var(--accent, #40600f); outline-offset: 2px; } @media (hover: hover) and (pointer: fine) { .ds-nav a:not([aria-current]):hover { background: var(--soft, #f0f2ed); } }"
     },
     {
       "name": "Уровень гранта",
       "kind": "chip",
       "refersTo": "grant-full",
-      "description": "Плашка только у полного гранта, остальное словами.",
+      "description": "Лайм: платят всё. Сиреневый: платят за учёбу.",
       "html": "<div class=\"ds-levels\"><span class=\"ds-full\">Полный грант</span><span class=\"ds-tuition\">Учёба бесплатно</span><span class=\"ds-partial\">Скидка</span></div>",
-      "css": ".ds-levels { display: flex; gap: 8px; } .ds-levels span { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; padding: 3px 12px 4px; border-radius: 20px; font-size: 14.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; } .ds-full { background: var(--accent-soft, #e1ebdb); color: var(--accent, #46634a); } .ds-tuition { color: var(--accent, #46634a); } .ds-partial { color: var(--muted, #675a51); }"
+      "css": ".ds-levels { display: flex; gap: 8px; } .ds-levels span { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; padding: 3px 12px 4px; border-radius: 20px; font-size: 14.5px; font-weight: 600; line-height: 1.4; white-space: nowrap; } .ds-full { background: var(--lime, #c5f235); color: var(--on-lime, #1c1d19); } .ds-tuition { background: var(--lilac, #dccbff); color: var(--on-lime, #1c1d19); } .ds-partial { background: var(--soft, #f0f2ed); color: var(--ink, #1c1d19); }"
     },
     {
       "name": "Карточка вуза",
@@ -502,40 +487,34 @@
       "refersTo": "card",
       "description": "Фото и четыре факта: грант, цена, баллы, срок. Внутренний угол равен внешнему минус отступ.",
       "html": "<article class=\"ds-card\"><div class=\"ds-photo\" aria-hidden=\"true\"></div><div class=\"ds-text\"><h3>Университет Торонто</h3><p>Торонто, Канада</p><dl><div><dt>Грант</dt><dd>Полный грант</dd></div><div><dt>Год учёбы</dt><dd>$45 056</dd></div><div><dt>Нужные баллы</dt><dd>IELTS 6.5+</dd></div><div><dt>Подать до</dt><dd>15 января<small class=\"ds-hot\">осталось 17 дней</small></dd></div></dl></div></article>",
-      "css": ".ds-card { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; display: grid; grid-template-columns: 170px 1fr; max-width: 540px; padding: 9px; border-radius: 28px; background: var(--card, #fffefb); color: var(--ink, #2e221b); } .ds-photo { min-height: 206px; border-radius: 19px; background: var(--soft, #ebe5d9); } .ds-text { padding: 14px 11px 12px 18px; } .ds-card h3 { margin: 0; font-size: 18.5px; font-weight: 650; line-height: 1.25; } .ds-card p { margin: 5px 0 0; color: var(--muted, #675a51); font-size: 15px; } .ds-card dl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 13px 10px; margin: 14px 0 0; line-height: 1.3; } .ds-card dt { color: var(--muted, #675a51); font-size: 14.5px; } .ds-card dd { margin: 2px 0 0; font-size: 17px; font-weight: 650; } .ds-card .ds-hot { display: block; color: var(--hot, #a13b1b); font-size: 14.5px; font-weight: 600; }"
+      "css": ".ds-card { font-family: 'Commissioner Variable', 'Segoe UI', system-ui, sans-serif; display: grid; grid-template-columns: 170px 1fr; max-width: 540px; padding: 9px; border-radius: 28px; background: var(--card, #ffffff); color: var(--ink, #1c1d19); } .ds-photo { min-height: 206px; border-radius: 19px; background: var(--soft, #f0f2ed); } .ds-text { padding: 14px 11px 12px 18px; } .ds-card h3 { margin: 0; font-size: 18.5px; font-weight: 650; line-height: 1.25; } .ds-card p { margin: 5px 0 0; color: var(--muted, #595c54); font-size: 15px; } .ds-card dl { display: grid; grid-template-columns: 1.2fr 1fr; gap: 13px 10px; margin: 14px 0 0; line-height: 1.3; } .ds-card dt { color: var(--muted, #595c54); font-size: 14.5px; } .ds-card dd { margin: 2px 0 0; font-size: 17px; font-weight: 650; } .ds-card .ds-hot { display: block; color: var(--hot, #bd3417); font-size: 14.5px; font-weight: 600; }"
     }
   ],
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "1fa0964f893e2dfbc3f77cd6ade7de326de6d930161d9f2b47addbffddce3f11"
+    "digest": "fee3ddf5631150145e7d70cc4ba7b6c04bc2d0367abdadd85b9013feb289e2e2"
   },
   "narrative": {
-    "northStar": "Чистый лист и один маркер",
-    "overview": "Страница похожа на аккуратный конспект: светлая бумага, кофейный текст, и только важное отмечено маркером. Меню, шапка и карточки молчат, говорят фото вузов, цифры и сроки.\n\nЭто рабочий инструмент для абитуриента, которым пользуются месяцами, а не реклама. Серьёзность дают порядок, крупный ясный шрифт и воздух.\n\nПрежние виды отклонены: разноцветные «Города» («будто какой-то детский»), белые страницы с одним синим акцентом («однотонно и не запоминающиеся»), тёмно-коричневая рамка с орнаментом («орнамент лишний», «слишком перегруженный дизайн», 29.12.2026).",
+    "northStar": "Маршрут",
+    "overview": "Поступление устроено как дорога: есть дом, есть цель, часть пути пройдена. Сайт это и рисует. Заявка идёт по карте из Астаны к кампусу, сплошная линия позади, пунктир впереди, лаймовая точка показывает, где ты сейчас. Шаги письма соединены такой же линией.\n\nОпора: четыре примера, которые прислал пользователь 30.12.2026 (доставка с маршрутом на карте, Airportr, TrafficTrace, Horizon Homes). Общее у них: нейтральный фон, почти чёрный, один яркий цвет и данные рисунком, а не только текстом.\n\nПрежние виды отклонены: разноцветные «Города» («будто какой-то детский»), белые страницы с одним синим акцентом («однотонно и не запоминающиеся»), коричневая рамка с орнаментом («слишком перегруженный дизайн»), бежевый со спокойным зелёным (хотелось интереснее для абитуриентов).",
     "keyCharacteristics": [
-      "Светлая бумага, белые карточки, кофейный текст; светлая и тёмная тема.",
-      "Два цвета с постоянным смыслом: шалфей и терракота.",
-      "Узоров, рамок и теней у карточек нет.",
-      "Мягкие углы у всего: от карточки до галочки.",
-      "Фото вуза показывает главный корпус или главный вход.",
+      "Серо-зелёный фон, белые панели, почти чёрные кнопки, один яркий цвет: лайм.",
+      "Числа нарисованы: маршрут, кольцо, столбики, шкала балла. Рядом всегда те же числа словами.",
+      "Меню лежит отдельной панелью. Фото вуза занимает всю шапку, факты на стеклянной плашке.",
+      "Мягкие углы у всего.",
       "На карточке сразу четыре факта: грант, цена, баллы, срок.",
       "Язык меняется одним нажатием: Қаз, Рус, Eng видны всегда."
     ],
     "rules": [
       {
-        "name": "The Marker Rule",
-        "body": "Шалфеем и терракотой нельзя украшать. Если цвет ничего не сообщает, он не нужен.",
+        "name": "The Lime Is Paper Rule",
+        "body": "Лайм всегда фон, никогда не буквы на белом: их не прочитать. На белом лаймовая полоска лежит на тёмной дорожке (`--track`).",
         "section": "colors"
       },
       {
-        "name": "The One Block Rule",
-        "body": "Большой цветной блок на странице один: то, с чего человек начинает. Сейчас это главное дело у агента.",
-        "section": "colors"
-      },
-      {
-        "name": "The Pill Rule",
-        "body": "Плашка только у полного гранта. «Учёба бесплатно», «Скидка», «демо» и дни до срока пишутся просто словами.",
+        "name": "The Same Number Twice Rule",
+        "body": "Каждый рисунок повторён словами: «Хватает для 4 из 6». Программа чтения с экрана слышит слова, а не рисунок.",
         "section": "colors"
       },
       {
@@ -573,8 +552,9 @@
       "Do держать движение в 140–300 мс и отвечать сразу (`--ease-out`). При «уменьшить движение» остаются только цвет и прозрачность."
     ],
     "donts": [
-      "Don't возвращать орнамент, узоры и тёмную рамку вокруг страницы.",
-      "Don't добавлять новые цвета и цветные плашки: каждая отнимает внимание у главного.",
+      "Don't возвращать орнамент, узоры и бежево-коричневую гамму.",
+      "Don't писать лаймом по белому и добавлять третий яркий цвет.",
+      "Don't класть белый текст на фото без затемнения: проверяй на всех фотографиях вузов.",
       "Don't делать острые углы и жёсткие тени без размытия.",
       "Don't ставить надпись над названием страницы, кроме ссылки назад.",
       "Don't прятать язык в выпадающий список.",

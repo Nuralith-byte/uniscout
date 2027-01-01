@@ -40,7 +40,7 @@ export function Price({ uni }: { uni: Pick<Card, 'tuition_usd' | 'tuition_from' 
 }
 
 /** Главное о вузе четырьмя фактами: грант, цена, баллы и срок. */
-function KeyFacts({ uni }: { uni: Card }) {
+export function KeyFacts({ uni }: { uni: Card }) {
   const t = useT()
   const lang = useLang()
   const me = useStore(profile)

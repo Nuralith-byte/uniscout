@@ -10,7 +10,7 @@ import GrantRow from '../components/GrantRow'
 import Icon from '../components/Icon'
 import Page from '../components/Page'
 import { Loading, Problem, RowSkeletons, useTitle } from '../components/states'
-import { SOON } from '../components/UniversityCard'
+import { KeyFacts, SOON } from '../components/UniversityCard'
 import { local, useLang, useT } from '../i18n'
 import { sortGrants, upcomingFirst } from '../lib/deadlines'
 import { dayMonth, daysLeft, fullDate, integer, money } from '../lib/format'
@@ -200,6 +200,11 @@ export default function University() {
               </Link>
             )}
           </div>
+          {card && (
+            <div className="glass">
+              <KeyFacts uni={card} />
+            </div>
+          )}
         </>
       }
     >

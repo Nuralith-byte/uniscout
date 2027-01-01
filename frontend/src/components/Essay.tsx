@@ -1,10 +1,13 @@
 import { useId } from 'react'
+import { Link } from 'react-router'
 import type { UniversityCard } from '../api/client'
 import { useT } from '../i18n'
 import type { Case } from '../lib/agent'
 import { essayNotes, essayParts, essays, length, type EssayNote, type EssayPart } from '../lib/essay'
+import { letterKey } from '../lib/letter'
 import { useStore } from '../lib/store'
 import { SourceLinks } from './controls'
+import Icon from './Icon'
 
 /** Откуда взяты требования к эссе: у Common App темы на одной странице, а длина на другой. */
 const RULES: Record<string, string[]> = {
@@ -12,8 +15,8 @@ const RULES: Record<string, string[]> = {
   ucas: ['https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/how-to-write-your-personal-statement'],
 }
 
-/** Черновики: человек пишет сам, агент считает длину и показывает, что проверить. */
-export default function Essay({ one, unis }: { one: Case; unis: UniversityCard[] }) {
+/** Поля черновика: человек пишет сам, сайт считает длину и показывает, что проверить. */
+export function Drafts({ one, unis }: { one: Pick<Case, 'uni' | 'grant'>; unis: UniversityCard[] }) {
   const t = useT()
   const id = useId()
   const texts = useStore(essays)
@@ -21,7 +24,6 @@ export default function Essay({ one, unis }: { one: Case; unis: UniversityCard[]
   const notes = essayNotes(parts, texts, unis, one.uni)
   const system = one.uni?.application_system ?? 'direct'
   const isShared = system in RULES
-  const rule = t.agent.essayRules[system as keyof typeof t.agent.essayRules] ?? t.agent.essayRules.direct
   const total = parts.reduce((sum, part) => sum + length(texts[part.key] ?? '', part.unit), 0)
 
   const say = ({ id: note, values: [value] }: EssayNote, unit: EssayPart['unit']) => {
@@ -30,11 +32,7 @@ export default function Essay({ one, unis }: { one: Case; unis: UniversityCard[]
   }
 
   return (
-    <section className="block essay" id="essay">
-      <h2>{t.agent.essay}</h2>
-      <p className="note">
-        {rule} {t.agent.essayOwn}
-      </p>
+    <div className="essay">
       {parts.map(({ key, unit, min, max }, place) => {
         const text = texts[key] ?? ''
         const mine = notes.filter((note) => note.key === key)
@@ -71,6 +69,24 @@ export default function Essay({ one, unis }: { one: Case; unis: UniversityCard[]
           {RULES[system].length > 1 ? t.common.sources : t.common.source}: <SourceLinks urls={RULES[system]} />
         </p>
       )}
+    </div>
+  )
+}
+
+export default function Essay({ one, unis }: { one: Case; unis: UniversityCard[] }) {
+  const t = useT()
+  const rules: Record<string, string> = t.agent.essayRules
+  return (
+    <section className="block" id="essay">
+      <h2>{t.agent.essay}</h2>
+      <p className="note">
+        {rules[one.uni?.application_system ?? 'direct'] ?? rules.direct} {t.agent.essayOwn}
+      </p>
+      <Link to={`/letters?for=${letterKey(one)}`} className="btn quiet mb-4">
+        <Icon name="letter" size={18} />
+        {t.hub.letter}
+      </Link>
+      <Drafts one={one} unis={unis} />
     </section>
   )
 }

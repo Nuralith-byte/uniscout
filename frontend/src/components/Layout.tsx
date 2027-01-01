@@ -23,6 +23,7 @@ export const SEARCH: Section[] = [
 ]
 export const MINE: Section[] = [
   { to: '/agent', icon: 'agent', name: 'agent' },
+  { to: '/letters', icon: 'letter', name: 'letters' },
   { to: '/favorites', icon: 'star', name: 'favorites' },
   { to: '/applications', icon: 'send', name: 'applications' },
   { to: '/deadlines', icon: 'calendar', name: 'deadlines' },

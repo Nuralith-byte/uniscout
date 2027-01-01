@@ -10,12 +10,13 @@ interface Props {
   star?: ReactNode // звёздочка «в избранное» рядом с названием вуза
   place?: ReactNode // под названием: город вуза, кто платит грант
   under?: ReactNode // ниже всего: кнопки, ссылка, срок
-  photo?: ReactNode // у страницы вуза справа от названия фото
+  photo?: ReactNode // у страницы вуза фото под названием, на всю шапку
+  banner?: string // широкое фото над каталогом
   children?: ReactNode
 }
 
 /** Каждая страница: название, одна-две строки о ней и сразу работа. */
-export default function Page({ title, lead, back, star, place, under, photo, children }: Props) {
+export default function Page({ title, lead, back, star, place, under, photo, banner, children }: Props) {
   const text = (
     <>
       {back && (
@@ -33,7 +34,8 @@ export default function Page({ title, lead, back, star, place, under, photo, chi
   )
   return (
     <>
-      <header className={photo ? 'head uni' : 'head'}>
+      <header className={photo ? 'head uni' : banner ? 'head banner' : 'head'}>
+        {banner && <img src={banner} alt="" loading="lazy" />}
         {photo ? (
           <>
             {photo}

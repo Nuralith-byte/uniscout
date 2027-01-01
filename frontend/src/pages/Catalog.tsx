@@ -148,6 +148,7 @@ export default function Catalog() {
   return (
     <Page
       title={t.catalog.title}
+      banner="/photos/university-of-toronto.webp"
       lead={
         // Пока числа в пути, строки не видно, но место занято: шапка не изменит высоту
         <span className={counted ? undefined : 'invisible'}>
@@ -160,7 +161,7 @@ export default function Catalog() {
         </span>
       }
     >
-      <div className="tools">
+      <div className="tools joined">
         <Search value={q} onChange={(value) => change('q', value)} />
         <label className="field">
           <select value={country} aria-label={t.catalog.country} onChange={(event) => change('country', event.target.value)}>

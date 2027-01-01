@@ -29,48 +29,165 @@
   transition: opacity 200ms ease 150ms;
 }
 
-/* --- страница вуза: справа от названия фото --- */
+/* --- страница вуза: название и главные факты поверх фото --- */
 .head.uni {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
-  gap: 40px;
-  align-items: center;
-  padding: 32px var(--gutter) 10px;
+  --ink: #ffffff;
+  --muted: rgb(255 255 255 / 0.9);
+  --button: #ffffff;
+  --on-button: #1c1d19;
+  --accent: var(--lime);
+  --hot: #ffb5a1;
+  justify-content: flex-end;
+  min-height: 520px;
+  margin: 12px 12px 0;
+  padding: 26px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #1c1d19;
+  color: var(--ink);
 }
-.head.uni figure {
-  order: 1;
+.head.uni figure,
+.head.uni figure .cover {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
 }
-.head.uni .cover {
-  border-radius: var(--radius);
+/* Затемнение снизу и чуть-чуть сверху: белый текст читается и на светлом небе */
+.head.uni figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(16 17 14 / 0.62), transparent 110px),
+    linear-gradient(to top, rgb(16 17 14 / 0.94), rgb(16 17 14 / 0.84) 45%, rgb(16 17 14 / 0.56) 78%, rgb(16 17 14 / 0.3));
 }
 .head.uni figcaption {
-  margin-top: 9px;
-  color: var(--muted);
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 26px;
+  max-width: 60%;
   font-size: 14px;
 }
 .head.uni > div {
   position: relative;
+  width: 100%;
 }
-.head.uni h1 {
-  padding-right: 52px;
-  font-size: 38px;
-}
-/* Длинное официальное название вуза или гранта: мельче, чтобы шапка не заняла весь экран */
 .head h1.long {
   font-size: 30px;
   line-height: 1.12;
 }
+.head.uni h1 {
+  max-width: 20ch;
+  font-size: 52px;
+}
+.head.uni h1.long {
+  max-width: 30ch;
+  font-size: 38px;
+}
 .head.uni .star {
   position: absolute;
-  top: 2px;
-  right: -8px;
+  right: 0;
+  bottom: 100%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgb(28 29 25 / 0.55);
+  color: #ffffff;
+}
+.head.uni .star[aria-pressed='true'] {
+  color: var(--lime);
 }
 .head.uni .place {
-  margin: 12px 0 0;
+  margin: 10px 0 0;
   font-size: 16px;
 }
 .head.uni .actions {
-  margin-top: 22px;
+  margin-top: 18px;
+}
+.head.uni .btn.quiet {
+  background: rgb(255 255 255 / 0.18);
+  color: #ffffff;
+}
+.glass {
+  margin-top: 20px;
+  padding: 16px 22px 18px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 24px;
+  background: rgb(28 29 25 / 0.58);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+.glass .key-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 14px 24px;
+  margin: 0;
+  padding: 0;
+}
+.glass .level.partial {
+  background: rgb(255 255 255 / 0.18);
+}
+
+/* --- каталог: фото над поиском --- */
+.head.banner {
+  --ink: #ffffff;
+  justify-content: flex-end;
+  min-height: 268px;
+  margin: 12px 12px 0;
+  padding: 26px 26px 60px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #1c1d19;
+  color: #ffffff;
+}
+.head.banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.head.banner::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(16 17 14 / 0.84), rgb(16 17 14 / 0.6) 58%, rgb(16 17 14 / 0.12));
+}
+.head.banner > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+.head.banner h1 {
+  font-size: 54px;
+}
+/* Поиск, страна и порядок одной плашкой наполовину на фото */
+.head.banner + .sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -32px;
+  padding-top: 0;
+}
+.tools.joined {
+  gap: 0;
+  padding: 7px;
+  border: 1px solid var(--edge);
+  border-radius: 26px;
+  background: var(--card);
+}
+.tools.joined .input,
+.tools.joined select {
+  border-color: transparent;
+  background: none;
+}
+.tools.joined .field + .field::before {
+  content: '';
+  position: absolute;
+  inset: 11px auto 11px 0;
+  width: 1px;
+  background: var(--line);
 }
 .original {
   margin-top: 8px;
@@ -365,7 +482,7 @@
   }
 }
 .dialog::backdrop {
-  background: rgb(28 22 18 / 0.5);
+  background: rgb(18 19 17 / 0.5);
 }
 .dialog header {
   display: flex;
@@ -473,17 +590,18 @@
   font-weight: 550;
 }
 .meter {
-  height: 6px;
+  height: 10px;
   margin-bottom: 8px;
   overflow: hidden;
+  padding: 2px;
   border-radius: 8px;
-  background: var(--soft);
+  background: var(--track);
 }
 .meter i {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--accent);
+  background: var(--lime);
   transform: translateX(calc(var(--done) - 100%));
   transition: transform 240ms var(--ease-out);
 }
@@ -503,8 +621,8 @@
   margin-top: 14px;
   padding: 9px 16px 10px;
   border-radius: 14px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--lime);
+  color: var(--on-lime);
   font-size: 17px;
   font-weight: 650;
   line-height: 1.15;
@@ -792,23 +910,17 @@
     grid-column: 1 / -1;
   }
   .head.uni {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 28px;
-    padding-block: 26px 8px;
+    min-height: 460px;
   }
-  /* Название обтекает звёздочку: длинным словам нужна вся ширина */
   .head.uni h1 {
-    padding-right: 0;
-    font-size: 31px;
+    font-size: 40px;
   }
-  .head h1.long {
-    font-size: 27px;
+  .head h1.long,
+  .head.uni h1.long {
+    font-size: 30px;
   }
-  .head.uni .star {
-    position: relative;
-    top: 0;
-    float: right;
-    margin: -2px 0 -10px 8px; /* звёздочка сужает только первую строку названия */
+  .head.banner h1 {
+    font-size: 42px;
   }
   .columns {
     grid-template-columns: 1fr 1fr;
@@ -833,18 +945,6 @@
     margin: 0;
   }
 }
-@media (max-width: 860px) {
-  .head.uni {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
-  }
-  .head.uni figure {
-    order: 0;
-  }
-  .head.uni .cover {
-    aspect-ratio: 2;
-  }
-}
 @media (max-width: 640px) {
   /* Те же числа стоят на кнопках ниже, а первой карточке нужно место на экране */
   .counts {
@@ -856,18 +956,62 @@
   .tools.two {
     grid-template-columns: 1fr 1fr;
   }
-  .head.uni {
-    gap: 16px;
-    padding: 6px var(--gutter) 4px;
+  /* На узком экране текст занимает почти всё фото, поэтому затемнение начинается выше */
+  .head.uni figure::after {
+    background:
+      linear-gradient(to bottom, rgb(16 17 14 / 0.76), transparent 100px),
+      linear-gradient(to top, rgb(16 17 14 / 0.94), rgb(16 17 14 / 0.8) 58%, rgb(16 17 14 / 0.2) 88%);
   }
-  .head.uni .cover {
-    aspect-ratio: 16 / 10;
+  .head.uni {
+    min-height: 0;
+    margin: 4px 10px 0;
+    padding: 210px 18px 18px;
+    border-radius: 28px;
   }
   .head.uni h1 {
-    font-size: clamp(24px, 7.4vw, 29px);
+    font-size: clamp(27px, 8.4vw, 34px);
   }
-  .head h1.long {
-    font-size: 23px;
+  .head h1.long,
+  .head.uni h1.long {
+    font-size: 24px;
+  }
+  .head.uni figcaption {
+    top: 14px;
+    left: 18px;
+    max-width: none;
+  }
+  .glass {
+    padding: 14px 16px 16px;
+  }
+  .glass .key-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* На телефоне место нужно первой карточке: фото есть у неё самой */
+  .head.banner {
+    --ink: inherit;
+    min-height: 0;
+    margin: 0;
+    padding: 10px var(--gutter) 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+  }
+  .head.banner img,
+  .head.banner::before {
+    display: none;
+  }
+  .head.banner h1 {
+    font-size: clamp(26px, 8vw, 31px);
+  }
+  .head.banner + .sheet {
+    margin-top: 0;
+    padding-top: 14px;
+  }
+  .tools.joined .field:first-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .tools.joined .field:nth-child(2)::before {
+    content: none;
   }
   .columns,
   .scores,

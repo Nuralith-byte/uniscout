@@ -1,4 +1,4 @@
-import { useRef, useState, type RefObject } from 'react'
+import { useRef, useState, type ReactNode, type RefObject } from 'react'
 import { flushSync } from 'react-dom'
 import { Link } from 'react-router'
 import type { Grant, UniversityCard as Card } from '../api/client'
@@ -8,6 +8,8 @@ import { ApplyButton, Level } from '../components/controls'
 import Cover from '../components/Cover'
 import Flag, { Place } from '../components/Flag'
 import { coverTexts } from '../components/GrantRow'
+import { MonthBars, Ring, ScoreScale } from '../components/charts'
+import RouteMap, { isPlaced } from '../components/RouteMap'
 import Icon from '../components/Icon'
 import Page from '../components/Page'
 import { Failed, Loading, RowSkeletons, useTitle } from '../components/states'
@@ -18,8 +20,10 @@ import { byDeadline, casePath, caseTitle, check, checkText, deadlineOf, firstTas
 import { applications, markDoc, type Target } from '../lib/applications'
 import { grantTiming } from '../lib/deadlines'
 import { essays } from '../lib/essay'
+import { distanceKm, HOME, roughKm } from '../lib/geo'
+import { interview, letterKey, letters } from '../lib/letter'
 import { EMPTY_FORM, form } from '../lib/form'
-import { dayMonth, daysLeft, isoDate } from '../lib/format'
+import { dayMonth, daysLeft, integer, isoDate } from '../lib/format'
 import { hasScores, profile } from '../lib/profile'
 
 const SAT_SITE = 'https://satsuite.collegeboard.org/sat/registration'
@@ -52,6 +56,7 @@ function Focus({ task, today, heading, onDone }: { task: Task; today: string; he
   const strict = apps.find(({ uni }) => need !== undefined && [uni?.ielts_min, uni?.sat_min, uni?.sat_p25].includes(need)) ?? apps[0]
   const reason = exam && check({ ...strict, who }).find(({ id, weight }) => weight === 'stop' && EXAM_CHECKS.test(id) && id.startsWith('sat') === (exam === 'sat'))
   const names = taskNames(task, t, lang)
+  const isEssay = task.doc?.id === 'essay'
   const open = t.agent.openCase(apps[0].uni?.short_name ?? caseTitle(apps[0], lang))
   return (
     <section className="focus">
@@ -68,8 +73,13 @@ function Focus({ task, today, heading, onDone }: { task: Task; today: string; he
             <Icon name="outside" size={17} />
           </a>
         )}
+        {isEssay && (
+          <Link to={`/letters?for=${letterKey(apps[0])}`} className="btn">
+            {t.hub.letter}
+          </Link>
+        )}
         {kind === 'doc' && (
-          <button type="button" className="btn" onClick={onDone}>
+          <button type="button" className={isEssay ? 'btn quiet' : 'btn'} onClick={onDone}>
             {t.agent.markDone}
           </button>
         )}
@@ -83,7 +93,7 @@ function Focus({ task, today, heading, onDone }: { task: Task; today: string; he
             {t.agent.openAchievements}
           </Link>
         )}
-        {(exam || kind === 'doc' || kind === 'send') && (
+        {(exam || (kind === 'doc' && !isEssay) || kind === 'send') && (
           <Link to={casePath(apps[0])} className={kind === 'send' ? 'btn' : 'btn quiet'}>
             {open}
           </Link>
@@ -93,12 +103,103 @@ function Focus({ task, today, heading, onDone }: { task: Task; today: string; he
   )
 }
 
-/** Сверху одно дело, под ним остальные по срокам заявок. */
-function Plan({ cases }: { cases: Case[] }) {
+/** Ближайшая заявка как маршрут: карта, главное дело поверх неё и цифры пути. */
+function Trip({ cases, unis, picked, children }: { cases: Case[]; unis: Card[]; picked: number | null; children: ReactNode }) {
+  const t = useT()
+  const lang = useLang()
+  const who = useMe()
+  const placed = cases.filter(({ uni }) => isPlaced(uni))
+  const main = placed[0]
+  if (!main) return <div className="hub plain">{children}</div>
+  const uni = main.uni!
+  if (!isPlaced(uni)) return null
+  const { done, total } = progress(main, check({ ...main, who, unis }))
+  const name = uni.short_name ?? local(uni, 'name', lang)
+  const date = deadlineOf(main)
+  const left = date === null ? null : daysLeft(date)
+  const facts: [string, string, boolean?][] = [
+    [t.hub.from, t.hub.home],
+    [t.hub.to, local({ city_ru: uni.city_ru, city_kk: uni.city_kk, city_en: uni.city }, 'city', lang) || name],
+    [t.hub.distance, t.hub.km(integer(roughKm(distanceKm(HOME, uni)), lang))],
+    [t.hub.left, left === null ? t.common.dateUnknown : t.hub.days(left), left !== null && left <= SOON],
+    [t.hub.ready, t.hub.of(done, total)],
+  ]
+  return (
+    <section className="hub">
+      <RouteMap
+        unis={placed.map((one) => one.uni).filter(isPlaced)}
+        main={uni}
+        part={total ? done / total : 0}
+        picked={picked}
+        home={t.hub.home}
+        label={t.hub.route(name, done, total)}
+      />
+      {children}
+      <Link to={casePath(main)} className="trip" aria-label={t.agent.openCase(name)}>
+        <dl>
+          {facts.map(([title, value, hot]) => (
+            <div key={title}>
+              <dt>{title}</dt>
+              <dd className={hot ? 'hot' : undefined}>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </Link>
+    </section>
+  )
+}
+
+const SCALES = { ielts: [5, 9], sat: [1000, 1600] } as const
+
+/** Три рисунка: сколько готово, когда сроки и хватает ли балла. */
+function Tiles({ cases, unis }: { cases: Case[]; unis: Card[] }) {
+  const t = useT()
+  const lang = useLang()
+  const who = useMe()
+  const all = cases.map((one) => progress(one, check({ ...one, who, unis })))
+  const sum = (key: 'done' | 'total') => all.reduce((total, one) => total + one[key], 0)
+  const dates = cases.map((one) => deadlineOf(one)).filter((date) => date !== null)
+  const needs = (key: keyof typeof SCALES) =>
+    cases.flatMap(({ uni }) => {
+      const need = key === 'ielts' ? uni?.ielts_min : uni?.sat_required === 'not_used' ? null : (uni?.sat_min ?? uni?.sat_p25)
+      return uni && need ? [{ name: uni.short_name ?? local(uni, 'name', lang), need }] : []
+    })
+  const exam = needs('ielts').length ? 'ielts' : 'sat'
+  return (
+    <div className="tiles">
+      <section className="panel tile-ring">
+        <div>
+          <h2>{t.hub.all}</h2>
+          <p className="note">{t.hub.allHint(cases.length)}</p>
+          <p>
+            <b>{t.hub.of(sum('done'), sum('total'))}</b>
+          </p>
+        </div>
+        <Ring done={sum('done')} total={sum('total')} />
+      </section>
+      {dates.length > 0 && (
+        <section className="panel">
+          <h2>{t.hub.months}</h2>
+          <MonthBars dates={dates} />
+        </section>
+      )}
+      {needs(exam).length > 0 && (
+        <section className="panel">
+          <h2>{t.hub.score(exam.toUpperCase())}</h2>
+          <ScoreScale needs={needs(exam)} mine={who.me[exam]} min={SCALES[exam][0]} max={SCALES[exam][1]} />
+        </section>
+      )}
+    </div>
+  )
+}
+
+/** Сверху одно дело на карте, под ним остальные по срокам заявок, справа сроки. */
+function Plan({ cases, unis }: { cases: Case[]; unis: Card[] }) {
   const t = useT()
   const lang = useLang()
   const who = useMe()
   const [all, setAll] = useState(false)
+  const [picked, setPicked] = useState<number | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
   const list = useRef<HTMLDivElement>(null)
   // Отмеченное только что остаётся в списке зачёркнутым, пока открыта страница: галочку можно вернуть
@@ -117,7 +218,6 @@ function Plan({ cases }: { cases: Case[] }) {
   const shown = all ? tasks : firstTasks(tasks)
   const stages = byDeadline(shown.filter((task) => task !== main))
   const today = isoDate(new Date())
-  if (!tasks.length) return null
 
   const toggle = (task: Task) => {
     const keys = keysOf(task)
@@ -168,11 +268,15 @@ function Plan({ cases }: { cases: Case[] }) {
   }
 
   return (
-    <div>
-      {/* key: у следующего дела своя кнопка, и второе нажатие подряд его случайно не отметит */}
-      {main && <Focus key={main.key} task={main} today={today} heading={heading} onDone={() => toggle(main)} />}
+    <>
+      <Trip cases={cases} unis={unis} picked={picked}>
+        {/* key: у следующего дела своя кнопка, и второе нажатие подряд его случайно не отметит */}
+        {main && <Focus key={main.key} task={main} today={today} heading={heading} onDone={() => toggle(main)} />}
+      </Trip>
+      <Tiles cases={cases} unis={unis} />
+      <div className="agent">
       {stages.length > 0 && (
-        <section className="next-tasks" ref={list}>
+        <section className="panel next-tasks" ref={list}>
           <h2>{t.agent.next}</h2>
           {stages.map((stage) => (
             <div key={stage.date ?? ''}>
@@ -190,14 +294,16 @@ function Plan({ cases }: { cases: Case[] }) {
               </ul>
             </div>
           ))}
+          {shown.length < tasks.length && (
+            <button type="button" className="btn quiet mt-5" onClick={showAll}>
+              {t.agent.showAll(tasks.length)}
+            </button>
+          )}
         </section>
       )}
-      {shown.length < tasks.length && (
-        <button type="button" className="btn quiet mt-5" onClick={showAll}>
-          {t.agent.showAll(tasks.length)}
-        </button>
-      )}
-    </div>
+      <Dates cases={cases} unis={unis} onPick={setPicked} />
+      </div>
+    </>
   )
 }
 
@@ -221,20 +327,21 @@ function Day({ one }: { one: Case }) {
   )
 }
 
-function Dates({ cases, unis }: { cases: Case[]; unis: Card[] }) {
+/** Навёл на строку или дошёл до неё с клавиатуры: карта наверху показывает этот маршрут. */
+function Dates({ cases, unis, onPick }: { cases: Case[]; unis: Card[]; onPick: (uni: number | null) => void }) {
   const t = useT()
   const lang = useLang()
   const who = useMe()
   return (
-    <section>
+    <section className="panel">
       <h2>{t.agent.dates}</h2>
-      <ul className="rows">
+      <ul className="rows" onPointerLeave={() => onPick(null)} onBlur={() => onPick(null)}>
         {cases.map((one) => {
           const checks = check({ ...one, who, unis })
           const { done, total } = progress(one, checks)
           const low = checks.find(({ id }) => id === 'gpaLow') // единственное, что делом в плане не исправить
           return (
-            <li key={`${one.app.kind}-${one.app.ref}`}>
+            <li key={`${one.app.kind}-${one.app.ref}`} onPointerEnter={() => onPick(one.uni?.id ?? null)} onFocus={() => onPick(one.uni?.id ?? null)}>
               <Day one={one} />
               <div>
                 <h3>
@@ -326,6 +433,8 @@ function Privacy() {
     profile.set({ sat: null, ielts: null, budget: null, unt: null, gpa: null, achievements: [] })
     form.set(EMPTY_FORM)
     essays.set({})
+    letters.set({})
+    interview.set({})
     go('done')
   }
   return (
@@ -379,10 +488,7 @@ export default function Agent() {
       {unis && grants && (
         <>
           {preparing.length > 0 ? (
-            <div className="agent">
-              <Plan cases={preparing} />
-              <Dates cases={preparing} unis={unis} />
-            </div>
+            <Plan cases={preparing} unis={unis} />
           ) : (
             <section className="block">
               <h2>{t.agent.apps}</h2>

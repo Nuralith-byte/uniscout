@@ -1,19 +1,19 @@
-/* Каркас: слева светлое меню, справа название страницы и сразу работа.
+/* Каркас: слева меню отдельной панелью, справа название страницы и сразу работа.
    На планшете меню узкое, на телефоне оно внизу. */
 :root {
-  --rail: 240px;
-  --gutter: 40px; /* поля страницы */
+  --rail: 252px;
+  --gutter: 32px; /* поля страницы */
 }
 @media (max-width: 1340px) {
   :root {
-    --rail: 222px;
-    --gutter: 32px;
+    --rail: 232px;
+    --gutter: 24px;
   }
 }
 @media (max-width: 1020px) {
   :root {
-    --rail: 108px;
-    --gutter: 26px;
+    --rail: 112px;
+    --gutter: 20px;
   }
 }
 @media (max-width: 640px) {
@@ -37,8 +37,8 @@
   z-index: 10;
   top: 0;
   padding: 8px 16px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--lime);
+  color: var(--on-lime);
   font-size: 14px;
   font-weight: 600;
   text-align: center;
@@ -50,11 +50,13 @@
 
 .side {
   position: sticky;
-  top: var(--strip);
+  top: calc(var(--strip) + 12px);
   display: flex;
   flex-direction: column;
-  height: calc(100dvh - var(--strip));
-  padding: 26px 14px 18px;
+  height: calc(100dvh - var(--strip) - 24px);
+  margin: 12px 0 12px 12px;
+  padding: 22px 12px 14px;
+  border-radius: 28px;
   background: var(--side);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -73,13 +75,13 @@
 .logo svg {
   flex: none;
   width: 40px;
-  color: var(--accent);
+  color: var(--ink);
 }
 .logo .test-tag {
   padding: 4px 7px;
   border-radius: 8px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--lime);
+  color: var(--on-lime);
   font-size: 12.5px;
 }
 .nav-group {
@@ -108,11 +110,12 @@
   font-size: 14.5px;
 }
 .side .nav-item[aria-current] {
-  background: var(--card);
+  background: var(--lime);
+  color: var(--on-lime);
   font-weight: 700;
 }
-.side .nav-item[aria-current] svg {
-  color: var(--accent);
+.side .nav-item[aria-current] .nav-count {
+  color: inherit;
 }
 .side-bottom {
   display: flex;
@@ -167,7 +170,7 @@ main {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 34px var(--gutter) 0;
+  padding: 32px var(--gutter) 0;
 }
 /* Страница внутри раздела: у неё есть ссылка назад, а название бывает длинным */
 .back ~ h1 {
@@ -200,11 +203,11 @@ main {
 /* --- работа --- */
 .sheet {
   flex: 1;
-  padding: 26px var(--gutter) 60px;
+  padding: 24px var(--gutter) 60px;
 }
 .sheet > *,
 .footer > * {
-  max-width: 1240px;
+  max-width: 1360px;
 }
 .sheet > .chips:first-child {
   margin-top: 0;
@@ -301,7 +304,8 @@ main:has([aria-busy]) + .footer > * {
 /* планшет */
 @media (max-width: 1020px) {
   .side {
-    padding: 18px 8px 14px;
+    padding: 16px 6px 12px;
+    border-radius: 24px;
   }
   .side .logo {
     flex-direction: column;
@@ -410,7 +414,8 @@ main:has([aria-busy]) + .footer > * {
     height: var(--tabbar);
     padding: 7px 4px env(safe-area-inset-bottom, 0px);
     border-top: 1px solid var(--line);
-    background: var(--card);
+    background: color-mix(in srgb, var(--card) 86%, transparent);
+    backdrop-filter: blur(18px) saturate(1.6);
   }
   .tab {
     display: flex;
@@ -435,8 +440,8 @@ main:has([aria-busy]) + .footer > * {
     color: var(--ink);
   }
   .tab[aria-current] i {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--lime);
+    color: var(--on-lime);
   }
   .tab:active {
     opacity: 0.6;

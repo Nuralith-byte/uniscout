@@ -16,8 +16,8 @@ body {
   overflow-wrap: break-word; /* длинная почта или ссылка не растянет страницу */
 }
 ::selection {
-  background: var(--accent-soft);
-  color: var(--ink);
+  background: var(--lime);
+  color: var(--on-lime);
 }
 :focus-visible {
   outline: 3px solid var(--accent);
@@ -26,25 +26,19 @@ body {
 [tabindex='-1']:focus {
   outline: none; /* сюда фокус переносит страница, а не человек */
 }
-/* У букв в заголовках концы чуть расширяются: по ним заголовок узнаётся и без цвета */
-h1,
-h2,
-.logo {
-  font-variation-settings: 'FLAR' 100;
-}
 h1 {
   font-size: 42px;
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.022em;
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.034em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 h2 {
   font-size: 23px;
-  font-weight: 700;
+  font-weight: 650;
   line-height: 1.2;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 h3,
@@ -57,7 +51,6 @@ h3,
 }
 /* Название вуза или гранта в списке. Уровень заголовка зависит от страницы, вид одинаковый. */
 .item-name {
-  font-variation-settings: normal;
   letter-spacing: normal;
   text-wrap: balance;
 }
@@ -439,7 +432,7 @@ summary svg {
   width: 20px;
   height: 15px;
   border-radius: 4px;
-  box-shadow: 0 0 0 1px rgb(46 34 27 / 0.14);
+  box-shadow: 0 0 0 1px rgb(28 29 25 / 0.14);
 }
 /* Сколько осталось до срока. Просто текст: плашка у каждой даты превращает список в пестроту */
 .due {
@@ -451,7 +444,7 @@ summary svg {
 .due.hot {
   color: var(--hot);
 }
-/* Уровень гранта — главное, что ищут. Плашка только у полного, остальное словами */
+/* Уровень гранта — главное, что ищут: лайм — платят всё, сиреневый — платят за учёбу */
 .level {
   flex: none;
   color: var(--muted);
@@ -464,11 +457,22 @@ summary svg {
   display: inline-block;
   padding: 3px 12px 4px;
   border-radius: 20px;
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--lime);
+  color: var(--on-lime);
+}
+.level.tuition,
+.level.partial {
+  display: inline-block;
+  padding: 3px 12px 4px;
+  border-radius: 20px;
 }
 .level.tuition {
-  color: var(--accent);
+  background: var(--lilac);
+  color: var(--on-lime);
+}
+.level.partial {
+  background: var(--soft);
+  color: var(--ink);
 }
 .fit {
   display: flex;
@@ -533,8 +537,7 @@ summary svg {
     background: color-mix(in srgb, var(--soft) 90%, var(--ink));
   }
   .chip:not([aria-pressed='true']):hover,
-  .panel.soft .btn.quiet:hover,
-  .focus .btn.quiet:hover {
+  .panel.soft .btn.quiet:hover {
     background: var(--soft);
   }
   .icon-btn:hover {

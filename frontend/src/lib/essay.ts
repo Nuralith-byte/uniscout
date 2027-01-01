@@ -23,7 +23,7 @@ type Target = { uni?: Pick<UniversityCard, 'id' | 'application_system'>; grant?:
 export function essayParts({ uni, grant }: Target): EssayPart[] {
   if (uni?.application_system === 'common_app') return [{ key: 'common_app', unit: 'words', min: 250, max: 650 }]
   if (uni?.application_system === 'ucas') return [1, 2, 3].map((n) => ({ key: `ucas:${n}`, unit: 'chars', min: 350, max: UCAS_TOTAL }))
-  return [{ key: uni ? `uni:${uni.id}` : `grant:${grant?.slug}`, unit: 'words', min: null, max: null }]
+  return [{ key: uni ? `uni:${uni.id}` : grant ? `grant:${grant.slug}` : 'draft', unit: 'words', min: null, max: null }]
 }
 
 export const length = (text: string, unit: EssayPart['unit']) =>

@@ -8,8 +8,8 @@
   overflow: hidden;
   aspect-ratio: 16 / 10;
   border-radius: var(--radius-m);
-  background: oklch(0.42 0.05 var(--hue, 60));
-  color: #fbf7ef;
+  background: oklch(0.36 0.03 calc(70 + var(--hue, 60)));
+  color: #ffffff;
   font-size: 30px;
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -119,12 +119,9 @@
   font-size: 14.5px;
   font-weight: 450;
 }
-.key-facts .level.full {
+.key-facts .level {
   margin: 1px 0 0 -3px;
-}
-.key-facts .level:not(.full) {
-  font-size: 17px;
-  white-space: normal; /* «Учёба бесплатно» на узком телефоне встаёт в две строки */
+  white-space: normal;
 }
 .key-facts svg {
   display: inline;

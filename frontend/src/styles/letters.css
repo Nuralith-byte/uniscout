@@ -1,0 +1,386 @@
+/* Раздел «Письма»: вопрос слева, лист с письмом справа. */
+.tabs {
+  position: relative;
+  max-width: 100%;
+  margin-bottom: 18px;
+  background: var(--card);
+}
+.tabs a {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  padding: 6px 18px;
+  border-radius: 15px;
+  color: var(--muted);
+  font-size: 15.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+.tabs a::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+.tabs a[aria-current] {
+  background: var(--button);
+  color: var(--on-button);
+}
+.rule {
+  max-width: 104ch;
+  margin-bottom: 16px;
+  text-wrap: pretty;
+}
+.writer {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+/* Шаги: пройденные лаймовые, линия между ними как маршрут на карте */
+.steps-line {
+  display: flex;
+  margin-bottom: 22px;
+}
+.steps-line li {
+  position: relative;
+  display: flex;
+  flex: 1;
+}
+.steps-line li:last-child {
+  flex: none;
+}
+.steps-line li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  left: 42px;
+  height: 0;
+  border-top: 3px dotted var(--edge);
+  translate: 0 -50%;
+}
+.steps-line li[data-done]::after {
+  border-top: 3px solid var(--track);
+}
+.steps-line button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--soft);
+  font-size: 15px;
+  font-weight: 650;
+  transition: transform 140ms var(--ease-out);
+}
+.steps-line button::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+.steps-line button:active {
+  transform: scale(0.94);
+}
+.steps-line [data-done] button {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+.steps-line button[aria-current] {
+  background: var(--button);
+  color: var(--on-button);
+}
+
+.ask .actions {
+  margin-top: 18px;
+}
+.panel.ask h2 {
+  margin-bottom: 6px;
+  font-size: 26px;
+}
+/* Следующий вопрос приходит справа, предыдущий слева */
+.ask-body {
+  --from: 16px;
+  animation: step-in 220ms var(--ease-out);
+}
+.ask-body.back-in {
+  --from: -16px;
+}
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 6px;
+}
+.pair > div {
+  padding: 13px 16px 15px;
+  border-radius: 18px;
+  background: var(--soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.pair .good {
+  background: var(--lilac);
+  color: var(--on-lime);
+}
+.pair dt {
+  margin-bottom: 3px;
+  font-weight: 650;
+}
+.ask textarea {
+  margin-top: 14px;
+}
+.scope {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 16px;
+  margin-top: 8px;
+}
+.inserts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.inserts .note {
+  width: 100%;
+}
+.inserts .chip {
+  flex: 0 1 auto;
+  max-width: 100%;
+  font-size: 14.5px;
+  text-align: left;
+  white-space: normal;
+}
+
+.sheet-paper {
+  position: sticky;
+  top: calc(var(--strip) + 12px);
+  padding: 26px 28px;
+  border-radius: var(--radius);
+  background: var(--card);
+}
+.sheet-paper header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.sheet-paper > .actions {
+  margin-top: 18px;
+}
+.sheet-paper .essay label {
+  margin-top: 0;
+}
+.sheet-paper textarea {
+  max-height: 46dvh;
+}
+.preview {
+  display: grid;
+  gap: 12px;
+  line-height: 1.55;
+}
+.preview p {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.preview .gap {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--soft);
+  color: var(--muted);
+  font-size: 15px;
+}
+.review {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.review h3 {
+  margin-bottom: 6px;
+}
+.review li {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.review li svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--hot);
+}
+.facts-sheet {
+  margin-top: 12px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--soft);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.writer .ready {
+  margin-top: 4px;
+}
+
+/* --- собеседование --- */
+.practice {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  padding: 34px 40px;
+  border-radius: 32px;
+  background: var(--stage);
+  color: #ffffff;
+}
+.practice .btn {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+.practice .btn.quiet {
+  background: rgb(255 255 255 / 0.14);
+  color: #ffffff;
+}
+.practice h2 {
+  max-width: 22ch;
+  font-size: 38px;
+  line-height: 1.1;
+}
+.practice p {
+  max-width: 52ch;
+  color: rgb(255 255 255 / 0.8);
+  text-wrap: pretty;
+}
+.practice .said {
+  margin: 10px 0 2px;
+  color: #ffffff;
+  font-weight: 600;
+}
+.practice .actions {
+  margin-top: 22px;
+}
+.practice .over:empty {
+  display: none;
+}
+.practice .over {
+  margin-top: 14px;
+}
+.clock {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: conic-gradient(var(--lime) calc(var(--left) * 360deg), rgb(255 255 255 / 0.16) 0);
+}
+.clock::before {
+  content: '';
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: var(--stage);
+}
+.clock b {
+  position: relative;
+  font-size: 42px;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+.questions {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 14px;
+}
+.questions h3 {
+  margin-bottom: 4px;
+}
+.questions h3 + p {
+  font-weight: 550;
+}
+.questions .note {
+  margin-top: 2px;
+}
+.questions label {
+  display: block;
+  margin: 14px 0 6px;
+  font-weight: 550;
+}
+.questions textarea {
+  min-height: 78px;
+}
+
+@media (max-width: 1180px) {
+  .writer {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet-paper {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  /* Вкладки листаются пальцем: слова не рвутся ни на одном языке */
+  .tabs {
+    display: flex;
+    margin-inline: calc(var(--gutter) * -1);
+    border-radius: 0;
+    padding-inline: var(--gutter);
+    background: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .tabs a {
+    flex: none;
+    background: var(--card);
+    margin-right: 6px;
+  }
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel.ask h2 {
+    font-size: 23px;
+  }
+  .sheet-paper {
+    padding: 20px 18px;
+  }
+  .practice {
+    flex-direction: column;
+    gap: 22px;
+    align-items: flex-start;
+    padding: 26px 22px;
+    border-radius: 28px;
+  }
+  .practice h2 {
+    font-size: 29px;
+  }
+  .clock {
+    width: 132px;
+    height: 132px;
+  }
+  .clock b {
+    font-size: 33px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ask-body {
+    --from: 0px !important;
+  }
+  .steps-line button:active {
+    transform: none;
+  }
+}

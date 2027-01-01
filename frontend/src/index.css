@@ -1,8 +1,10 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/commissioner/flar.css';
+@import '@fontsource-variable/commissioner/wght.css';
 @import './styles/tokens.css';
 @import './styles/base.css' layer(components);
 @import './styles/layout.css' layer(components);
 @import './styles/cards.css' layer(components);
 @import './styles/pages.css' layer(components);
 @import './styles/agent.css' layer(components);
+@import './styles/hub.css' layer(components);
+@import './styles/letters.css' layer(components);

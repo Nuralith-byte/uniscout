@@ -1,0 +1,426 @@
+/* Страница агента: заявка как маршрут на карте и три рисунка под ней. */
+.hub {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: 32px;
+  background: var(--map-sea);
+  container-type: inline-size;
+}
+.hub.plain {
+  background: none;
+}
+.route-map {
+  position: relative;
+  height: 250px;
+}
+.route-map canvas,
+.route-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.route-map path {
+  fill: none;
+  stroke-linecap: round;
+}
+.route-map .other path {
+  stroke: var(--map-arc);
+  stroke-width: 1.5;
+}
+.route-map .other circle {
+  fill: var(--map-target);
+  opacity: 0.45;
+}
+.route-map .ahead {
+  stroke: var(--map-target);
+  stroke-width: 2.5;
+  stroke-dasharray: 1 7;
+}
+/* Пройденная часть пути рисуется один раз, когда открыли страницу или выбрали другой вуз */
+.route-map .behind {
+  stroke: var(--map-target);
+  stroke-width: 4;
+  stroke-dasharray: 1;
+  animation: draw 700ms var(--ease-out) backwards;
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.stop-home,
+.stop-end,
+.you {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.stop-home::before {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border: 4px solid var(--map-target);
+  border-radius: 50%;
+  background: var(--card);
+  translate: -50% -50%;
+}
+.stop-home b,
+.stop-end b {
+  position: absolute;
+  top: 14px;
+  padding: 2px 10px 3px;
+  border-radius: 10px;
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
+  translate: -50%;
+}
+.you {
+  width: 26px;
+  height: 26px;
+  margin: -13px;
+  border: 6px solid var(--on-lime);
+  border-radius: 50%;
+  background: var(--lime);
+  box-shadow: 0 0 0 3px var(--lime);
+  animation: land 360ms var(--ease-out) 420ms backwards;
+}
+.stop-end .cover {
+  position: absolute;
+  width: 52px;
+  height: 52px;
+  aspect-ratio: 1;
+  border: 3px solid var(--card);
+  border-radius: 50%;
+  box-shadow: var(--lift);
+  translate: -50% -50%;
+}
+.stop-end b {
+  top: 31px;
+}
+.stop-end {
+  animation: land 260ms var(--ease-out) backwards;
+}
+@keyframes land {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+/* Главное дело лежит поверх карты */
+.focus {
+  position: relative;
+  margin: -22px 10px 0;
+  padding: 20px 18px;
+  border-radius: 26px;
+  background: var(--card);
+  box-shadow: var(--lift);
+}
+.hub.plain .focus {
+  margin: 0;
+  box-shadow: none;
+}
+.focus h2 {
+  margin: 10px 0 8px;
+  font-size: 25px;
+  line-height: 1.12;
+}
+.focus p:not(.due) {
+  max-width: 52ch;
+  text-wrap: pretty;
+}
+.focus p + p:not(.due) {
+  margin-top: 4px;
+  color: var(--muted);
+}
+.focus .due {
+  display: inline-block;
+  padding: 3px 12px 4px;
+  border-radius: 20px;
+  background: var(--soft);
+  color: var(--ink);
+}
+.focus .due.hot {
+  background: var(--lime);
+  color: var(--on-lime);
+}
+.focus .due::first-letter,
+.next-tasks h3::first-letter,
+.day::first-letter {
+  text-transform: uppercase;
+}
+.focus .actions {
+  margin-top: 18px;
+}
+.focus .btn {
+  flex: 1 1 auto;
+}
+
+/* Цифры пути: вся плашка ведёт к заявке */
+.trip {
+  display: block;
+  margin: 10px;
+  padding: 14px 18px;
+  border-radius: 22px;
+  background: var(--card);
+}
+.trip dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 16px;
+}
+.trip dt {
+  color: var(--muted);
+  font-size: 14px;
+}
+.trip dd {
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+@container (min-width: 760px) {
+  .route-map {
+    height: 480px;
+  }
+  .focus {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    width: 392px;
+    margin: 0;
+    padding: 24px;
+  }
+  .focus h2 {
+    font-size: 29px;
+  }
+  .trip {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    left: 428px;
+    margin: 0;
+    padding: 16px 24px 18px;
+    box-shadow: var(--lift);
+  }
+  .trip dl {
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* --- три рисунка --- */
+.tiles {
+  position: relative; /* скрытые подписи остаются внутри ленты и не растягивают страницу */
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.tiles h2 {
+  margin-bottom: 4px;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.tile-ring {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.tile-ring p > b {
+  display: block;
+  margin-top: 14px;
+  font-size: 27px;
+  letter-spacing: -0.03em;
+}
+.donut {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 124px;
+  height: 124px;
+}
+.donut svg {
+  position: absolute;
+  inset: 0;
+  rotate: -90deg;
+}
+.donut circle {
+  fill: none;
+  stroke: var(--track);
+  stroke-width: 15;
+}
+.donut .on {
+  stroke: var(--lime);
+  stroke-width: 9;
+  stroke-linecap: round;
+  animation: fill 700ms var(--ease-out) backwards;
+}
+@keyframes fill {
+  from {
+    stroke-dasharray: 0 var(--length);
+  }
+}
+.donut b {
+  font-size: 23px;
+  letter-spacing: -0.03em;
+}
+.bars {
+  display: flex;
+  gap: 8px;
+  height: 124px;
+  margin-top: 10px;
+}
+.bars li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  min-width: 0;
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.2;
+}
+.column {
+  display: grid;
+  place-items: start center;
+  width: 100%;
+  max-width: 52px;
+  height: calc(6px + (100% - 28px) * var(--high));
+  min-height: 6px;
+  padding-top: 5px;
+  border-radius: 10px;
+  background: var(--soft);
+  transform-origin: bottom;
+  animation: grow 500ms var(--ease-out) backwards;
+}
+.column:has(b) {
+  min-height: 30px;
+}
+.column b {
+  color: var(--ink);
+  font-size: 15px;
+}
+.bars .near {
+  color: var(--ink);
+  font-weight: 650;
+}
+.bars .near .column {
+  background: var(--lime);
+}
+.bars .near .column b {
+  color: var(--on-lime);
+}
+@keyframes grow {
+  from {
+    transform: scaleY(0.2);
+  }
+}
+.scale {
+  position: relative;
+  height: 14px;
+  margin: 34px 10px 34px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+.scale .mine {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 10px;
+  background: var(--track);
+}
+.scale .need {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--edge);
+  border-radius: 50%;
+  background: var(--card);
+  translate: -50% -50%;
+}
+.scale .need.ok {
+  border-color: var(--track);
+  background: var(--lime);
+}
+.scale .need span {
+  position: absolute;
+  top: -27px;
+  left: 50%;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 650;
+  translate: -50%;
+}
+.tiles .scale + p {
+  line-height: 1.35;
+}
+.tiles .scale + p small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 14.5px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trip:hover {
+    background: color-mix(in srgb, var(--card) 92%, var(--ink));
+  }
+}
+@media (max-width: 640px) {
+  .hub {
+    border-radius: 28px;
+  }
+  .donut {
+    width: 104px;
+    height: 104px;
+  }
+  .bars {
+    gap: 4px;
+  }
+  .bars li {
+    font-size: 12.5px;
+  }
+  /* «Откуда» уже подписано на карте */
+  .trip dl > :first-child {
+    display: none;
+  }
+  /* Три рисунка листаются пальцем: следующий виден краем */
+  .tiles {
+    grid-template-columns: none;
+    grid-auto-columns: 86%;
+    grid-auto-flow: column;
+    gap: 10px;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: var(--gutter);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .tiles > * {
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+  .focus .btn {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-map .behind,
+  .donut .on,
+  .column,
+  .you,
+  .stop-end {
+    animation: none;
+  }
+}

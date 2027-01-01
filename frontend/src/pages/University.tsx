@@ -8,8 +8,9 @@ import Cover from '../components/Cover'
 import { Place } from '../components/Flag'
 import GrantRow from '../components/GrantRow'
 import Icon from '../components/Icon'
-import { Loading, Problem, useTitle } from '../components/states'
-import { SOON } from '../components/UniversityCard'
+import Page from '../components/Page'
+import { Loading, Problem, RowSkeletons, useTitle } from '../components/states'
+import { KeyFacts, SOON } from '../components/UniversityCard'
 import { local, useLang, useT } from '../i18n'
 import { sortGrants, upcomingFirst } from '../lib/deadlines'
 import { dayMonth, daysLeft, fullDate, integer, money } from '../lib/format'
@@ -131,18 +132,23 @@ export default function University() {
   if (error && !uni) return <Problem error={error} onRetry={refetch} />
   if (!uni)
     return (
-      <Loading>
-        <div className="hero">
+      <Page
+        photo={
           <figure>
             <div className="skeleton cover" />
           </figure>
-          <div>
-            <div className="skeleton h-9 w-4/5" />
+        }
+        under={
+          <>
             <div className="skeleton mt-4 h-5 w-1/2" />
             <div className="skeleton mt-6 h-11 w-3/5" />
-          </div>
-        </div>
-      </Loading>
+          </>
+        }
+      >
+        <Loading>
+          <RowSkeletons count={3} />
+        </Loading>
+      </Page>
     )
 
   const need = uni.requirements.find((row) => row.degree_level === 'bachelor') ?? uni.requirements[0]
@@ -159,8 +165,9 @@ export default function University() {
     .filter((url, place, all): url is string => !!url && all.indexOf(url) === place)
 
   return (
-    <article>
-      <header className="hero">
+    <Page
+      title={name}
+      photo={
         <figure>
           <Cover of={uni} alt={name} eager />
           {uni.photo && (
@@ -172,9 +179,10 @@ export default function University() {
             </figcaption>
           )}
         </figure>
-        <div>
-          <StarButton id={uni.id} />
-          <h1>{name}</h1>
+      }
+      star={<StarButton id={uni.id} />}
+      under={
+        <>
           {name !== uni.name_en && (
             <p className="original" lang="en">
               {uni.name_en}
@@ -182,7 +190,6 @@ export default function University() {
           )}
           <Place of={uni} />
           {qs && <p className="note mt-1">{t.uni.qs(qs)}</p>}
-          {about && <p className="mt-4">{about}</p>}
           <div className="actions">
             <ApplyButton target={{ kind: 'uni', ref: uni.id }} />
             <CompareButton id={uni.id} />
@@ -193,17 +200,23 @@ export default function University() {
               </Link>
             )}
           </div>
-        </div>
-      </header>
-
+          {card && (
+            <div className="glass">
+              <KeyFacts uni={card} />
+            </div>
+          )}
+        </>
+      }
+    >
+      {about && <p className="about-uni">{about}</p>}
       {isDemo && <p className="warning">{t.uni.demo}</p>}
 
       <section className="block" id="grants">
         <h2>{t.uni.grants}</h2>
         {uni.scholarships.length > 0 ? (
-          <ul>
+          <ul className="grants">
             {sortGrants(uni.scholarships).map((grant) => (
-              <GrantRow key={grant.id} grant={grant} />
+              <GrantRow key={grant.id} grant={grant} sub />
             ))}
           </ul>
         ) : (
@@ -261,9 +274,9 @@ export default function University() {
         <section className="block">
           <h2>{t.uni.countryGrants}</h2>
           <p className="note">{t.uni.countryGrantsHint}</p>
-          <ul>
+          <ul className="grants">
             {sortGrants(uni.country_scholarships).map((grant) => (
-              <GrantRow key={grant.id} grant={grant} />
+              <GrantRow key={grant.id} grant={grant} sub />
             ))}
           </ul>
         </section>
@@ -276,6 +289,6 @@ export default function University() {
           <SourceLinks urls={sources} />
         </p>
       )}
-    </article>
+    </Page>
   )
 }

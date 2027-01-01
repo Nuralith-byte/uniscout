@@ -6,9 +6,9 @@ import { ru, type Dict } from './ru'
 export type Lang = 'kk' | 'ru' | 'en'
 
 export const LANGS: { code: Lang; short: string; name: string }[] = [
-  { code: 'kk', short: 'ҚАЗ', name: 'Қазақша' },
-  { code: 'ru', short: 'РУС', name: 'Русский' },
-  { code: 'en', short: 'ENG', name: 'English' },
+  { code: 'kk', short: 'Қаз', name: 'Қазақша' },
+  { code: 'ru', short: 'Рус', name: 'Русский' },
+  { code: 'en', short: 'Eng', name: 'English' },
 ]
 const DICTS: Record<Lang, Dict> = { kk, ru, en }
 

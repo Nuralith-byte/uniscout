@@ -1,24 +1,41 @@
-/* Цвета, скругления и движение. Меняешь здесь — меняется весь сайт. */
+/* Цвета, скругления и движение. Меняешь здесь — меняется весь сайт.
+   Почти всё нейтральное, яркий цвет один: лайм. Он всегда фон, а не текст: на белом лаймовые буквы не прочитать,
+   поэтому для надписей и значков есть тёмный --accent. Обычный текст на любом фоне не ниже 4,5:1. */
 :root {
   color-scheme: light;
-  --bg: #fff;
-  --card: #fff;
-  --soft: #f4f3f0;
-  --ink: #19181c;
-  --muted: #65636c;
-  --line: #e6e4e0;
-  --accent: #cf3a20;
-  --button: #19181c;
-  --on-button: #fff;
-  --hot: #c2341d;
-  --hot-soft: #ffe6df;
-  --ok: #0c6e45;
-  --ok-soft: #ddf4e7;
-  --bad: #a12c3a;
-  --bad-soft: #fbe7e9;
 
-  --radius: 22px;
-  --radius-s: 14px;
+  --bg: #eceeea; /* страница */
+  --side: #ffffff; /* меню */
+  --card: #ffffff; /* карточки и поля */
+  --soft: #f0f2ed; /* тихие кнопки */
+  --ink: #1c1d19;
+  --muted: #595c54;
+  --line: #e0e3db;
+  --edge: #858980; /* рамка полей и галочек */
+  --button: #1c1d19; /* главная кнопка и всё выбранное */
+  --on-button: #ffffff;
+  --lime: #c5f235; /* где ты сейчас, сколько пройдено, полный грант */
+  --lilac: #dccbff; /* учёба бесплатно */
+  --on-lime: #1c1d19; /* текст на лайме и сиреневом */
+  --accent: #40600f; /* «хватает», галочки, рамка фокуса */
+  --hot: #bd3417; /* срок близко, не хватает */
+  --hot-soft: #ffe5dd;
+
+  /* Карта: суша, страна с вузами, страна под мышкой, Казахстан, дуги */
+  --map-land: #ccd0c6;
+  --map-busy: #a3a99b;
+  --map-hover: #1c1d19;
+  --map-home: #1c1d19;
+  --map-arc: rgb(28 29 25 / 0.28);
+  --map-target: #1c1d19;
+  --map-sea: #dfe2da;
+  --track: #1c1d19; /* дорожка под лаймом: на белом лайм не виден */
+  --stage: #1c1d19; /* тёмная сцена собеседования */
+
+  --radius: 28px; /* карточки и панели */
+  --radius-m: 19px; /* фото внутри карточки: ровно на отступ меньше, чем она сама */
+  --radius-s: 18px; /* кнопки и строки меню */
+  --lift: 0 0 0 1px var(--line), 0 18px 40px -16px rgb(28 29 25 / 0.3); /* только у того, что лежит поверх карты и фото */
 
   /* Быстрое начало и мягкая остановка: интерфейс отвечает сразу */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -30,31 +47,42 @@
 @media (max-width: 640px) {
   :root {
     /* Нижнее меню вместе с полоской «домой» у iPhone */
-    --tabbar: calc(62px + env(safe-area-inset-bottom, 0px));
+    --tabbar: calc(66px + env(safe-area-inset-bottom, 0px));
   }
 }
-/* Жёлтая полоса есть только на тестовом сайте */
+/* Полоса «Тестовая версия» есть только на тестовом сайте */
 :root:has(.test-strip) {
   --strip: 37px;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #111214;
-  --card: #1b1d20;
-  --soft: #282b30;
-  --ink: #f3f3f1;
-  --muted: #a9adb4;
-  --line: #2f3237;
-  --accent: #ff8069;
-  --button: #f3f3f1;
-  --on-button: #111214;
-  --hot: #ffa593;
-  --hot-soft: #45261f;
-  --ok: #8fe3b4;
-  --ok-soft: #173627;
-  --bad: #ffb4ba;
-  --bad-soft: #432428;
+  --bg: #121311;
+  --side: #1b1d19;
+  --card: #1e201c;
+  --soft: #2b2e28;
+  --ink: #f3f4ee;
+  --muted: #abafa2;
+  --line: #31342d;
+  --edge: #80857a;
+  --button: #f3f4ee;
+  --on-button: #1c1d19;
+  --lilac: #cbb6fb;
+  --accent: #c5f235;
+  --hot: #ff9f86;
+  --hot-soft: #4a2219;
+
+  --map-land: #3a3e36;
+  --map-busy: #666c5e;
+  --map-hover: #f3f4ee;
+  --map-home: #c5f235;
+  --map-arc: rgb(243 244 238 / 0.26);
+  --map-target: #c5f235;
+  --map-sea: #1b1d19;
+  --track: #3d4238;
+  --stage: #1e201c;
+
+  --lift: 0 0 0 1px var(--line), 0 18px 40px -16px rgb(0 0 0 / 0.7);
 }
 
 /* Те же цвета для классов Tailwind: text-muted, bg-soft, border-line */
@@ -64,26 +92,26 @@
   --color-soft: var(--soft);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --font-sans: 'Geologica Variable', 'Geologica Fallback', 'Segoe UI', system-ui, sans-serif;
+  --font-sans: 'Commissioner Variable', 'Commissioner Fallback', 'Segoe UI', system-ui, sans-serif;
 }
 
-/* Пока грузится Geologica, текст показывает Arial, подогнанный под её размеры.
+/* Пока грузится Commissioner, текст показывает Arial, подогнанный под его размеры.
    Поэтому строки не прыгают, когда шрифт приходит. */
 @font-face {
-  font-family: 'Geologica Fallback';
+  font-family: 'Commissioner Fallback';
   src: local('Arial'), local('Roboto');
-  font-weight: 400 500;
-  size-adjust: 107.5%;
-  ascent-override: 90.7%;
-  descent-override: 25.6%;
+  font-weight: 400 560;
+  size-adjust: 99.4%;
+  ascent-override: 102.3%;
+  descent-override: 20.7%;
   line-gap-override: 0%;
 }
 @font-face {
-  font-family: 'Geologica Fallback';
+  font-family: 'Commissioner Fallback';
   src: local('Arial Bold'), local('Roboto Bold');
-  font-weight: 600 700;
-  size-adjust: 103.5%;
-  ascent-override: 94.2%;
-  descent-override: 26.6%;
+  font-weight: 561 750;
+  size-adjust: 94.7%;
+  ascent-override: 107.3%;
+  descent-override: 21.7%;
   line-gap-override: 0%;
 }

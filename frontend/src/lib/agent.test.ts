@@ -1,14 +1,17 @@
-import { expect, test } from 'vitest'
+import { afterAll, beforeAll, expect, test, vi } from 'vitest'
 import type { Grant, UniversityCard } from '../api/client'
 import { describe } from './achievement'
 import { en } from '../i18n/en'
 import { kk } from '../i18n/kk'
 import { ru } from '../i18n/ru'
-import { askBy, check, checkText, firstTasks, planTasks, progress, suggest, type CheckId, type Me, type Value } from './agent'
+import { askBy, byDeadline, check, checkText, firstTasks, planTasks, progress, suggest, type CheckId, type Me, type Value } from './agent'
 import type { Application, Doc } from './applications'
 import type { Form } from './form'
 
 const today = new Date(2026, 11, 27)
+// Часы стоят: год в датах пишется, только если он не текущий, и без этого тест упал бы 1 января
+beforeAll(() => void vi.setSystemTime(today))
+afterAll(() => void vi.useRealTimers())
 const uni = (over: Partial<UniversityCard> = {}) =>
   ({
     id: 1, slug: 'one', name_en: 'One University', sat_required: 'optional', sat_min: null, sat_p25: null, sat_p75: null, ielts_min: null, toefl_ibt_min: null,
@@ -180,6 +183,27 @@ test('длинный план сначала короткий, но ради о�
   const tasks = (count: number) => Array.from({ length: count }, (_, at) => at)
   for (const count of [0, 6, 7, 8]) expect(firstTasks(tasks(count))).toHaveLength(count)
   expect(firstTasks(tasks(9))).toEqual([0, 1, 2, 3, 4, 5])
+})
+
+test('дела стоят по срокам заявок, общий документ у самой ранней, без срока в конце', () => {
+  const all = [
+    { app: app({ ref: 3, docs: docs('essay') }), uni: uni({ id: 3, next_deadline: null }) },
+    { app: app({ ref: 2, docs: docs('passport', 'references') }), uni: uni({ id: 2, next_deadline: '2027-04-15' }) },
+    { app: app({ docs: docs('passport') }), uni: uni() },
+  ]
+  expect(byDeadline(planTasks(all, me(), today), today).map(({ date, tasks }) => [date, tasks.map((task) => task.key)])).toEqual([
+    ['2027-03-01', ['doc:passport', 'send:uni:1']],
+    ['2027-04-15', ['doc:references:uni:2', 'send:uni:2']],
+    [null, ['doc:essay:uni:3', 'send:uni:3']],
+  ])
+})
+
+test('срок по прошлому году помечен как ожидаемый, пока на этот день нет точного', () => {
+  const guess = { app: app({ kind: 'grant', ref: 'gks', docs: docs('passport') } as Partial<Application>), grant: grant({ dates_status: 'estimated' }) }
+  const sure = { app: app(), uni: uni({ next_deadline: '2027-02-20' }) }
+  const expected = (all: Parameters<typeof planTasks>[0]) => byDeadline(planTasks(all, me(), today), today).map((stage) => stage.expected)
+  expect(expected([guess])).toEqual([true])
+  expect(expected([guess, sure])).toEqual([false])
 })
 
 test('советы: подходящие вузы и гранты, на которые можно успеть, полный грант первым', () => {

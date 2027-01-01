@@ -1,23 +1,26 @@
 import type { ComponentType } from 'react'
 import { createBrowserRouter, useRouteError } from 'react-router'
 import Layout from './components/Layout'
-import { Failed, Loading, NotFound, RowSkeletons } from './components/states'
+import Page from './components/Page'
+import { Broken, Loading, NotFound, RowSkeletons } from './components/states'
 import Catalog from './pages/Catalog'
 
 /** Страница загружается, когда её открыли: каталог появляется быстрее даже на слабом интернете. */
 const page = (load: () => Promise<{ default: ComponentType }>) => ({
   lazy: async () => ({ Component: (await load()).default }),
   hydrateFallbackElement: (
-    <Loading>
-      <RowSkeletons count={4} />
-    </Loading>
+    <Page>
+      <Loading>
+        <RowSkeletons count={4} />
+      </Loading>
+    </Page>
   ),
 })
 
 /** Страница сломалась или не скачалась: меню остаётся, можно попробовать ещё раз. */
 function Crash() {
   console.error(useRouteError())
-  return <Failed onRetry={() => location.reload()} />
+  return <Broken onRetry={() => location.reload()} />
 }
 
 export const router = createBrowserRouter([
@@ -36,6 +39,8 @@ export const router = createBrowserRouter([
           { path: 'agent', ...page(() => import('./pages/Agent')) },
           { path: 'agent/form', ...page(() => import('./pages/Form')) },
           { path: 'agent/:kind/:slug', ...page(() => import('./pages/Prepare')) },
+          { path: 'letters', ...page(() => import('./pages/Letters')) },
+          { path: 'letters/:tab', ...page(() => import('./pages/Letters')) },
           { path: 'favorites', ...page(() => import('./pages/Favorites')) },
           { path: 'applications', ...page(() => import('./pages/Applications')) },
           { path: 'deadlines', ...page(() => import('./pages/Deadlines')) },

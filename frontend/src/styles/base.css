@@ -1,15 +1,23 @@
 /* Общие детали: текст, кнопки, поля, пометки. */
 html {
   scrollbar-gutter: stable; /* страница не сдвигается, когда появляется прокрутка */
+  scrollbar-color: var(--edge) transparent;
+  background: var(--bg);
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent; /* у всех кнопок есть своё нажатие, серая вспышка не нужна */
 }
 body {
   min-height: 100dvh;
-  background: var(--bg);
   color: var(--ink);
-  font: 400 15px/1.5 var(--font-sans);
+  font: 400 16px/1.5 var(--font-sans);
+  font-variant-numeric: lining-nums;
+  accent-color: var(--accent);
+  caret-color: var(--accent);
   overflow-wrap: break-word; /* длинная почта или ссылка не растянет страницу */
+}
+::selection {
+  background: var(--lime);
+  color: var(--on-lime);
 }
 :focus-visible {
   outline: 3px solid var(--accent);
@@ -19,55 +27,55 @@ body {
   outline: none; /* сюда фокус переносит страница, а не человек */
 }
 h1 {
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
+  font-size: 42px;
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.034em;
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 h2 {
-  font-size: 21px;
-  font-weight: 700;
+  font-size: 23px;
+  font-weight: 650;
   line-height: 1.2;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
-h3 {
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.28;
-  letter-spacing: -0.01em;
+h3,
+.item-name {
+  font-size: 18.5px;
+  font-weight: 650;
+  line-height: 1.25;
   text-wrap: pretty;
   overflow-wrap: anywhere;
 }
-.lead {
-  margin: 8px 0 20px;
-  max-width: 62ch;
-  color: var(--muted);
-  font-size: 16px;
-  text-wrap: pretty;
+/* Название вуза или гранта в списке. Уровень заголовка зависит от страницы, вид одинаковый. */
+.item-name {
+  letter-spacing: normal;
+  text-wrap: balance;
 }
-.lead b,
-.lead a {
-  color: var(--ink);
-  font-weight: 600;
+.lead {
+  max-width: 62ch;
+  font-size: 17.5px;
+  line-height: 1.45;
+  text-wrap: pretty;
 }
 .note {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
   text-wrap: pretty;
 }
 .link {
-  color: var(--ink);
-  font-weight: 500;
+  font-weight: 550;
   text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
-  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
 }
 .empty {
-  padding: 32px 0;
+  padding: 24px 0 32px;
   color: var(--muted);
-  font-size: 16px;
+  font-size: 17px;
 }
 .empty > .btn {
   margin-top: 16px;
@@ -97,12 +105,12 @@ summary {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 44px;
-  padding: 8px 18px;
+  min-height: 46px;
+  padding: 8px 20px;
   border-radius: var(--radius-s);
   background: var(--button);
   color: var(--on-button);
-  font-size: 14.5px;
+  font-size: 15.5px;
   font-weight: 600;
   line-height: 1.25;
   text-align: center;
@@ -115,9 +123,11 @@ summary {
   color: var(--ink);
 }
 .btn.small {
-  min-height: 38px;
-  padding: 6px 14px;
-  font-size: 14px;
+  position: relative;
+  min-height: 40px;
+  padding: 6px 15px;
+  border-radius: 16px;
+  font-size: 15px;
 }
 .btn:active,
 .chip:active,
@@ -143,7 +153,7 @@ summary {
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 50%;
+  border-radius: 16px;
   color: var(--muted);
   transition:
     transform 140ms var(--ease-out),
@@ -154,6 +164,13 @@ summary {
   content: '';
   position: absolute;
   inset: -2px; /* пальцу нужно не меньше 44 точек */
+}
+/* Кнопка поверх фото: своя подложка, иначе на светлом снимке она пропадёт */
+.on-photo {
+  position: absolute;
+  z-index: 1;
+  background: var(--card);
+  color: var(--muted);
 }
 .star[aria-pressed='true'] {
   color: var(--accent);
@@ -166,30 +183,52 @@ summary {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin: 12px 0 24px;
+  margin: 14px 0 20px;
 }
 .chip {
+  position: relative;
   display: inline-flex;
   flex: none;
   align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  padding: 7px 16px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  font-size: 14.5px;
-  font-weight: 500;
+  gap: 7px;
+  min-height: 42px;
+  padding: 7px 17px;
+  border-radius: 21px;
+  background: var(--card);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 15.5px;
+  font-weight: 550;
   white-space: nowrap;
-  transition: transform 140ms var(--ease-out);
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms ease;
 }
 .chip span {
-  opacity: 0.65;
-  font-variant-numeric: tabular-nums;
+  color: var(--muted);
 }
 .chip[aria-pressed='true'] {
-  border-color: transparent;
   background: var(--button);
+  box-shadow: none;
   color: var(--on-button);
+}
+.chip[aria-pressed='true'] span {
+  color: inherit;
+  opacity: 0.75;
+}
+
+/* Невидимый запас сверху и снизу: пальцу нужно не меньше 44 точек в высоту */
+.btn.small::before,
+.chip::after,
+.link.alone::before {
+  content: '';
+  position: absolute;
+  inset: -2px 0;
+}
+.link.alone {
+  position: relative;
+}
+.link.alone::before {
+  inset-block: -13px;
 }
 
 /* --- поля --- */
@@ -205,18 +244,18 @@ summary {
   pointer-events: none;
 }
 .field > svg:first-child {
-  left: 15px;
+  left: 17px;
 }
 .field > svg:last-child {
-  right: 13px;
+  right: 14px;
 }
 .input,
 .field select {
   width: 100%;
   height: 50px;
-  padding: 0 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-s);
+  padding: 0 16px;
+  border: 1px solid var(--edge);
+  border-radius: 20px;
   background: var(--card);
   color: var(--ink);
   font-size: 16px; /* меньше нельзя: iPhone увеличит всю страницу */
@@ -231,48 +270,78 @@ textarea.input {
   height: auto;
   min-height: 132px;
   max-height: 60dvh; /* длинное эссе прокручивается внутри: до конца страницы можно добраться */
-  padding: 12px 14px;
+  padding: 13px 16px;
   line-height: 1.5;
   resize: vertical;
   field-sizing: content; /* поле растёт вместе с текстом там, где браузер это умеет */
 }
 .input[aria-invalid='true'] {
-  border-color: var(--bad);
+  border-color: var(--hot);
 }
 .input[type='search'] {
-  padding-left: 46px;
+  padding-left: 48px;
 }
 .input[type='search']::-webkit-search-cancel-button {
   cursor: pointer;
 }
 .field select {
   appearance: none;
-  padding-right: 38px;
+  padding-right: 40px;
 }
 
 .segmented {
   display: inline-flex;
-  padding: 3px;
-  border-radius: 12px;
+  padding: 4px;
+  border-radius: 19px;
   background: var(--soft);
 }
 .segmented button {
   position: relative;
-  min-height: 34px;
-  padding: 4px 11px;
-  border-radius: 9px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: 15px;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 600;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
 }
 .segmented button::before {
   content: '';
   position: absolute;
-  inset: -5px 0; /* пальцу нужно не меньше 44 точек в высоту */
+  inset: -4px 0; /* пальцу нужно не меньше 44 точек в высоту */
 }
 .segmented button[aria-pressed='true'] {
-  background: var(--bg);
-  color: var(--ink);
+  background: var(--button);
+  color: var(--on-button);
+}
+
+/* Галочка с мягкими углами, одна на всех страницах */
+[type='checkbox'] {
+  appearance: none;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--edge);
+  border-radius: 7px;
+  background: var(--card);
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
+}
+[type='checkbox']:checked {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+[type='checkbox']:checked::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: var(--card);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m2.5 7.6 3 3 6-7'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 /* Список с галочками: документы, условия гранта, дела */
@@ -291,12 +360,6 @@ textarea.input {
   line-height: 1.35;
   cursor: pointer;
 }
-.ticks input {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  accent-color: var(--accent);
-}
 .ticks label > span {
   min-width: 0;
   overflow-wrap: anywhere;
@@ -304,7 +367,7 @@ textarea.input {
 .ticks small {
   display: block;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 14.5px;
 }
 .ticks.struck input:checked + span {
   color: var(--muted);
@@ -314,6 +377,9 @@ textarea.input {
   width: 34px;
   height: 34px;
 }
+.ticks .icon-btn::before {
+  inset: -5px;
+}
 
 /* Раскрывающаяся строка */
 .fold summary {
@@ -321,9 +387,9 @@ textarea.input {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 44px;
+  min-height: 46px;
   padding: 8px 0;
-  font-weight: 500;
+  font-weight: 550;
   list-style: none;
 }
 summary::-webkit-details-marker {
@@ -349,102 +415,107 @@ summary svg {
 .hot {
   color: var(--hot);
 }
-.bad {
-  color: var(--bad);
-}
 .place {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-top: 4px;
+  gap: 8px;
+  margin-top: 5px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 15px;
+}
+.place > .flag {
+  align-self: flex-start; /* длинная строка переносится, а флаг остаётся у первой */
+  margin-top: 4px;
 }
 .flag {
   flex: none;
   width: 20px;
   height: 15px;
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px rgb(128 128 128 / 0.3);
+  border-radius: 4px;
+  box-shadow: 0 0 0 1px rgb(28 29 25 / 0.14);
 }
-.pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 12px;
-  border-radius: 20px;
-  background: var(--soft);
-  font-size: 13.5px;
+/* Сколько осталось до срока. Просто текст: плашка у каждой даты превращает список в пестроту */
+.due {
+  flex: none;
+  color: var(--muted);
+  font-size: 15px;
   font-weight: 600;
-  line-height: 1.4;
 }
-.pill.hot {
-  background: var(--hot-soft);
+.due.hot {
   color: var(--hot);
 }
-/* Уровень гранта — главное, что ищут, поэтому полный грант самый заметный */
+/* Уровень гранта — главное, что ищут: лайм — платят всё, сиреневый — платят за учёбу */
 .level {
-  display: inline-block;
   flex: none;
-  padding: 4px 11px;
-  border-radius: 20px;
-  background: var(--soft);
-  color: var(--ink);
-  font-size: 13.5px;
+  color: var(--muted);
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.4;
   white-space: nowrap;
 }
 .level.full {
-  background: #0c6e45;
-  color: #fff;
+  display: inline-block;
+  padding: 3px 12px 4px;
+  border-radius: 20px;
+  background: var(--lime);
+  color: var(--on-lime);
+}
+.level.tuition,
+.level.partial {
+  display: inline-block;
+  padding: 3px 12px 4px;
+  border-radius: 20px;
 }
 .level.tuition {
-  background: #ddf4e7;
-  color: #0c6e45;
+  background: var(--lilac);
+  color: var(--on-lime);
+}
+.level.partial {
+  background: var(--soft);
+  color: var(--ink);
 }
 .fit {
   display: flex;
   gap: 6px;
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 550;
 }
 .fit svg {
   flex: none;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 .fit.yes {
-  color: var(--ok);
+  color: var(--accent);
 }
 .fit.no {
-  color: var(--bad);
+  color: var(--hot);
 }
 
 .panel {
-  padding: 22px;
-  border: 1px solid var(--line);
+  padding: 24px 26px;
   border-radius: var(--radius);
   background: var(--card);
 }
 .panel.soft {
-  border-color: transparent;
-  background: var(--soft);
+  background: var(--side);
+}
+.panel.soft .btn.quiet {
+  background: var(--card); /* на бежевой панели тихая кнопка пропала бы */
 }
 .panel h2 {
   margin-bottom: 10px;
-  font-size: 17px;
+  font-size: 20px;
 }
 .warning {
-  padding: 12px 16px;
-  border-radius: var(--radius-s);
+  padding: 14px 18px;
+  border-radius: var(--radius-m);
   background: var(--hot-soft);
-  color: var(--hot);
-  font-size: 14.5px;
+  font-size: 15.5px;
   text-wrap: pretty;
 }
 
 .skeleton {
-  border-radius: 8px;
+  border-radius: 10px;
   background: var(--soft);
   animation: breathe 1.4s ease-in-out infinite alternate;
 }
@@ -458,46 +529,64 @@ summary svg {
   .link:hover {
     text-decoration-color: currentColor;
   }
+  .btn:not(.quiet, :disabled):hover {
+    background: color-mix(in srgb, var(--button) 88%, var(--accent));
+  }
   .btn.quiet:not(:disabled):hover,
   .icon-btn:hover {
-    background: color-mix(in srgb, var(--soft) 88%, var(--ink));
+    background: color-mix(in srgb, var(--soft) 90%, var(--ink));
+  }
+  .chip:not([aria-pressed='true']):hover,
+  .panel.soft .btn.quiet:hover {
+    background: var(--soft);
   }
   .icon-btn:hover {
     color: var(--ink);
+  }
+  .on-photo:hover {
+    background: var(--card);
   }
   .star[aria-pressed='true']:hover {
     color: var(--accent);
   }
-  .chip:not([aria-pressed='true']):hover {
-    background: var(--soft);
-  }
-  .segmented button:hover {
+  .segmented button:not([aria-pressed='true']):hover {
     color: var(--ink);
   }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 1020px) {
   h1 {
-    font-size: clamp(24px, 7.4vw, 29px); /* «исследовательский» помещается и на узком экране */
+    font-size: 35px;
+  }
+}
+@media (max-width: 640px) {
+  h1 {
+    font-size: clamp(26px, 8vw, 31px);
+  }
+  h2 {
+    font-size: 21px;
+  }
+  .lead {
+    font-size: 16.5px;
   }
   /* Фильтры листаются пальцем в одну строку, а не занимают пол-экрана */
   .chips {
     flex-wrap: nowrap;
-    margin-inline: -16px;
-    padding-inline: 16px;
+    margin: 8px calc(var(--gutter) * -1) 14px;
+    padding: 6px var(--gutter); /* место рамке фокуса: у ленты края обрезаны */
     overflow-x: auto;
     overscroll-behavior-x: contain;
     scrollbar-width: none;
   }
   .panel {
-    padding: 18px;
+    padding: 20px 18px;
   }
-  /* Два списка в ряд: подпись должна читаться целиком */
+  /* Два списка в ряд: подпись должна читаться целиком, казахская длиннее русской */
   .field select {
-    padding: 0 30px 0 12px;
+    padding: 0 28px 0 12px;
   }
   .field select + svg {
-    right: 9px;
+    right: 8px;
   }
 }
 

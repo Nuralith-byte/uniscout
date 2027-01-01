@@ -13,13 +13,13 @@ import { hasScores, profile } from '../lib/profile'
 import { useStore } from '../lib/store'
 import Icon from './Icon'
 
-export function StarButton({ id }: { id: number }) {
+export function StarButton({ id, onPhoto }: { id: number; onPhoto?: boolean }) {
   const t = useT()
   const on = useStore(favorites).includes(id)
   return (
     <button
       type="button"
-      className="icon-btn star"
+      className={onPhoto ? 'icon-btn star on-photo' : 'icon-btn star'}
       aria-pressed={on}
       aria-label={t.card.favorite}
       title={on ? t.card.unfavorite : t.card.favorite}
@@ -30,8 +30,8 @@ export function StarButton({ id }: { id: number }) {
   )
 }
 
-/** «Подаюсь» кладёт вуз или грант в заявки, после этого кнопка ведёт к ним. */
-export function ApplyButton({ target, small, onAdded }: { target: Target; small?: boolean; onAdded?: () => void }) {
+/** «Добавить в заявки» кладёт туда вуз или грант, после этого кнопка ведёт к ним. */
+export function ApplyButton({ target, small, quiet, onAdded }: { target: Target; small?: boolean; quiet?: boolean; onAdded?: () => void }) {
   const t = useT()
   const link = useRef<HTMLAnchorElement>(null)
   const size = small ? ' small' : ''
@@ -52,7 +52,7 @@ export function ApplyButton({ target, small, onAdded }: { target: Target; small?
       </Link>
     )
   return (
-    <button type="button" className={`btn${size}`} onClick={add}>
+    <button type="button" className={`btn${quiet ? ' quiet' : ''}${size}`} onClick={add}>
       {t.card.apply}
     </button>
   )

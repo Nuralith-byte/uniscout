@@ -7,6 +7,14 @@ const MONTHS: Record<Lang, string[]> = {
   kk: ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'],
   en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
 }
+const SHORT: Record<Lang, string[]> = {
+  ru: ['янв', 'фев', 'мар', 'апр', 'май', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'],
+  kk: ['қаң', 'ақп', 'нау', 'сәу', 'мам', 'мау', 'шіл', 'там', 'қыр', 'қаз', 'қар', 'жел'],
+  en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+}
+/** «2027-01» → «янв»: подпись под столбиком. */
+export const monthShort = (month: string, lang: Lang) => SHORT[lang][Number(month.slice(5, 7)) - 1]
+
 const SYMBOLS: Record<string, string> = {
   USD: '$', EUR: '€', GBP: '£', KRW: '₩', TRY: '₺', CAD: 'C$', AUD: 'A$', HKD: 'HK$', CNY: 'CN¥', JPY: '¥',
 }

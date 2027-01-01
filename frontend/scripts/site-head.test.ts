@@ -21,7 +21,7 @@ test('поисковики не найдут тестовый сайт, а ос�
 })
 
 test('шрифт русских и английских букв скачивается сразу, остальные по мере надобности', () => {
-  const fonts = ['cyrillic', 'cyrillic-ext', 'latin', 'latin-ext', 'greek'].map((name) => `assets/geologica-${name}-wght-normal-Ab1.woff2`)
+  const fonts = ['cyrillic', 'cyrillic-ext', 'latin', 'latin-ext', 'greek'].map((name) => `assets/commissioner-${name}-flar-normal-Ab1.woff2`)
   const loaded = headTags({}, ['assets/index-Xy.js', ...fonts]).filter((tag) => tag.attrs?.rel === 'preload')
   expect(loaded.map((tag) => tag.attrs?.href)).toEqual(['/' + fonts[0], '/' + fonts[2]])
 })

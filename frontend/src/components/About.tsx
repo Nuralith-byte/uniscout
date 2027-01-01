@@ -7,7 +7,6 @@ import { form, formProblems } from '../lib/form'
 import { money, shortDate } from '../lib/format'
 import { profile } from '../lib/profile'
 import { takeIn, understand, type Understood } from '../lib/understand'
-import Icon from './Icon'
 
 const SCORES = ['sat', 'ielts', 'unt', 'gpa', 'budget'] as const
 
@@ -29,8 +28,9 @@ export default function About() {
   }
 
   const score = (key: (typeof SCORES)[number], value: number) => `${t.profile[key]} ${key === 'budget' ? money(value, 'USD', lang) : value}`
+  const inside = (text: string, at: number) => (at && !/^\p{Lu}{2}/u.test(text) ? text[0].toLowerCase() + text.slice(1) : text) // «SAT 1350, средний балл 4.8»
   const facts = [
-    ...SCORES.filter((key) => me[key] !== null).map((key) => score(key, me[key]!)),
+    ...SCORES.filter((key) => me[key] !== null).map((key, at) => inside(score(key, me[key]!), at)),
     ...who.form.exams.split(',').map((exam) => exam.trim()),
     me.achievements.length ? t.agent.achievements(me.achievements.length) : '',
   ].filter(Boolean)
@@ -83,7 +83,7 @@ export default function About() {
   const left = formProblems(who.form, me).length
 
   return (
-    <section className="panel about">
+    <section className={shown === 'rest' ? 'about brief' : 'panel about'}>
       <h2 tabIndex={-1} ref={shown === 'rest' ? startHere : undefined}>
         {t.agent.about}
       </h2>
@@ -170,22 +170,15 @@ export default function About() {
 
       {shown === 'rest' && (
         <>
-          <ul className="facts">
-            {facts.map((fact, place) => (
-              <li key={place} className="pill">
-                {fact}
-              </li>
-            ))}
-          </ul>
-          <div className="actions">
-            <button type="button" className="btn quiet" onClick={() => go('write')}>
-              <Icon name="plus" size={18} />
+          <p className="facts">{facts.join(', ')}</p>
+          <div className="links">
+            <button type="button" className="link alone" onClick={() => go('write')}>
               {t.agent.addMore}
             </button>
-            <Link to="/agent/form" className="btn quiet">
+            <Link to="/agent/form" className="link alone">
               {left ? t.agent.formLeft(left) : t.agent.form}
             </Link>
-            <Link to="/profile" className="btn quiet">
+            <Link to="/profile" className="link alone">
               {t.agent.scores}
             </Link>
           </div>

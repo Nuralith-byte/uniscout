@@ -7,6 +7,9 @@
 Нужен Pillow (requirements-dev.txt). Картинки ложатся в frontend/public/photos, подписи — в photos.json.
 Подпись обязательна: лицензии CC разрешают показывать фото только с автором и ссылкой.
 
+Какое фото выбирать: главный корпус или главный вход, снятый спереди. По нему абитуриент узнаёт вуз.
+Карточка показывает середину снимка, поэтому лишнее по краям отрезаем (CROP).
+
 Правила Wikimedia для программ (https://wikitech.wikimedia.org/wiki/Robot_policy): понятно представиться
 и указать контакт, спрашивать данные о файлах одним запросом, качать картинки по одной и только
 стандартных размеров. Контакт — почта или сайт — задаётся переменной окружения PHOTO_CONTACT.
@@ -30,6 +33,22 @@ PHOTOS: dict[str, dict] = json.loads(CREDITS.read_text(encoding="utf-8")) if CRE
 FREE_LICENSE = re.compile(r"^(CC0|CC BY(-SA)? \d\.\d( \w{2})?|Public domain)$", re.IGNORECASE)
 # mit.webp для страницы вуза, mit-s.webp для карточки, mit-xs.webp для списков и меток на карте
 WIDTHS = {"": 1280, "-s": 640, "-xs": 240}
+# Какую часть снимка оставить: слева, сверху, справа, снизу в долях ширины и высоты.
+# Меняешь вузу фото — поправь и его строку
+CROP = {
+    "asu": (0.003, 0.005, 0.995, 0.995),
+    "bogazici": (0, 0.026, 0.914, 0.996),
+    "hku": (0, 0.023, 0.922, 0.938),
+    "kaist": (0, 0.156, 0.719, 0.922),
+    "mit": (0, 0, 1, 0.888),
+    "nu-kz": (0.109, 0, 1, 0.8125),
+    "snu": (0.0156, 0.07, 1, 0.996),
+    "tum": (0, 0, 1, 0.892),
+    "ucl": (0.047, 0, 0.964, 0.924),
+    "university-of-toronto": (0.039, 0, 0.942, 0.903),
+}
+# Вечерний снимок темнеет среди дневных. Насколько осветлить: 1 — не менять, 2 — намного светлее
+LIGHTER = {"kaist": 1.6}
 
 
 def is_free(license_name: str) -> bool:
@@ -91,6 +110,20 @@ def details(titles: dict[str, str]) -> dict[str, dict]:
     return found
 
 
+def save(slug: str, image) -> tuple[int, int]:
+    """Обрезает снимок по CROP, осветляет по LIGHTER и сохраняет в трёх размерах."""
+    left, top, right, bottom = CROP.get(slug, (0, 0, 1, 1))
+    w, h = image.size
+    image = image.crop((round(left * w), round(top * h), round(right * w), round(bottom * h)))
+    if light := LIGHTER.get(slug):
+        image = image.point([round(255 * (tone / 255) ** (1 / light)) for tone in range(256)] * 3)
+    for suffix, width in WIDTHS.items():
+        copy = image.copy()
+        copy.thumbnail((width, width))
+        copy.save(FOLDER / f"{slug}{suffix}.webp", quality=80, method=6)
+    return image.size
+
+
 def add_photos(titles: dict[str, str]) -> None:
     from PIL import Image, ImageOps
 
@@ -99,16 +132,12 @@ def add_photos(titles: dict[str, str]) -> None:
     with client() as http:
         for slug, photo in found.items():
             image = Image.open(BytesIO(get(http, photo.pop("download")).content))
-            image = ImageOps.exif_transpose(image).convert("RGB")
-            for suffix, width in WIDTHS.items():
-                copy = image.copy()
-                copy.thumbnail((width, width))
-                copy.save(FOLDER / f"{slug}{suffix}.webp", quality=80, method=6)
+            width, height = save(slug, ImageOps.exif_transpose(image).convert("RGB"))
             PHOTOS[slug] = photo
             CREDITS.write_text(
                 json.dumps(dict(sorted(PHOTOS.items())), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
             )
-            print(f"{slug}: {image.width}×{image.height}, {photo['author']}, {photo['license']}", flush=True)
+            print(f"{slug}: {width}×{height}, {photo['author']}, {photo['license']}", flush=True)
             time.sleep(1)
 
 

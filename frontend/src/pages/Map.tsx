@@ -52,6 +52,8 @@ export default function MapPage() {
   const [region, setRegion] = useState<Region | 'whole' | null>(null)
   const map = useRef<MapHandle>(null)
   const head = useRef<HTMLElement>(null)
+  // Карта спрашивает о месте раньше, чем React заполнит ссылку на лист, поэтому идём к нему от шапки
+  const stage = () => head.current!.nextElementSibling as HTMLElement
   const card = useRef<HTMLElement>(null)
   const byKeyboard = useRef(false)
   const opener = useRef<Element | null>(null)
@@ -82,7 +84,7 @@ export default function MapPage() {
   const close = () => {
     // Фокус был в карточке: возвращаем его на метку, иначе Tab начнёт страницу сначала
     if (card.current?.contains(document.activeElement)) {
-      const back = opener.current?.isConnected ? opener.current : head.current!.parentElement!.querySelector('.world')
+      const back = opener.current?.isConnected ? opener.current : stage().querySelector('.world')
       ;(back as HTMLElement).focus({ preventScroll: true })
     }
     setList(null)
@@ -105,15 +107,12 @@ export default function MapPage() {
     byKeyboard.current = false
   }, [picked?.id, list])
 
-  // Карта спрашивает об этом раньше, чем React заполнит ссылки на соседей, поэтому ищем их на самой странице
   const pad = (): Pad => {
-    const page = head.current!.parentElement!
-    const box = page.getBoundingClientRect()
-    const top = head.current!.getBoundingClientRect().bottom - box.top
-    const open = page.querySelector('.map-card')?.getBoundingClientRect()
+    const box = stage().getBoundingClientRect()
+    const open = stage().querySelector('.map-card')?.getBoundingClientRect()
     const across = open && open.width > box.width * 0.6 // на телефоне карточка во всю ширину, на компьютере сбоку
     return {
-      top: top + 28,
+      top: 44,
       right: 68,
       bottom: (across ? box.bottom - open.top : 24) + 48,
       left: (open && !across ? open.right - box.left : 0) + 44,
@@ -127,7 +126,7 @@ export default function MapPage() {
         if (event.key === 'Escape') close()
       }}
     >
-      <header className="map-head" ref={head}>
+      <header className="head map-head" ref={head}>
         <div>
           <h1>{t.map.title}</h1>
           <p className="note">{t.map.hint}</p>
@@ -165,95 +164,98 @@ export default function MapPage() {
             </button>
           </div>
         </div>
-        {!data && !error && <Loading />}
-        {error && !data && <Failed onRetry={refetch} />}
-        {data && !unis.length && (
-          <p className="warning" role="status">
-            {t.map.empty}
-          </p>
-        )}
       </header>
 
-      <WorldMap
-        ref={map}
-        unis={unis}
-        picked={picked}
-        pad={pad}
-        onPick={(some, { detail }) => {
-          byKeyboard.current = detail === 0
-          opener.current = document.activeElement
-          openList(t.map.unisIn(some.length), some)
-        }}
-        onCountry={(code) => {
-          opener.current = null
-          openList(countryName(code, lang), unis.filter((uni) => uni.country_code === code), true)
-        }}
-        onEmpty={close}
-        onMove={() => region && setRegion(null)}
-      />
+      <div className="sheet map-stage">
+        <WorldMap
+          ref={map}
+          unis={unis}
+          picked={picked}
+          pad={pad}
+          onPick={(some, { detail }) => {
+            byKeyboard.current = detail === 0
+            opener.current = document.activeElement
+            openList(t.map.unisIn(some.length), some)
+          }}
+          onCountry={(code) => {
+            opener.current = null
+            openList(countryName(code, lang), unis.filter((uni) => uni.country_code === code), true)
+          }}
+          onEmpty={close}
+          onMove={() => region && setRegion(null)}
+        />
 
-      <div className="map-zoom">
-        <button type="button" aria-label={t.map.zoomIn} title={t.map.zoomIn} onClick={() => map.current!.zoom(1.8)}>
-          <Icon name="plus" />
-        </button>
-        <button type="button" aria-label={t.map.zoomOut} title={t.map.zoomOut} onClick={() => map.current!.zoom(1 / 1.8)}>
-          <Icon name="minus" />
-        </button>
-      </div>
+        {(!data || !unis.length) && (
+          <div className="map-news">
+            {!data && !error && <Loading />}
+            {!data && error && <Failed onRetry={refetch} />}
+            {data && <p role="status">{t.map.empty}</p>}
+          </div>
+        )}
 
-      {(picked || listed.length > 0) && (
-        <section
-          className={picked ? 'map-card' : 'map-card listed'}
-          ref={card}
-          tabIndex={-1}
-          aria-label={picked ? local(picked, 'name', lang) : list!.title}
-        >
-          <button type="button" className="icon-btn shut" aria-label={t.common.close} onClick={close}>
-            <Icon name="close" />
+        <div className="map-zoom">
+          <button type="button" aria-label={t.map.zoomIn} title={t.map.zoomIn} onClick={() => map.current!.zoom(1.8)}>
+            <Icon name="plus" />
           </button>
-          {picked ? (
-            <>
-              <div className="photo">
-                <Cover of={picked} small eager />
-                <Level level={picked.grant_level} />
-              </div>
-              <div className="text">
-                <h2>
-                  <Link to={`/u/${picked.slug}`}>{local(picked, 'name', lang)}</Link>
-                </h2>
-                <Place of={picked} />
-                <Far uni={picked} />
-                <Price uni={picked} />
-                <Fit uni={picked} />
-              </div>
-              <div className="actions">
-                <Link to={`/u/${picked.slug}`} className="btn small">
-                  {t.map.details}
-                </Link>
-                <CompareButton id={picked.id} small />
-                <StarButton id={picked.id} />
-              </div>
-            </>
-          ) : (
-            <>
-              <h2>{list!.title}</h2>
-              <ul>
-                {listed.map((uni) => (
-                  <li key={uni.id}>
-                    <button type="button" onClick={() => pick(uni)}>
-                      <Cover of={uni} thumb />
-                      <span>
-                        <b>{local(uni, 'name', lang)}</b>
-                        <Level level={uni.grant_level} />
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </>
-          )}
-        </section>
-      )}
+          <button type="button" aria-label={t.map.zoomOut} title={t.map.zoomOut} onClick={() => map.current!.zoom(1 / 1.8)}>
+            <Icon name="minus" />
+          </button>
+        </div>
+
+        {(picked || listed.length > 0) && (
+          <section
+            className={picked ? 'map-card' : 'map-card listed'}
+            ref={card}
+            tabIndex={-1}
+            aria-label={picked ? local(picked, 'name', lang) : list!.title}
+          >
+            <button type="button" className="icon-btn shut" aria-label={t.common.close} onClick={close}>
+              <Icon name="close" />
+            </button>
+            {picked ? (
+              <>
+                <div className="photo">
+                  <Cover of={picked} small eager />
+                  <Level level={picked.grant_level} />
+                </div>
+                <div className="text">
+                  <h2>
+                    <Link to={`/u/${picked.slug}`}>{local(picked, 'name', lang)}</Link>
+                  </h2>
+                  <Place of={picked} />
+                  <Far uni={picked} />
+                  <Price uni={picked} />
+                  <Fit uni={picked} />
+                </div>
+                <div className="actions">
+                  <Link to={`/u/${picked.slug}`} className="btn small">
+                    {t.map.details}
+                  </Link>
+                  <CompareButton id={picked.id} small />
+                  <StarButton id={picked.id} />
+                </div>
+              </>
+            ) : (
+              <>
+                <h2>{list!.title}</h2>
+                <ul>
+                  {listed.map((uni) => (
+                    <li key={uni.id}>
+                      <button type="button" onClick={() => pick(uni)}>
+                        <Cover of={uni} thumb />
+                        <span>
+                          <b>{local(uni, 'name', lang)}</b>
+                          <Level level={uni.grant_level} />
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </section>
+        )}
+      </div>
     </div>
   )
 }

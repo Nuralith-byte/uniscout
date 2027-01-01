@@ -5,6 +5,7 @@ import { Count } from '../components/controls'
 import Cover from '../components/Cover'
 import Flag from '../components/Flag'
 import Icon from '../components/Icon'
+import Page from '../components/Page'
 import { Failed, Loading, RowSkeletons, useTitle } from '../components/states'
 import { SOON } from '../components/UniversityCard'
 import { local, useLang, useT } from '../i18n'
@@ -42,7 +43,7 @@ function Stop({ item }: { item: DeadlineItem }) {
           </Link>
         </h3>
       </div>
-      <span className={hot ? 'pill hot' : 'left'}>{item.sent ? t.deadlines.sent : t.common.daysLeft(left)}</span>
+      <span className={hot ? 'due hot' : 'due'}>{item.sent ? t.deadlines.sent : t.common.daysLeft(left)}</span>
     </li>
   )
 }
@@ -64,9 +65,7 @@ export default function Deadlines() {
   const failed = (unis.error && !unis.data) || (grants.error && !grants.data)
 
   return (
-    <>
-      <h1>{t.deadlines.title}</h1>
-      <p className="lead">{t.deadlines.lead}</p>
+    <Page title={t.deadlines.title} lead={t.deadlines.lead}>
       <div className="chips">
         {CHIPS.map((name) => (
           <button key={name} type="button" className="chip" aria-pressed={chip === name} onClick={() => setPicked(name)}>
@@ -108,6 +107,6 @@ export default function Deadlines() {
           ))}
         </div>
       )}
-    </>
+    </Page>
   )
 }

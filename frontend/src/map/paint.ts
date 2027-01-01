@@ -12,7 +12,7 @@ export interface Arcs {
 
 const COLORS = ['land', 'busy', 'hover', 'home', 'arc', 'target'] as const
 export type Palette = Record<(typeof COLORS)[number], string>
-/** Цвета карты лежат в map.css вместе с остальным оформлением. */
+/** Цвета карты лежат в tokens.css вместе с остальными. */
 export function readPalette(root: Element): Palette {
   const style = getComputedStyle(root)
   return Object.fromEntries(COLORS.map((name) => [name, style.getPropertyValue(`--map-${name}`).trim()])) as Palette

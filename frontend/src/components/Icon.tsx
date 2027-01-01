@@ -1,10 +1,5 @@
 const PATHS = {
-  catalog: (
-    <>
-      <circle cx="12" cy="12" r="10" />
-      <path d="m16.2 7.8-2.1 6.3-6.3 2.1 2.1-6.3z" />
-    </>
-  ),
+  catalog: <path d="M3 21h18M5 21V10M19 21V10M9.7 21v-7M14.3 21v-7M12 3 3 7.7V10h18V7.7z" />,
   grants: <path d="M22 9.5 12 5 2 9.5 12 14zM6 11.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-4.5M22 9.5V15" />,
   map: <path d="M9 4 3 6.5v14L9 18l6 2.5 6-2.5V4l-6 2.5zM9 4v14M15 6.5v14" />,
   compare: (
@@ -20,6 +15,8 @@ const PATHS = {
       <path d="M9 2h6v4H9zM8.5 14l2.5 2.5 4.5-5" />
     </>
   ),
+  letter: <path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z" />,
+  talk: <path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5A8.4 8.4 0 1 1 21 11.5z" />,
   send: <path d="m22 2-7 20-4-9-9-4zM22 2 11 13" />,
   calendar: (
     <>
@@ -79,14 +76,15 @@ const PATHS = {
 export type IconName = keyof typeof PATHS
 
 export default function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
+  const side = `${size / 16}rem` // значок растёт вместе с текстом, если в браузере выбран крупный шрифт
   return (
     <svg
-      width={size}
-      height={size}
+      width={side}
+      height={side}
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2"
+      strokeWidth="1.9"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden="true"

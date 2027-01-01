@@ -7,6 +7,7 @@ import Flag, { Place } from '../components/Flag'
 import { Timing } from '../components/GrantRow'
 import Icon from '../components/Icon'
 import Meter from '../components/Meter'
+import Page from '../components/Page'
 import { Failed, Loading, RowSkeletons, useTitle } from '../components/states'
 import { SOON } from '../components/UniversityCard'
 import { useLang, useT } from '../i18n'
@@ -52,7 +53,7 @@ function Card(one: Case) {
       {app.status === 'preparing' && (
         <>
           {left !== null && (
-            <span className={left <= SOON ? 'pill hot' : 'pill'}>
+            <span className={left <= SOON ? 'due hot' : 'due'}>
               {t.common.daysLeft(left)}, {t.common.until(dayMonth(uni!.next_deadline!, lang))}
             </span>
           )}
@@ -81,7 +82,7 @@ function Card(one: Case) {
       )}
       {app.status === 'sent' && (
         <>
-          {app.sentOn && <span className="pill">{t.applications.sentOn(dayMonth(app.sentOn, lang))}</span>}
+          {app.sentOn && <span className="due">{t.applications.sentOn(dayMonth(app.sentOn, lang))}</span>}
           <div className="actions">
             {button('accepted', t.applications.accepted)}
             {button('rejected', t.applications.rejected, true)}
@@ -102,9 +103,9 @@ function Card(one: Case) {
 }
 
 const COLUMNS: { name: 'preparing' | 'sent' | 'answered'; statuses: Status[]; dot: string }[] = [
-  { name: 'preparing', statuses: ['preparing'], dot: 'var(--hot)' },
-  { name: 'sent', statuses: ['sent'], dot: 'var(--muted)' },
-  { name: 'answered', statuses: ['accepted', 'rejected'], dot: 'var(--ok)' },
+  { name: 'preparing', statuses: ['preparing'], dot: 'var(--button)' },
+  { name: 'sent', statuses: ['sent'], dot: 'var(--edge)' },
+  { name: 'answered', statuses: ['accepted', 'rejected'], dot: 'var(--accent)' },
 ]
 
 export default function Applications() {
@@ -114,8 +115,19 @@ export default function Applications() {
   useTitle(t.applications.title)
 
   return (
-    <>
-      <h1>{t.applications.title}</h1>
+    <Page
+      title={t.applications.title}
+      lead={
+        apps.length > 0 && (
+          <>
+            {t.applications.lead}{' '}
+            <Link className="link" to="/agent">
+              {t.agent.openPlan}
+            </Link>
+          </>
+        )
+      }
+    >
       {apps.length === 0 ? (
         <div className="empty">
           <p>{t.applications.empty}</p>
@@ -125,12 +137,6 @@ export default function Applications() {
         </div>
       ) : (
         <>
-          <p className="lead">
-            {t.applications.lead}{' '}
-            <Link className="link" to="/agent">
-              {t.agent.openPlan}
-            </Link>
-          </p>
           {failed && <Failed onRetry={retry} />}
           {!ready && !failed && (
             <Loading>
@@ -159,6 +165,6 @@ export default function Applications() {
           )}
         </>
       )}
-    </>
+    </Page>
   )
 }

@@ -4,6 +4,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router'
 import { api, type SearchParams } from '../api/client'
 import { Count } from '../components/controls'
 import Icon from '../components/Icon'
+import Page from '../components/Page'
 import { CardSkeletons, Failed, Loading, useTitle } from '../components/states'
 import UniversityCard, { SOON } from '../components/UniversityCard'
 import { useLang, useT } from '../i18n'
@@ -108,7 +109,7 @@ export default function Catalog() {
     soon: useCount('soon'),
   }
 
-  const counted = counts.all !== undefined && (counts.fit !== undefined || !hasScores(me))
+  const counted = counts.all !== undefined && counts.full !== undefined && (counts.fit !== undefined || !hasScores(me))
 
   const change = (key: string, value: string) =>
     setAddress(
@@ -145,17 +146,22 @@ export default function Catalog() {
     .sort((a, b) => a.name.localeCompare(b.name, lang))
 
   return (
-    <>
-      <h1>{t.catalog.title}</h1>
-      {/* Пока числа в пути, строки не видно, но место занято: фильтры под ней не сдвинутся */}
-      <p className={counted ? 'lead' : 'lead invisible'}>
-        {t.catalog.total(counts.all ?? 10)}.{' '}
-        <Link to="/profile" className="link">
-          {hasScores(me) ? t.catalog.fits(counts.fit ?? 10) : t.catalog.fillIn}
-        </Link>
-      </p>
-
-      <div className="tools">
+    <Page
+      title={t.catalog.title}
+      banner="/photos/university-of-toronto.webp"
+      lead={
+        // Пока числа в пути, строки не видно, но место занято: шапка не изменит высоту
+        <span className={counted ? undefined : 'invisible'}>
+          <span className="counts">
+            {t.catalog.total(counts.all ?? 10)}, {t.catalog.withGrant(counts.full ?? 5)}.{' '}
+          </span>
+          <Link to="/profile" className="link">
+            {hasScores(me) ? t.catalog.fits(counts.fit ?? 10) : t.catalog.fillIn}
+          </Link>
+        </span>
+      }
+    >
+      <div className="tools joined">
         <Search value={q} onChange={(value) => change('q', value)} />
         <label className="field">
           <select value={country} aria-label={t.catalog.country} onChange={(event) => change('country', event.target.value)}>
@@ -196,7 +202,7 @@ export default function Catalog() {
 
       {!data && !error && (
         <Loading>
-          <CardSkeletons count={6} big />
+          <CardSkeletons count={6} />
         </Loading>
       )}
       {error && !data && <Failed onRetry={refetch} />}
@@ -212,7 +218,7 @@ export default function Catalog() {
       )}
       {data && data.total > 0 && (
         <div className={isPlaceholderData ? 'updating' : ''}>
-          <div className={`cards ${data.items.length > 3 ? 'first-big' : ''}`}>
+          <div className="cards">
             {data.items.map((uni, place) => (
               <UniversityCard key={uni.id} uni={uni} eager={place < 4} />
             ))}
@@ -230,6 +236,6 @@ export default function Catalog() {
           )}
         </div>
       )}
-    </>
+    </Page>
   )
 }

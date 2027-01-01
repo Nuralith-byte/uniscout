@@ -8,7 +8,7 @@
   margin-top: 14px;
 }
 .about label[for] {
-  font-weight: 500;
+  font-weight: 550;
 }
 .about textarea {
   margin-top: 12px;
@@ -25,22 +25,49 @@
 .about .note[role='status']:not(:empty) {
   margin-top: 12px;
 }
+/* Рассказанное о себе — одна строка и три ссылки, а не панель с плашками */
+.about.brief {
+  margin-top: 44px;
+}
+.about.brief:first-child {
+  margin-top: 0;
+}
+.about.brief h2 {
+  margin-bottom: 6px;
+}
 .facts {
+  max-width: 78ch;
+  color: var(--muted);
+}
+.links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 20px 24px; /* между строками ссылок остаётся место для пальца */
+  margin-top: 12px;
+}
+.links .link {
+  min-height: 24px; /* вместе с невидимым запасом у .alone выходит больше 44 точек */
 }
 
-/* --- план и заявки --- */
+/* --- одно дело сейчас, остальное по срокам --- */
 .agent {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 40px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 14px;
   align-items: start;
-  margin-top: 36px;
+  margin-top: 14px;
 }
+.about + .hub {
+  margin-top: 24px;
+}
+.next-tasks h2,
 .agent h2 {
-  margin-bottom: 8px;
+  margin-bottom: 4px;
+}
+.next-tasks h3 {
+  margin: 16px 0 2px;
+  color: var(--muted);
+  font-size: 15.5px;
 }
 .plan li {
   gap: 14px;
@@ -53,7 +80,7 @@
   display: flex;
   flex: 1;
   align-items: flex-start;
-  gap: 12px;
+  gap: 13px;
   min-width: 0;
   padding: 11px 0;
   line-height: 1.35;
@@ -65,38 +92,73 @@
 .plan label > span,
 .plan a > span {
   min-width: 0;
-  font-weight: 500;
+  font-weight: 550;
   overflow-wrap: anywhere;
 }
+.plan .due,
 .plan small {
   font-weight: 400;
 }
-.plan .due {
-  flex: none;
-  color: var(--muted);
-  font-size: 14px;
+
+/* Строки без карточек: сроки заявок и советы, куда податься */
+.rows {
+  margin-top: 6px;
 }
-.plan .pill {
-  flex: none;
-}
-.cases li {
+.rows li {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 14px 0;
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 13px 0;
   border-top: 1px solid var(--line);
-  font-size: 14.5px;
+  border-radius: 4px;
 }
-.cases li:first-child {
+.rows li:first-child {
   border-top: 0;
 }
-.cases li > div:last-child {
-  flex: 1;
-  min-width: 0;
+.rows h3 {
+  font-size: 16.5px;
 }
-.cases .meter {
-  margin: 8px 0 6px;
+.rows .hot {
+  font-size: 15px;
+}
+/* Флагу подложка не нужна: четыре бежевых прямоугольника подряд только мешают */
+.rows .thumb-flag {
+  background: none;
+}
+.day {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.day b {
+  display: block;
+  font-weight: 650;
+}
+.day small {
+  display: block;
+  font-size: 14.5px;
+}
+.day small:not(.hot) {
+  color: var(--muted);
+}
+.day.calm {
+  color: var(--muted);
+  font-size: 15px;
+}
+.rows.offers li {
+  grid-template-columns: 78px minmax(0, 1fr) 280px 190px;
+  align-items: center;
+  gap: 4px 20px;
+}
+.offers .side-info {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  gap: 14px;
+  align-items: center;
+  justify-items: start;
+}
+.offers .actions {
+  justify-content: flex-end;
 }
 
 /* --- подготовка заявки --- */
@@ -104,8 +166,8 @@
   margin-bottom: 10px;
 }
 .checks h3 {
-  margin: 16px 0 4px;
-  font-size: 15px;
+  margin: 18px 0 4px;
+  font-size: 16.5px;
 }
 .checks li {
   display: flex;
@@ -116,30 +178,30 @@
 }
 .checks li > svg {
   flex: none;
-  margin-top: 1px;
+  margin-top: 2px;
   color: var(--muted);
 }
 .checks [data-weight='stop'] > svg {
-  color: var(--bad);
+  color: var(--hot);
 }
 .checks [data-weight='risk'] > svg {
   color: var(--hot);
 }
 .checks [data-weight='ok'] > svg {
-  color: var(--ok);
+  color: var(--accent);
 }
 .checks .fold {
   margin-top: 10px;
 }
 .ready {
   margin-bottom: 14px;
-  padding: 14px 16px;
-  border-radius: var(--radius-s);
+  padding: 16px 18px;
+  border-radius: var(--radius-m);
   background: var(--soft);
   text-wrap: pretty;
 }
 .prepare .inline-form {
-  max-width: 420px;
+  max-width: 440px;
   margin-bottom: 16px;
 }
 .prepare .fold {
@@ -148,7 +210,7 @@
 .essay label {
   display: block;
   margin: 18px 0 6px;
-  font-weight: 500;
+  font-weight: 550;
 }
 .essay textarea + .note {
   margin-top: 6px;
@@ -158,7 +220,7 @@
   margin-top: 14px;
 }
 .answers h3 {
-  margin: 22px 0 4px;
+  margin: 24px 0 4px;
 }
 .answers li {
   display: flex;
@@ -179,9 +241,10 @@
 .answers ul + .note {
   margin-top: 8px;
 }
-.prepare .when {
+/* На телефоне «Отправка» в самом конце страницы, поэтому срок повторяется в шапке */
+.head .when {
   display: none;
-  margin-top: 16px;
+  margin-top: 14px;
 }
 .prepare aside .timing {
   margin-bottom: 14px;
@@ -193,16 +256,17 @@
   margin: 18px 0 8px;
 }
 .prepare aside .steps li {
-  min-height: 26px;
+  min-height: 28px;
   margin-bottom: 10px;
-  padding: 2px 0 0 38px;
-  font-size: 14.5px;
+  padding: 3px 0 0 40px;
+  font-size: 15px;
 }
 .prepare aside .steps li::before {
-  width: 26px;
-  height: 26px;
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
   background: var(--card);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 /* --- анкета --- */
@@ -211,10 +275,10 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 18px;
-  font-weight: 600;
+  font-weight: 650;
 }
 .form {
-  max-width: 860px;
+  max-width: 900px;
   margin-bottom: 16px;
 }
 .form > div {
@@ -225,10 +289,10 @@
 .row label {
   display: block;
   margin-bottom: 6px;
-  font-weight: 500;
+  font-weight: 550;
 }
 .row .note {
-  min-height: 27px; /* место под подсказку занято всегда: соседние поля не сдвинутся */
+  min-height: 29px; /* место под подсказку занято всегда: соседние поля не сдвинутся */
   padding: 4px 0 2px;
 }
 .row [type='date'] {
@@ -236,6 +300,9 @@
 }
 
 /* --- стереть данные --- */
+.privacy .note {
+  max-width: 68ch;
+}
 .privacy .btn {
   margin-top: 12px;
 }
@@ -246,7 +313,7 @@
 
 @media (hover: hover) and (pointer: fine) {
   .plan a:hover > span,
-  .cases li:hover h3 {
+  .rows li:hover h3 {
     text-decoration: underline;
     text-decoration-thickness: 1.5px;
     text-underline-offset: 4px;
@@ -258,14 +325,49 @@
 @media (max-width: 1020px) {
   .agent {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+  }
+  .rows.offers li {
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+  }
+  .offers .side-info {
+    display: flex;
+    flex-wrap: wrap;
+    grid-area: 2 / 2;
+    gap: 4px 12px;
+  }
+  .offers .day b,
+  .offers .day small {
+    display: inline-block; /* «168 дней» не разрывается между строками */
+    margin-right: 6px;
+  }
+  .offers .actions {
+    grid-area: 1 / 3 / 3;
+  }
+}
+@media (max-width: 350px) {
+  /* Самый узкий телефон: день над названием, чтобы слова не рвались */
+  .rows:not(.offers) li {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 @media (max-width: 640px) {
+  .rows li {
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 4px 10px;
+  }
+  .rows.offers li {
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: start;
+    gap: 8px 14px;
+  }
+  .offers .actions {
+    grid-area: 3 / 2;
+    justify-content: flex-start;
+  }
   .form > div {
     grid-template-columns: minmax(0, 1fr);
   }
-  .prepare .when {
+  .head .when {
     display: block;
   }
   .prepare aside .timing {

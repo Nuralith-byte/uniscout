@@ -3,12 +3,15 @@
 /* --- каталог --- */
 .tools {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 190px 210px;
+  grid-template-columns: minmax(0, 1fr) 200px 220px;
   gap: 10px;
 }
+.tools.two {
+  grid-template-columns: repeat(2, minmax(0, 240px));
+}
 .demo-note {
-  margin: -8px 0 24px;
   max-width: 78ch;
+  margin: -6px 0 20px;
 }
 .pages {
   display: flex;
@@ -19,7 +22,6 @@
 }
 .pages span {
   color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 /* Пока грузится новый список, старый остаётся на месте и слегка гаснет */
 .updating {
@@ -27,68 +29,202 @@
   transition: opacity 200ms ease 150ms;
 }
 
-/* --- страница вуза и гранта --- */
-.hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 500px);
-  gap: 34px;
-  align-items: center;
-  margin-bottom: 34px;
+/* --- страница вуза: название и главные факты поверх фото --- */
+.head.uni {
+  --ink: #ffffff;
+  --muted: rgb(255 255 255 / 0.9);
+  --button: #ffffff;
+  --on-button: #1c1d19;
+  --accent: var(--lime);
+  --hot: #ffb5a1;
+  justify-content: flex-end;
+  min-height: 520px;
+  margin: 12px 12px 0;
+  padding: 26px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #1c1d19;
+  color: var(--ink);
 }
-.hero figure {
-  order: 1;
-  align-self: start; /* рядом с длинным описанием фото остаётся наверху */
-}
-.hero figcaption {
-  margin-top: 8px;
-  color: var(--muted);
-  font-size: 13px;
-}
-.hero > div {
-  position: relative;
-}
-.hero h1 {
-  padding-right: 48px;
-}
-.hero .star {
+.head.uni figure,
+.head.uni figure .cover {
   position: absolute;
-  top: -2px;
-  right: -6px;
+  inset: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
 }
-.hero .place {
-  margin-top: 10px;
+/* Затемнение снизу и чуть-чуть сверху: белый текст читается и на светлом небе */
+.head.uni figure::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgb(16 17 14 / 0.62), transparent 110px),
+    linear-gradient(to top, rgb(16 17 14 / 0.94), rgb(16 17 14 / 0.84) 45%, rgb(16 17 14 / 0.56) 78%, rgb(16 17 14 / 0.3));
+}
+.head.uni figcaption {
+  position: absolute;
+  z-index: 1;
+  top: 18px;
+  left: 26px;
+  max-width: 60%;
+  font-size: 14px;
+}
+.head.uni > div {
+  position: relative;
+  width: 100%;
+}
+.head h1.long {
+  font-size: 30px;
+  line-height: 1.12;
+}
+.head.uni h1 {
+  max-width: 20ch;
+  font-size: 52px;
+}
+.head.uni h1.long {
+  max-width: 30ch;
+  font-size: 38px;
+}
+.head.uni .star {
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgb(28 29 25 / 0.55);
+  color: #ffffff;
+}
+.head.uni .star[aria-pressed='true'] {
+  color: var(--lime);
+}
+.head.uni .place {
+  margin: 10px 0 0;
   font-size: 16px;
 }
-.hero .actions {
+.head.uni .actions {
+  margin-top: 18px;
+}
+.head.uni .btn.quiet {
+  background: rgb(255 255 255 / 0.18);
+  color: #ffffff;
+}
+.glass {
   margin-top: 20px;
+  padding: 16px 22px 18px;
+  border: 1px solid rgb(255 255 255 / 0.18);
+  border-radius: 24px;
+  background: rgb(28 29 25 / 0.58);
+  backdrop-filter: blur(20px) saturate(1.4);
+}
+.glass .key-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr));
+  gap: 14px 24px;
+  margin: 0;
+  padding: 0;
+}
+.glass .level.partial {
+  background: rgb(255 255 255 / 0.18);
+}
+
+/* --- каталог: фото над поиском --- */
+.head.banner {
+  --ink: #ffffff;
+  justify-content: flex-end;
+  min-height: 268px;
+  margin: 12px 12px 0;
+  padding: 26px 26px 60px;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #1c1d19;
+  color: #ffffff;
+}
+.head.banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+}
+.head.banner::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(to top, rgb(16 17 14 / 0.84), rgb(16 17 14 / 0.6) 58%, rgb(16 17 14 / 0.12));
+}
+.head.banner > :not(img) {
+  position: relative;
+  z-index: 1;
+}
+.head.banner h1 {
+  font-size: 54px;
+}
+/* Поиск, страна и порядок одной плашкой наполовину на фото */
+.head.banner + .sheet {
+  position: relative;
+  z-index: 1;
+  margin-top: -32px;
+  padding-top: 0;
+}
+.tools.joined {
+  gap: 0;
+  padding: 7px;
+  border: 1px solid var(--edge);
+  border-radius: 26px;
+  background: var(--card);
+}
+.tools.joined .input,
+.tools.joined select {
+  border-color: transparent;
+  background: none;
+}
+.tools.joined .field + .field::before {
+  content: '';
+  position: absolute;
+  inset: 11px auto 11px 0;
+  width: 1px;
+  background: var(--line);
 }
 .original {
-  margin-top: 6px;
+  margin-top: 8px;
   color: var(--muted);
 }
+.about-uni {
+  max-width: 72ch;
+  margin-bottom: 24px;
+  font-size: 17px;
+  text-wrap: pretty;
+}
 .block {
-  margin-top: 40px;
+  margin-top: 44px;
+}
+.block:first-child {
+  margin-top: 0;
 }
 .block > h2 {
   margin-bottom: 14px;
 }
 .block > h2 + .note {
+  max-width: 68ch;
   margin: -8px 0 14px;
 }
 .columns {
   display: grid;
   grid-template-columns: 0.85fr 1.1fr 1.1fr;
   gap: 16px;
-  margin-top: 40px;
+  margin-top: 44px;
 }
 .big {
   display: block;
   margin: 4px 0 2px;
-  font-size: 62px;
+  font-size: 56px;
   font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.05em;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
 }
 .big.hot {
   color: var(--hot);
@@ -105,69 +241,70 @@
   padding-top: 2px;
 }
 .panel.soft .pairs > div {
-  border-color: color-mix(in srgb, var(--line) 70%, var(--muted));
+  border-color: var(--line);
 }
 .pairs dt {
   color: var(--muted);
 }
 .pairs dd {
-  font-weight: 600;
+  font-weight: 650;
   text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 .pairs small {
   display: block;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 400;
 }
-.pairs .past {
-  opacity: 0.6;
+/* Прошедший срок читается, но не спорит с ближайшим */
+.pairs .past dd {
+  color: var(--muted);
+  font-weight: 450;
 }
 .sources {
-  margin-top: 32px;
+  margin-top: 36px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 14.5px;
 }
 .sources a {
   margin-right: 14px;
 }
 
-.grant-head {
+/* --- грант и подготовка заявки: рассказ слева, главное справа --- */
+.split {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 48px;
   align-items: start;
 }
-.grant-head .place {
-  margin: 0 0 12px;
-  font-size: 15px;
+/* Оба столбца стоят в одной строке, какой бы ни был первым в тексте страницы */
+.split > div {
+  grid-area: 1 / 1;
+  min-width: 0;
 }
-.grant-head .summary {
-  margin: 14px 0 0;
-  max-width: 62ch;
-  font-size: 17px;
-  text-wrap: pretty;
+.split > aside {
+  grid-area: 1 / 2;
 }
-.grant-head aside {
+.split aside {
   position: sticky;
   top: calc(24px + var(--strip));
 }
-.grant-head aside .btn {
+.split aside .btn {
   width: 100%;
   margin-top: 10px;
+  padding-inline: 12px;
 }
-.grant-head aside .covers {
+.split aside .covers {
   display: grid;
   gap: 6px;
-  margin: 0 0 16px;
-  font-size: 15px;
+  margin: 12px 0 0;
+  font-size: 15.5px;
 }
-.grant-head aside h2:not(:first-child) {
-  margin-top: 18px;
+.split aside h2:not(:first-child) {
+  margin-top: 26px;
 }
 .points {
-  max-width: 66ch;
+  max-width: 68ch;
   padding-left: 20px;
   list-style: disc;
 }
@@ -177,17 +314,17 @@
   text-wrap: pretty;
 }
 .points li::marker {
-  color: var(--muted);
+  color: var(--edge);
 }
 .steps {
-  max-width: 66ch;
+  max-width: 68ch;
   counter-reset: step;
 }
 .steps li {
   position: relative;
-  min-height: 34px;
+  min-height: 36px;
   margin-bottom: 14px;
-  padding: 4px 0 0 48px;
+  padding: 5px 0 0 50px;
   counter-increment: step;
   text-wrap: pretty;
 }
@@ -198,12 +335,12 @@
   left: 0;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
   background: var(--soft);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 650;
 }
 .where {
   display: flex;
@@ -221,7 +358,6 @@
 /* --- сравнение --- */
 .compare-wrap {
   overflow-x: auto;
-  border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--card);
   overscroll-behavior-x: contain;
@@ -243,30 +379,38 @@
   border-top: 1px solid var(--line);
 }
 .compare thead th {
-  padding-top: 16px;
-  font-weight: 600;
+  padding: 12px 10px 14px;
+  font-weight: 650;
 }
 .compare .cover {
   margin-bottom: 12px;
-  border-radius: 14px;
-}
-.compare thead .uni {
-  position: relative;
 }
 .compare thead .icon-btn {
-  position: absolute;
-  z-index: 1;
   top: 8px;
   right: 8px;
-  width: 34px;
-  height: 34px;
-  background: #fff;
-  color: #19181c;
+  width: 36px;
+  height: 36px;
 }
 .compare thead .icon-btn::before {
-  inset: -5px;
+  inset: -4px;
+}
+.compare thead .uni > a,
+.compare thead .place {
+  margin-inline: 6px;
+}
+.app h3 a,
+.compare thead .uni > a {
+  position: relative;
+  display: block;
+}
+.app h3 a::before,
+.compare thead .uni > a::before {
+  content: '';
+  position: absolute;
+  inset: -10px 0; /* пальцу нужно не меньше 44 точек в высоту */
 }
 .compare thead .uni > a {
+  line-height: 1.3;
   hyphens: auto; /* в узком столбце длинное слово переносится по слогам */
 }
 .compare thead .place {
@@ -277,45 +421,28 @@
   z-index: 2;
   left: 0;
   width: 150px;
+  padding-left: 22px;
   background: var(--card);
   color: var(--muted);
   font-weight: 400;
 }
 .compare td {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
+  font-weight: 650;
 }
 .compare td small {
   display: block;
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 14.5px;
   font-weight: 400;
 }
 .compare td .link {
   display: block;
   margin-top: 6px;
-  font-size: 14px;
+  font-size: 14.5px;
 }
-.compare .best {
-  color: var(--ok);
-}
+.compare .best,
 .compare .best small {
-  color: inherit;
-}
-.slot {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 160px;
-  border: 2px dashed var(--line);
-  border-radius: 14px;
-  color: var(--muted);
-  font-weight: 600;
-  transition:
-    border-color 140ms ease,
-    color 140ms ease;
+  color: var(--accent);
 }
 .compare-tools {
   display: flex;
@@ -329,9 +456,9 @@
   width: min(520px, calc(100vw - 32px));
   max-height: min(640px, calc(100dvh - 48px));
   margin: auto;
-  padding: 20px;
+  padding: 22px;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: 30px;
   background: var(--card);
   color: var(--ink);
   opacity: 0;
@@ -355,7 +482,7 @@
   }
 }
 .dialog::backdrop {
-  background: rgb(10 10 12 / 0.5);
+  background: rgb(18 19 17 / 0.5);
 }
 .dialog header {
   display: flex;
@@ -374,7 +501,7 @@
   gap: 14px;
   width: 100%;
   padding: 8px;
-  border-radius: 16px;
+  border-radius: 20px;
   text-align: left;
 }
 .choice .place {
@@ -395,11 +522,9 @@
 .board h2 {
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   margin-bottom: 12px;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: 0;
+  font-size: 18.5px;
 }
 .board h2::before {
   content: '';
@@ -410,44 +535,41 @@
 }
 .board h2 span {
   color: var(--muted);
-  font-weight: 400;
+  font-weight: 450;
 }
 .app {
   position: relative;
   margin-bottom: 14px;
-  padding: 16px;
-  overflow: hidden;
-  border: 1px solid var(--line);
+  padding: 18px 20px 20px;
   border-radius: var(--radius);
   background: var(--card);
 }
 .app > .cover {
-  margin: -16px -16px 14px;
-  aspect-ratio: 2.2 / 1;
-  border-radius: 0;
+  margin: -9px -11px 14px;
+  aspect-ratio: 2.3;
 }
 .app > .icon-btn {
   position: absolute;
   z-index: 1;
-  top: 10px;
-  right: 10px;
-  width: 34px;
-  height: 34px;
-  background: #fff;
-  color: #19181c;
+  top: 17px;
+  right: 17px;
+  width: 36px;
+  height: 36px;
+  background: var(--card);
 }
 .app > .icon-btn::before {
-  inset: -5px;
+  inset: -4px;
 }
 .app.for-grant h3 {
   padding-right: 40px;
 }
 .app.for-grant > .icon-btn {
-  background: var(--soft);
-  color: var(--ink);
+  top: 12px;
+  right: 12px;
 }
-.app .pill {
-  margin-top: 12px;
+.app > .due {
+  display: block;
+  margin-top: 10px;
 }
 .app .actions {
   margin-top: 14px;
@@ -457,33 +579,31 @@
 }
 .docs summary {
   display: block;
-  padding: 2px 0;
+  padding: 4px 0;
   list-style: none;
 }
 .docs summary p {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 14.5px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 550;
 }
 .meter {
-  height: 8px;
+  height: 10px;
   margin-bottom: 8px;
   overflow: hidden;
+  padding: 2px;
   border-radius: 8px;
-  background: var(--soft);
+  background: var(--track);
 }
 .meter i {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--accent);
+  background: var(--lime);
   transform: translateX(calc(var(--done) - 100%));
   transition: transform 240ms var(--ease-out);
-}
-.meter.full i {
-  background: var(--ok);
 }
 .inline-form {
   display: flex;
@@ -491,7 +611,7 @@
   margin-top: 8px;
 }
 .inline-form .input {
-  height: 44px;
+  height: 46px;
 }
 .inline-form .btn {
   flex: none;
@@ -499,23 +619,23 @@
 .stamp {
   display: inline-block;
   margin-top: 14px;
-  padding: 10px 16px;
-  border-radius: var(--radius-s);
-  background: var(--ok-soft);
-  color: var(--ok);
-  font-size: 19px;
-  font-weight: 700;
-  line-height: 1;
+  padding: 9px 16px 10px;
+  border-radius: 14px;
+  background: var(--lime);
+  color: var(--on-lime);
+  font-size: 17px;
+  font-weight: 650;
+  line-height: 1.15;
 }
 .stamp.no {
-  background: var(--bad-soft);
-  color: var(--bad);
+  background: var(--soft);
+  color: var(--muted);
 }
 
 /* --- дедлайны --- */
 .route {
   position: relative;
-  max-width: 800px;
+  max-width: 820px;
   padding-left: 40px;
 }
 .route::before {
@@ -525,17 +645,19 @@
   bottom: 30px;
   left: 9px;
   width: 2px;
+  border-radius: 2px;
   background: var(--line);
 }
 .route h2 {
-  margin: 28px 0 10px;
-  font-size: 19px;
+  margin: 30px 0 10px;
+  font-size: 20px;
 }
 .now {
   position: relative;
   padding: 4px 0;
-  font-weight: 600;
+  font-weight: 650;
 }
+/* Отметки на линии */
 .now::before,
 .stop::before {
   content: '';
@@ -555,33 +677,35 @@
   align-items: center;
   gap: 16px;
   margin-bottom: 10px;
-  padding: 12px 18px 12px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  padding: 10px 20px 10px 10px;
+  border-radius: 22px;
   background: var(--card);
 }
 .stop::before {
-  left: -38px;
-  border-color: var(--muted);
+  border-color: var(--edge);
   background: var(--bg);
 }
+.stop.hot {
+  color: var(--ink); /* терракотовым остаётся только число дней */
+}
+/* Срок близко: отметка закрашена */
 .stop.hot::before {
-  border-color: var(--hot);
-  background: var(--hot);
+  background: var(--edge);
 }
 .thumb-flag {
   display: grid;
   flex: none;
   place-items: center;
-  width: 76px;
+  width: 78px;
   aspect-ratio: 16 / 10;
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--soft);
   color: var(--muted);
 }
 .thumb-flag .flag {
   width: 32px;
   height: 24px;
+  border-radius: 6px;
 }
 .stop .name {
   flex: 1;
@@ -589,23 +713,21 @@
 }
 .stop .date {
   color: var(--muted);
-  font-size: 14px;
-}
-.stop .left {
-  flex: none;
-  color: var(--muted);
-  font-weight: 600;
+  font-size: 15px;
 }
 
 /* --- баллы --- */
 .scores {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 20px;
+  gap: 18px;
   align-items: start;
 }
 .score {
   margin-bottom: 20px;
+}
+.score:last-child {
+  margin-bottom: 0;
 }
 .score > div {
   display: flex;
@@ -615,17 +737,16 @@
 }
 .score label {
   flex: 1;
-  font-weight: 500;
+  font-weight: 550;
 }
 .score output {
-  font-size: 21px;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
 }
 .score.none output {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 15.5px;
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -638,23 +759,33 @@
   inset: -6px;
 }
 [type='range'] {
-  --track: linear-gradient(var(--line), var(--line));
+  --track: linear-gradient(var(--accent), var(--accent)) 0 0 / var(--p) 100% no-repeat var(--soft);
   width: 100%;
-  height: 34px;
+  height: 44px;
+  margin-block: -5px;
   appearance: none;
-  border-radius: 8px;
-  background:
-    linear-gradient(var(--accent), var(--accent)) 0 50% / var(--p) 6px no-repeat,
-    var(--track) 0 50% / 100% 6px no-repeat;
+  border-radius: 12px;
+  background: none;
   touch-action: pan-y; /* листать страницу пальцем по ползунку можно, сдвинуть его случайно нельзя */
 }
 .score.none [type='range'] {
-  background: var(--track) 0 50% / 100% 6px no-repeat;
+  --track: var(--soft);
+}
+[type='range']::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--track);
+}
+[type='range']::-moz-range-track {
+  height: 8px;
+  border-radius: 8px;
+  background: var(--track);
 }
 [type='range']::-webkit-slider-thumb {
   appearance: none;
   width: 28px;
   height: 28px;
+  margin-top: -10px;
   border: 7px solid var(--accent);
   border-radius: 50%;
   background: var(--card);
@@ -667,27 +798,27 @@
   background: var(--card);
 }
 .score.none [type='range']::-webkit-slider-thumb {
-  border-color: var(--muted);
+  border-color: var(--edge);
 }
 .score.none [type='range']::-moz-range-thumb {
-  border-color: var(--muted);
+  border-color: var(--edge);
 }
 .fitting {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px 10px;
-  margin-top: 18px;
+  gap: 16px 12px;
+  margin-top: 20px;
 }
 .fitting li {
   position: relative;
-  border-radius: 12px;
-  font-size: 14px;
+  border-radius: 16px;
+  font-size: 15px;
   font-weight: 600;
   line-height: 1.3;
 }
 .fitting .cover {
-  margin-bottom: 6px;
-  border-radius: 12px;
+  margin-bottom: 7px;
+  border-radius: 16px;
   font-size: 16px;
 }
 .achievements li {
@@ -713,7 +844,7 @@
 }
 .achievements summary small {
   display: block;
-  font-size: 14px;
+  font-size: 14.5px;
 }
 .achievements summary small:not(.hot) {
   color: var(--muted);
@@ -731,15 +862,15 @@
   grid-column: 1 / -1;
 }
 .edit label {
-  font-size: 14px;
-  font-weight: 500;
+  font-size: 14.5px;
+  font-weight: 550;
 }
 .edit .input,
 .edit .field {
   margin-top: 4px;
 }
 .edit textarea {
-  min-height: 48px;
+  min-height: 52px;
 }
 .edit select {
   padding-right: 32px;
@@ -754,21 +885,20 @@
 .credits li {
   display: flex;
   align-items: center;
-  gap: 14px;
-  font-size: 14px;
+  gap: 16px;
+  font-size: 15px;
+}
+.credits .cover {
+  width: 104px;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .slot:hover {
-    border-color: var(--muted);
-    color: var(--ink);
-  }
   .choice:hover {
     background: var(--soft);
   }
   .where a:hover {
     text-decoration: underline;
-    text-underline-offset: 3px;
+    text-underline-offset: 4px;
   }
 }
 
@@ -779,19 +909,18 @@
   .tools:not(.two) .field:first-child {
     grid-column: 1 / -1;
   }
-  .hero {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 24px;
+  .head.uni {
+    min-height: 460px;
   }
-  /* Название обтекает звёздочку: длинным словам нужна вся ширина */
-  .hero h1 {
-    padding-right: 0;
+  .head.uni h1 {
+    font-size: 40px;
   }
-  .hero .star {
-    position: relative;
-    top: 0;
-    float: right;
-    margin: -4px 0 0 8px;
+  .head h1.long,
+  .head.uni h1.long {
+    font-size: 30px;
+  }
+  .head.banner h1 {
+    font-size: 42px;
   }
   .columns {
     grid-template-columns: 1fr 1fr;
@@ -799,9 +928,9 @@
   .columns > :first-child {
     grid-column: 1 / -1;
   }
-  .grant-head {
-    grid-template-columns: minmax(0, 1fr) 260px;
-    gap: 24px;
+  .split {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 30px 26px;
   }
   .board {
     grid-template-columns: minmax(0, 1fr);
@@ -816,48 +945,104 @@
     margin: 0;
   }
 }
-@media (min-width: 641px) and (max-width: 1020px) {
-  .hero h1 {
-    font-size: 27px;
-  }
-}
 @media (max-width: 640px) {
-  .hero {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-    margin-bottom: 28px;
+  /* Те же числа стоят на кнопках ниже, а первой карточке нужно место на экране */
+  .counts {
+    display: none;
   }
-  .hero figure {
-    order: 0;
-    margin-inline: -16px;
+  .tools {
+    grid-template-columns: minmax(0, 0.81fr) minmax(0, 1fr); /* «Все страны» короче, чем «Сначала гранты» */
   }
-  .hero .cover {
+  .tools.two {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* На узком экране текст занимает почти всё фото, поэтому затемнение начинается выше */
+  .head.uni figure::after {
+    background:
+      linear-gradient(to bottom, rgb(16 17 14 / 0.76), transparent 100px),
+      linear-gradient(to top, rgb(16 17 14 / 0.94), rgb(16 17 14 / 0.8) 58%, rgb(16 17 14 / 0.2) 88%);
+  }
+  .head.uni {
+    min-height: 0;
+    margin: 4px 10px 0;
+    padding: 210px 18px 18px;
+    border-radius: 28px;
+  }
+  .head.uni h1 {
+    font-size: clamp(27px, 8.4vw, 34px);
+  }
+  .head h1.long,
+  .head.uni h1.long {
+    font-size: 24px;
+  }
+  .head.uni figcaption {
+    top: 14px;
+    left: 18px;
+    max-width: none;
+  }
+  .glass {
+    padding: 14px 16px 16px;
+  }
+  .glass .key-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  /* На телефоне место нужно первой карточке: фото есть у неё самой */
+  .head.banner {
+    --ink: inherit;
+    min-height: 0;
+    margin: 0;
+    padding: 10px var(--gutter) 0;
     border-radius: 0;
+    background: none;
+    color: inherit;
   }
-  .hero figcaption {
-    padding-inline: 16px;
+  .head.banner img,
+  .head.banner::before {
+    display: none;
+  }
+  .head.banner h1 {
+    font-size: clamp(26px, 8vw, 31px);
+  }
+  .head.banner + .sheet {
+    margin-top: 0;
+    padding-top: 14px;
+  }
+  .tools.joined .field:first-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .tools.joined .field:nth-child(2)::before {
+    content: none;
   }
   .columns,
   .scores,
-  .grant-head,
+  .split,
   .credits,
   .board ul {
     grid-template-columns: minmax(0, 1fr);
   }
+  .block,
+  .columns {
+    margin-top: 34px;
+  }
   .columns > :first-child {
     grid-column: auto;
   }
-  .grant-head aside {
+  .split > div,
+  .split > aside {
+    grid-area: auto;
+  }
+  .split aside {
     position: static;
   }
   .compare {
-    min-width: calc(104px + var(--n) * 168px);
+    min-width: calc(108px + var(--n) * 168px);
   }
   .compare tr > :first-child {
-    width: 104px;
-    font-size: 13.5px;
+    width: 108px;
+    padding-left: 16px;
+    font-size: 14.5px;
   }
-  .compare th,
+  .compare tbody th,
   .compare td {
     padding: 12px;
   }
@@ -867,16 +1052,14 @@
   .route::before {
     left: 5px;
   }
-  .now::before {
-    left: -27px;
-  }
+  .now::before,
   .stop::before {
-    left: -28px;
+    left: -27px;
   }
   .stop {
     flex-wrap: wrap;
-    gap: 6px 12px;
-    padding: 14px;
+    gap: 8px 12px;
+    padding: 14px 16px;
   }
   .stop .cover,
   .stop .thumb-flag {
@@ -893,7 +1076,7 @@
     max-height: none;
     margin: auto 0 0;
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    border-radius: var(--radius) var(--radius) 0 0;
+    border-radius: 30px 30px 0 0;
     transform: translateY(24px);
   }
   @starting-style {
@@ -902,25 +1085,14 @@
     }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .dialog {
-    transform: none;
-  }
-}
-.tools.two {
-  grid-template-columns: 230px 230px;
-}
-.on-soft {
-  background: var(--card);
-}
-@media (max-width: 640px) {
-  .tools.two {
-    grid-template-columns: 1fr 1fr;
-  }
-}
 @media (max-width: 360px) {
   .tools,
   .tools.two {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dialog {
+    transform: none;
   }
 }

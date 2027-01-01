@@ -1,4 +1,4 @@
-import { expect, test } from 'vitest'
+import { afterAll, beforeAll, expect, test, vi } from 'vitest'
 import type { Grant, UniversityCard } from '../api/client'
 import { describe } from './achievement'
 import { en } from '../i18n/en'
@@ -9,6 +9,9 @@ import type { Application, Doc } from './applications'
 import type { Form } from './form'
 
 const today = new Date(2026, 11, 27)
+// Часы стоят: год в датах пишется, только если он не текущий, и без этого тест упал бы 1 января
+beforeAll(() => void vi.setSystemTime(today))
+afterAll(() => void vi.useRealTimers())
 const uni = (over: Partial<UniversityCard> = {}) =>
   ({
     id: 1, slug: 'one', name_en: 'One University', sat_required: 'optional', sat_min: null, sat_p25: null, sat_p75: null, ielts_min: null, toefl_ibt_min: null,
